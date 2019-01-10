@@ -124,4 +124,9 @@ Pay attention to knvo number equals to one.
 Obtain Kerberos ticket on a separate machine.
 > kinit guest<br>
 
-Login as guest user to the CentOS host. The guest should be logged without password request.
+Login as guest user to the CentOS host. The guest should be logged without bothering about password.
+>  ssh guest@centos7
+```
+Last login: Fri Jan 11 00:16:55 2019 from kerberos
+[guest@centos7 ~]$ 
+```
