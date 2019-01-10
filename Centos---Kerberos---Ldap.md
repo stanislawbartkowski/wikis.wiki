@@ -130,3 +130,11 @@ Login as guest user to the CentOS host. The guest should be logged without bothe
 Last login: Fri Jan 11 00:16:55 2019 from kerberos
 [guest@centos7 ~]$ 
 ```
+# Kerberos troubleshooting
+It does not always run smoothly. Very often after enabling passwordless Kerberos authentication, the server ignores our effort and stubbornly is asking us for a password. One method is to run **ssh** command with -vv parameter. <br>
+> ssh guest@centos7 -vv
+
+The ssh command is outputing a lot of information and we can look for a clue.
+Another method is to run **sshd** daemon on the CentOS machine with -d (debug) parameter and analyze the output.
+> systemctl stop sshd <br>
+> /usr/sbin/sshd -d -d -d
