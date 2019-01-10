@@ -95,6 +95,7 @@ guest@centos7's password:
 [guest@centos7 ~]$ 
 ```
 # Kerberos passwordless login
+## Configure
 It is the recommended method of authentication. Get a Kerberos ticket on the client machine and log in to the CentOS host without passing a password across the network.
 Add host credentials to the Kerberos
 
@@ -111,3 +112,15 @@ Then run **ktadd** command. Because every execution of ktadd increases the kvno 
 
 > ktadd host/centos7.sb.com@CENTOS.COM.REALM<br>
 > ktadd host/centos7@CENTOS.COM.REALM<br>
+```
+Entry for principal host/centos7.sb.com@CENTOS.COM.REALM with kvno 1, encryption type aes256-cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.
+Entry for principal host/centos7.sb.com@CENTOS.COM.REALM with kvno 1, encryption type aes128-cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.
+kadmin:  ktadd host/centos7@CENTOS.COM.REALM
+Entry for principal host/centos7@CENTOS.COM.REALM with kvno 1, encryption type aes256-cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.
+Entry for principal host/centos7@CENTOS.COM.REALM with kvno 1, encryption type aes128-cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.
+```
+Pay attention to knvo number equals to one.
+## Test
+Get Kerberos ticket on a separate machine.
+> kinit guest
+Login as guest user to the CentOS host. The guest should be logged without password request.
