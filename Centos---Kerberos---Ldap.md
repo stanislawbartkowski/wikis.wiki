@@ -28,4 +28,53 @@ Create the container, the realm name is CENTOS.COM.REALM. Assume that Kerberos h
 > docker run -d --name kerberos -p 749:749 -p 88:88 -e REALM=CENTOS.COM.REALM ubuntu-kerberos
 # Install and configure Kerberos client 
 Install Kerberos client software on CentOS machine
+> yum install krb5-workstation<br>
 
+Configure<br>
+>vi /etc/krb5.conf
+```
+............
+ default_realm = CENTOS.COM.REALM
+............
+[realms]
+CENTOS.COM.REALM = {
+  kdc = kerberos.sb.com
+  admin_server = kerberos.sb.com
+ }
+```
+Verify connection:
+> kadmin -p admin/admin (password: admin) <br>
+```
+Authenticating as principal admin/admin with password.
+Password for admin/admin@CENTOS.COM.REALM: 
+```
+> kadmin: listprincs
+```
+K/M@CENTOS.COM.REALM
+admin/admin@CENTOS.COM.REALM
+kadmin/admin@CENTOS.COM.REALM
+kadmin/changepw@CENTOS.COM.REALM
+kadmin/d87c78e8002a@CENTOS.COM.REALM
+kiprop/d87c78e8002a@CENTOS.COM.REALM
+krbtgt/CENTOS.COM.REALM@CENTOS.COM.REALM
+```
+Add new principal
+> kadmin:  addprinc guest
+```
+WARNING: no policy specified for guest@CENTOS.COM.REALM; defaulting to no policy
+Enter password for principal "guest@CENTOS.COM.REALM": 
+Re-enter password for principal "guest@CENTOS.COM.REALM": 
+Principal "guest@CENTOS.COM.REALM" created.
+```
+Authenticate as newly created **guest** and get ticket.
+> kinit guest
+> klist
+```
+Ticket cache: KEYRING:persistent:0:0
+Default principal: guest@CENTOS.COM.REALM
+
+Valid starting       Expires              Service principal
+10.01.2019 22:35:37  11.01.2019 22:35:37  krbtgt/CENTOS.COM.REALM@CENTOS.COM.REALM
+	renew until 10.01.2019 22:35:37
+
+```
