@@ -76,5 +76,21 @@ Default principal: guest@CENTOS.COM.REALM
 Valid starting       Expires              Service principal
 10.01.2019 22:35:37  11.01.2019 22:35:37  krbtgt/CENTOS.COM.REALM@CENTOS.COM.REALM
 	renew until 10.01.2019 22:35:37
+```
+# Kerberize host
+## Configure
+More details: https://www.certdepot.net/rhel7-configure-system-authenticate-using-kerberos/<br>
+> yum install pam_krb5<br>
+> authconfig --enablekrb5 --update<br>
+> systemctl reload sshd<br>
 
+## Test
+Add user guest (without password)
+> adduser guest
+
+Login as user guest
+>ssh guest@centos7  (use password defined while principal guest was created in Kerberos)
+```
+guest@centos7's password: 
+[guest@centos7 ~]$ 
 ```
