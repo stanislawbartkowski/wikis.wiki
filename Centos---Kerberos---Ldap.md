@@ -89,8 +89,20 @@ Add user guest (without password)
 > adduser guest
 
 Login as user guest
->ssh guest@centos7  (use password defined while principal guest was created in Kerberos)
+>ssh guest@centos7  (use password defined while the principal **guest** was created in Kerberos)
 ```
 guest@centos7's password: 
 [guest@centos7 ~]$ 
 ```
+# Kerberos passwordless login
+It is the recommended method of authentication. Get a Kerberos ticket on the client machine and log in to the CentOS host without passing a password across the network.
+Add host credentials to the Kerberos
+> kadmin -p admin/admin<br>
+> addprinc -randkey host/centos7.sb.com@CENTOS.COM.REALM<br>
+> addprinc -randkey host/centos7@CENTOS.COM.REALM<br>
+The host credentials should be added to the /etc/krb5.keytab store on the host machine. But there is one tip to remember. The **kvno** number for the credentials should be equal to one. So before exporting credentials to the keytab file, **purgekeys** command should launched to zero the kvno number. 
+> purgekeys -all host/centos7.sb.com@CENTOS.COM.REALM<br>
+> purgekeys -all host/centos7@CENTOS.COM.REALM<br>
+Then run **ktadd** command. Because every execution of ktadd increases the kvno number, the kvno number at this moment is one as desired. If the **kadmin** is executed on the CentOS machine the default output is /etc/krb5.keytab as needed. If the command is executed on a separate machine the the output should be transported to the CentOS host machine.
+> ktadd host/centos7.sb.com@CENTOS.COM.REALM<br>
+> ktadd host/centos7@CENTOS.COM.REALM<br>
