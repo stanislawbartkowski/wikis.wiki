@@ -122,5 +122,5 @@ Entry for principal host/centos7@CENTOS.COM.REALM with kvno 1, encryption type a
 Pay attention to knvo number equals to one.
 ## Test
 Get Kerberos ticket on a separate machine.
-> kinit guest
+> kinit guest<br>
 Login as guest user to the CentOS host. The guest should be logged without password request.
