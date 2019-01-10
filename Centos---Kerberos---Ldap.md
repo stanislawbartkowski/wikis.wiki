@@ -6,6 +6,6 @@ How to Kerberize the CentOS/RedHat host and enable for LDAP/LDAPS authorization?
 # Test environment<br>
 The target host is KVM machine and two docker containers: Kerberos and LDAP. The docker containers can be installed on  the KVM host or on the separate host.
 # Prepare CentOS KVM machine.
-http://isoredirect.centos.org/centos/6/isos/x86_64/
+http://isoredirect.centos.org/centos/6/isos/x86_64/<br>
 Download the minimal installation of CentOS 7 system.
 
