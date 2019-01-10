@@ -9,5 +9,5 @@ The target host is KVM machine and two docker containers: Kerberos and LDAP. The
 http://isoredirect.centos.org/centos/6/isos/x86_64/<br>
 Download the minimal installation of CentOS 7 system. Assume that the hostname of the machine is centos7/centos7.sb.com
 Immediately upgrade and install several useful tools.
-> yum update
+> yum update<br>
 > yum install mlocate telnet
