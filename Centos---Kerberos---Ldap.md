@@ -11,3 +11,8 @@ Download the minimal installation of CentOS 7 system. Assume that the hostname o
 Immediately upgrade and install several useful tools.
 > yum update<br>
 > yum install mlocate telnet
+# Install MIT Kerberos
+There are several options available: reuse existing Kerberos, install Kerberos on the same or separate host or use Kerberos as Docker container. During my test, I was using the Docker-Kerberos version: https://github.com/stanislawbartkowski/docker-kerberos. Follow the instruction provided.
+Create the container, the realm name is CENTOS.COM.REALM
+> docker run -d --name kerberos -p 749:749 -p 88:88 -e REALM=CENTOS.COM.REALM ubuntu-kerberos
+
