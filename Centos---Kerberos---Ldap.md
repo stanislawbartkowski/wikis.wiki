@@ -138,3 +138,8 @@ The ssh command is outputting a lot of information and we can look for a clue.
 Next weapon is to run **sshd** daemon manually on the CentOS machine with -d (debug) parameter and analyze the output.
 > systemctl stop sshd <br>
 > /usr/sbin/sshd -d -d -d
+# Install OpenLDAP host with LDAPS enabled
+During my test, I used the Docker version: https://github.com/osixia/docker-openldap
+> docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env --name ldap --detach osixia/openldap<br>
+
+Important: the hostname **--hostname ldap.sb.com** should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work
