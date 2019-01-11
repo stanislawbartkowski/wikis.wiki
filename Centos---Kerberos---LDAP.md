@@ -339,9 +339,46 @@ Creating directory '/home/user1'.
 uid=2000(user1) gid=2000(ldapusers) grupy=2000(ldapusers) kontekst=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 ```
 # LDAP troubleshooting.
-Sometimes problems emerge. One method is to use *ssh* command vi -vv parameter.<br>
-> ssh guest@centos7 -vv
+Sometimes problems emerge. One method is to use *ldapsearch* command with -d1 parameter.<br>
+> ldapsearch .... -d1
 
 Another method is to launch *nslcd* daemon manually in debug mode and try to make out something from the output.
 > systemctl stop nslcd<br>
 > nslcd -d
+# Secure LDAP, LDAP+TLS, client configuration
+## Check if LDAP server is listening on a secure port
+> openssl s_client -showcerts -connect ldap.sb.com:636
+```
+...............
+SSL handshake has read 1982 bytes and written 138 bytes
+---
+New, TLSv1/SSLv3, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+Server public key is 384 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-ECDSA-AES256-GCM-SHA384
+    Session-ID: 50A83445402E0286A96CD15D1C89BB173488154D19D93FD4AB0064FAD9A1D673
+    Session-ID-ctx: 
+    Master-Key: 63FB7347EF6C7D8340D161DD5C263BA2A2F17AAC31D45CB2C1C3C3277010D8F6E4507F815AFDDF9B44FC92BBBF3B17FD
+    Key-Arg   : None
+    Krb5 Principal: None
+    PSK identity: None
+    PSK identity hint: None
+    Start Time: 1547246216
+    Timeout   : 300 (sec)
+    Verify return code: 19 (self signed certificate in certificate chain)
+---
+```
+## Copy LDAP server CA and SSL certificates.
+
+The certificates should be copied from LDAP server. Because certificates are plain text files, can be copied by simply copy and paste. In the case of docker container, it is possible to get into docker using command:
+> docker exec -it ldap bash
+Then change to */container/service/slapd/assets/certs* directory and copy and paste three files: ca.crt, ldap.crt and ldap.key. The files should be placed in /etc/openldap/cert directory on CentOS server. The ldap.key should be not readable by outside world, so the permissions should be set Linux *600*.
+
+
+
+
