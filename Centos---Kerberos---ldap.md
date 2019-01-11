@@ -273,7 +273,21 @@ Prepare LDIF file to grant *cn=proxy,dc=centos7,dc=com*
 dn: olcDatabase={1}mdb,cn=config
 changetype: modify
 add: olcAccess
-olcAccess: {1}to dn.subtree="dc=centos7,dc=com" by dn="cn=proxy,dc=centos7,dc=com" read by 
+olcAccess: {1}to dn.subtree="dc=centos7,dc=com" by dn="cn=proxy,dc=centos7,dc=com" read by dn="cn=proxy,dc=centos7,dc=com" search
 ```
 The search order is {1}. Configuration administrator is *cn=admin,cn=config*, default password is *config*.
 > ldapmodify  -H ldap://ldap.sb.com -w config -D cn=admin,cn=config -f acl.ldif
+```
+modifying entry "olcDatabase={1}mdb,cn=config"
+```
+Test whether *proxy* user can read LDAP tree.<br>
+> ldapsearch -x -H ldap://ldap.sb.com -b "dc=centos7,dc=com" -D "cn=proxy,dc=centos7,dc=com" -w secret<br>
+
+The command should output the whole LDAP subtree.
+# Enable CentOS LDAP authorization
+
+> authconfig --enableldap --ldapserver=ldap://ldap.sb.com:389/ --ldapbasedn="dc=centos7,dc=com" --enablemkhomedir --enablecache --disablefingerprint --kickstart <br>
+> systemctl restart nscd <br>
+> systemctl restart autofs <br>
+> systemctl enable nslcd <br>
+> systemctl restart nslcd <br>
