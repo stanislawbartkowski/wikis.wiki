@@ -144,10 +144,12 @@ During my test, I used the Docker version: https://github.com/osixia/docker-open
 
 Important: the hostname **--hostname ldap.sb.com** should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work.
 The admin dn is "cn=admin,dc=centos7,dc=com" and password is admin. The base db is "dc=centos7,dc=com"
-* Kerberos client setup
-** Install client software
-> yum -y install openldap openldap-clients nss-pam-ldapd pam_ldap nscd autofs rpcbind nfs-utils
-** Test connection
+# Kerberos client setup
+## Install client software
+> yum -y install openldap openldap-clients nss-pam-ldapd pam_ldap nscd autofs rpcbind nfs-utils <br>
+
+## Test connection
+
 > ldapsearch -x -H ldap://ldap.sb.com -b dc=centos7,dc=com -D "cn=admin,dc=centos7,dc=com" -w admin
 ```
 # extended LDIF
