@@ -309,3 +309,29 @@ map    passwd loginShell    "/bin/bash"
 > systemctl restart autofs <br>
 > systemctl enable nslcd <br>
 > systemctl restart nslcd <br>
+## Test
+> getent group
+```
+............
+rpcuser:x:29:
+nfsnobody:x:65534:
+ldap:x:55:
+ldapusers:*:2000:
+```
+> getent passwd
+```
+rpcuser:x:29:29:RPC Service User:/var/lib/nfs:/sbin/nologin
+nfsnobody:x:65534:65534:Anonymous NFS User:/var/lib/nfs:/sbin/nologin
+nslcd:x:65:55:LDAP Client User:/:/sbin/nologin
+user1:x:2000:2000:user1:/home/user1:/bin/bash
+user2:x:2001:2000:user2:/home/user2:/bin/bash
+```
+Add pricipals for *user1* and *user2* in Kerberos and try to login as user1. Make sure that home directory is created and login shell is *bash*, not default *sh*.
+> kinit user1
+> ssh user1@centos7
+```
+Creating directory '/home/user1'.
+[user1@centos7 ~]$ 
+```
+
+
