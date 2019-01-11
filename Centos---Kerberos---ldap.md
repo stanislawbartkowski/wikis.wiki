@@ -143,3 +143,41 @@ During my test, I used the Docker version: https://github.com/osixia/docker-open
 > docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env LDAP_DOMAIN="centos7.com" --name ldap --detach osixia/openldap<br>
 
 Important: the hostname **--hostname ldap.sb.com** should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work.
+The admin dn is "cn=admin,dc=centos7,dc=com" and password is admin. The base db is "dc=centos7,dc=com"
+* Kerberos client setup
+** Install client software
+> yum -y install openldap openldap-clients nss-pam-ldapd pam_ldap nscd autofs rpcbind nfs-utils
+** Test connection
+> ldapsearch -x -H ldap://ldap.sb.com -b dc=centos7,dc=com -D "cn=admin,dc=centos7,dc=com" -w admin
+```
+# extended LDIF
+#
+# LDAPv3
+# base <dc=centos7,dc=com> with scope subtree
+# filter: (objectclass=*)
+# requesting: ALL
+#
+
+# centos7.com
+dn: dc=centos7,dc=com
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: Example Inc.
+dc: centos7
+
+# admin, centos7.com
+dn: cn=admin,dc=centos7,dc=com
+objectClass: simpleSecurityObject
+objectClass: organizationalRole
+cn: admin
+description: LDAP administrator
+userPassword:: e1NTSEF9VnZsU3dYOTZ3ZmZSU1RWZWhFUG91dlcrU05EVlQrbHg=
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 3
+# numEntries: 2
+```
