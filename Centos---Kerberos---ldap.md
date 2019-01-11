@@ -339,5 +339,9 @@ Creating directory '/home/user1'.
 uid=2000(user1) gid=2000(ldapusers) grupy=2000(ldapusers) kontekst=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 ```
 # LDAP troubleshooting.
-Sometimes problems emerge. One method is to use *ssh* command vi -vv parameter.
-> 
+Sometimes problems emerge. One method is to use *ssh* command vi -vv parameter.<br>
+> ssh guest@centos7 -vv
+
+Another method is to launch *nslcd* daemon manually in debug mode and try to make out something from the output.
+> systemctl stop nslcd<br>
+> nslcd -d
