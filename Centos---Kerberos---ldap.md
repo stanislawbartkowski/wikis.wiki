@@ -243,7 +243,8 @@ objectClass: top
 uid: user2
 uidNumber: 2001
 ```
-The schema above contains user *cn=proxy,dc=centos7,dc=com* (password: secret), and two Linux accounts.
+The schema above contains user *cn=proxy,dc=centos7,dc=com* (password: secret), and two Linux accounts. ForLinux accounts the password is not provided here because the users are going to authenticate in Kerberos.
+
 * cn=proxy,dc=centos7,dc=com (readonly binding)
 * ou=users,dc=centos7,dc=com (subtree to keep Linux users)
 * * cn=ldapusers,ou=groups,dc=centos7,dc=com (ldapusers - Linux group)
@@ -327,11 +328,16 @@ user1:x:2000:2000:user1:/home/user1:/bin/bash
 user2:x:2001:2000:user2:/home/user2:/bin/bash
 ```
 Add pricipals for *user1* and *user2* in Kerberos and try to login as user1. Make sure that home directory is created and login shell is *bash*, not default *sh*.
-> kinit user1
+> kinit user1<br>
 > ssh user1@centos7
 ```
 Creating directory '/home/user1'.
 [user1@centos7 ~]$ 
 ```
-
-
+> id 
+```
+uid=2000(user1) gid=2000(ldapusers) grupy=2000(ldapusers) kontekst=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+```
+# LDAP troubleshooting.
+Sometimes problems emerge. One method is to use *ssh* command vi -vv parameter.
+> 
