@@ -183,3 +183,86 @@ result: 0 Success
 # numResponses: 3
 # numEntries: 2
 ```
+# Prepare simple LDAP schema
+
+It is a good practice to have a read-only user for scanning LDAP tree and do not use **admin** for this purpose. Also anonymous binding is not recommned for security reason.
+
+```
+# proxy, sb.my.com
+dn: cn=proxy,dc=centos7,dc=com
+cn: proxy
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+objectClass: top
+userPassword: secret
+
+# users, sb.my.com
+dn: ou=users,dc=centos7,dc=com
+cn: users
+objectClass: organizationalRole
+objectClass: top
+ou: users
+
+# groups, sb.my.com
+dn: ou=groups,dc=centos7,dc=com
+cn: groups
+objectClass: organizationalRole
+objectClass: top
+ou: groups
+
+# ldapusers, groups, sb.my.com
+dn: cn=ldapusers,ou=groups,dc=centos7,dc=com
+cn: ldapusers
+gidNumber: 2000
+objectClass: posixGroup
+objectClass: top
+
+# user1, users, sb.my.com
+dn: cn=user1,ou=users,dc=centos7,dc=com
+cn: user1
+gidNumber: 2000
+homeDirectory: /home/user1
+objectClass: account
+objectClass: posixAccount
+objectClass: shadowAccount
+objectClass: top
+uid: user1
+uidNumber: 2000
+loginShell: /bin/bash
+
+# user2, users, sb.my.com
+dn: cn=user2,ou=users,dc=centos7,dc=com
+cn: user2
+gidNumber: 2000
+homeDirectory: /home/user2
+objectClass: account
+objectClass: posixAccount
+objectClass: shadowAccount
+objectClass: top
+uid: user2
+uidNumber: 2001
+```
+The schema above contains **cn=proxy,dc=centos7,dc=com** (password: secret) user and two Linux accounts.
+* cn=proxy,dc=centos7,dc=com (readonly binding)
+* ou=users,dc=centos7,dc=com (subtree to keep Linux users)
+* * cn=ldapusers,ou=groups,dc=centos7,dc=com (ldapusers - Linux group)
+* ou=groups,dc=centos7,dc=com (subtree to keep Linux groups)
+* * cn=user1,ou=users,dc=centos7,dc=com (user1 - Linux user belonging to ldapuser group)
+* * cn=user2,ou=users,dc=centos7,dc=com (user2 - Linux user)
+Add schema to LDAP repository
+> ldapadd -x -D "cn=admin,dc=centos7,dc=com" -w admin -H ldap://ldap.sb.com  -f schema.ldif
+```
+adding new entry "cn=proxy,dc=centos7,dc=com"
+
+adding new entry "ou=users,dc=centos7,dc=com"
+
+adding new entry "ou=groups,dc=centos7,dc=com"
+
+adding new entry "cn=ldapusers,ou=groups,dc=centos7,dc=com"
+
+adding new entry "cn=user1,ou=users,dc=centos7,dc=com"
+
+adding new entry "cn=user2,ou=users,dc=centos7,dc=com"
+``` 
+
+
