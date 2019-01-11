@@ -124,7 +124,7 @@ Pay attention to knvo number equals to one.
 Obtain Kerberos ticket on a separate machine.
 > kinit guest<br>
 
-Login as guest user to the CentOS host. The guest should be logged without bothering about the password.
+Login as a guest user to the CentOS host. The guest should be logged without bothering about the password.
 >  ssh guest@centos7
 ```
 Last login: Fri Jan 11 00:16:55 2019 from kerberos
@@ -139,7 +139,7 @@ Next weapon is to run **sshd** daemon manually on the CentOS machine with -d (de
 > systemctl stop sshd <br>
 > /usr/sbin/sshd -d -d -d
 # Install OpenLDAP host with LDAPS enabled
-During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, the auto-generated certficates. For more serious purpose, more reliable certificates should be deployed, follow the remakrd on the web page.
+During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, the auto-generated certificates. For more serious purpose, more reliable certificates should be deployed, follow the remarks on the web page.
 > docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env LDAP_DOMAIN="centos7.com" --name ldap --detach osixia/openldap<br>
 
 Important: the hostname **--hostname ldap.sb.com** should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work.
@@ -185,7 +185,8 @@ result: 0 Success
 ```
 # Prepare simple LDAP schema
 
-It is a good practice to have a read-only user for scanning LDAP tree and do not use **admin** for this purpose. Also anonymous binding is not recommned for security reason.
+## Deploy schema
+It is a good practice to have a read-only user for scanning LDAP tree and do not use **admin** for this purpose. Also anonymous binding is not recommended for security reason.
 
 ```
 # proxy, sb.my.com
@@ -242,14 +243,16 @@ objectClass: top
 uid: user2
 uidNumber: 2001
 ```
-The schema above contains **cn=proxy,dc=centos7,dc=com** (password: secret) user and two Linux accounts.
+The schema above contains user *cn=proxy,dc=centos7,dc=com* (password: secret), and two Linux accounts.
 * cn=proxy,dc=centos7,dc=com (readonly binding)
 * ou=users,dc=centos7,dc=com (subtree to keep Linux users)
 * * cn=ldapusers,ou=groups,dc=centos7,dc=com (ldapusers - Linux group)
 * ou=groups,dc=centos7,dc=com (subtree to keep Linux groups)
 * * cn=user1,ou=users,dc=centos7,dc=com (user1 - Linux user belonging to ldapuser group)
-* * cn=user2,ou=users,dc=centos7,dc=com (user2 - Linux user)
-Add schema to LDAP repository
+* * cn=user2,ou=users,dc=centos7,dc=com (user2 - Linux user)<br>
+
+Add schema to LDAP repository<br>
+
 > ldapadd -x -D "cn=admin,dc=centos7,dc=com" -w admin -H ldap://ldap.sb.com  -f schema.ldif
 ```
 adding new entry "cn=proxy,dc=centos7,dc=com"
@@ -264,5 +267,13 @@ adding new entry "cn=user1,ou=users,dc=centos7,dc=com"
 
 adding new entry "cn=user2,ou=users,dc=centos7,dc=com"
 ``` 
-
-
+## Make LDAP readonly user
+Prepare LDIF file to grant *cn=proxy,dc=centos7,dc=com* 
+```
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+add: olcAccess
+olcAccess: {1}to dn.subtree="dc=centos7,dc=com" by dn="cn=proxy,dc=centos7,dc=com" read by 
+```
+The search order is {1}. Configuration administrator is *cn=admin,cn=config*, default password is *config*.
+> ldapmodify  -H ldap://ldap.sb.com -w config -D cn=admin,cn=config -f acl.ldif
