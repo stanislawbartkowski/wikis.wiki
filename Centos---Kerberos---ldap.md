@@ -286,7 +286,25 @@ Test whether *proxy* user can read LDAP tree.<br>
 The command should output the whole LDAP subtree.
 # Enable CentOS LDAP authorization
 
+## Configure
+
 > authconfig --enableldap --ldapserver=ldap://ldap.sb.com:389/ --ldapbasedn="dc=centos7,dc=com" --enablemkhomedir --enablecache --disablefingerprint --kickstart <br>
+
+Manually modify */etc/nslcd.conf* and add *proxy* user. Also uncomment /bin/bash shell for LDAP users.
+
+```
+........
+# The distinguished name to bind to the server with.
+# Optional: default is to bind anonymously.
+binddn cn=proxy,dc=centos7,dc=com
+# The credentials to bind with.
+# Optional: default is no credentials.
+# Note that if you set a bindpw you should check the permissions of this file.
+bindpw secret
+........
+map    passwd loginShell    "/bin/bash"
+...
+```
 > systemctl restart nscd <br>
 > systemctl restart autofs <br>
 > systemctl enable nslcd <br>
