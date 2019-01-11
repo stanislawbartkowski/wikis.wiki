@@ -375,9 +375,18 @@ SSL-Session:
 ```
 ## Copy LDAP server CA and SSL certificates.
 
-The certificates should be copied from LDAP server. Because certificates are plain text files, can be copied by simply copy and paste. In the case of docker container, it is possible to get into docker using command:
+The certificates should be copied from LDAP server. Because certificates are plain text files, can be copied by simply copy and paste. In the case of docker container, it is possible to get into docker using a command:
 > docker exec -it ldap bash
-Then change to */container/service/slapd/assets/certs* directory and copy and paste three files: ca.crt, ldap.crt and ldap.key. The files should be placed in /etc/openldap/cert directory on CentOS server. The ldap.key should be not readable by outside world, so the permissions should be set Linux *600*.
+Then change to */container/service/slapd/assets/certs* directory and copy and paste three files: ca.crt, ldap.crt and ldap.key. The files should be placed in */etc/openldap/cacerts* directory on CentOS server. The ldap.key should be not readable by the outside world, so the permissions should be set Linux *600*.
+```
+/etc/openldap/cacerts
+[root@centos7 cacerts]# ll
+razem 12
+-rw-r--r--. 1 root root 1043 01-12 00:56 ca.crt
+-rw-r--r--. 1 root root 1043 01-12 00:56 ldap.crt
+-rw-------. 1 root root  289 01-12 00:57 ldap.key
+[root@centos7 cacerts]# 
+```
 
 
 
