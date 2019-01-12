@@ -452,7 +452,16 @@ To test it, relax SELinux temporarily:<br>
 > systemctl restart nslcd<br>
 > getent group<br>
 
-If LDAP groups are returned correctly, it means that *nslcd* is confined by SELinux. Of course, disabling SELinux for good is not an option because we want to harden, not to soften, security. The solution is extending security policy for *nslcd_t* service.
+If LDAP groups are returned correctly, it means that *nslcd* is confined by SELinux. Of course, disabling SELinux for good is not an option because we want to harden, not to soften, security. The solution is extending security policy for *nslcd_t* service.<br>
 Install additional packages to deal with SELinux
-> yum install setools-console policycoreutils-python
+> yum install setools-console policycoreutils-python<br>
+
+Extend policy for nslcd service and rerun the test.<br>
+> cat /var/log/audit/audit.log | audit2allow -a -M tmp<br>
+> semodule -i tmp.pp<br>
+> setenforce 1<br>
+> systemctl restart nslcd<br>
+> getent group<br>
+> getent passwd
+
 
