@@ -439,7 +439,8 @@ tls_cacertdir /etc/openldap/certs
 ## Test
 > getent group<br>
 > getent passwd<br>
-The output should report *ldapusers* groups and *user1* and *user2* users.
+
+The output should report *ldapusers* group and *user1* and *user2* users.
 ## nslcd daemon and SELinux
 *nslcd* running as a systemctl service can be denied access to /tmp directory and the users and groups are not extracted from LDAP server. In */var/log/audit/audit.log* file look for entries like:
 ```
