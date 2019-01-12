@@ -103,12 +103,12 @@ Add host credentials to the Kerberos
 > addprinc -randkey host/centos7.sb.com@CENTOS.COM.REALM<br>
 > addprinc -randkey host/centos7@CENTOS.COM.REALM<br>
 
-The host credentials should be added to the /etc/krb5.keytab store on the host machine. But there is one tip to remember. The **kvno** number for the credentials should be equal to one. So before exporting credentials to the keytab file, **purgekeys** command should launched to zero the kvno number. 
+The host credentials should be added to the /etc/krb5.keytab store on the host machine. But there is one tip to remember. The *kvno* number for the credentials should be equal to one. So before exporting credentials to the keytab file, *purgekeys* command should be launched to zero the kvno number. 
 
 > purgekeys -all host/centos7.sb.com@CENTOS.COM.REALM<br>
 > purgekeys -all host/centos7@CENTOS.COM.REALM<br>
 
-Then run **ktadd** command. Because every execution of ktadd increases the kvno number, the kvno number at this moment is one as desired. If the **kadmin** is executed on the CentOS machine the default output is /etc/krb5.keytab as needed. If the command is executed on a separate machine then the output should be transported to the CentOS host machine.
+Then run *ktadd* command. Because every execution of ktadd increases the kvno number, the kvno number at this moment is one as desired. The next time it would be 2. If the *kadmin* is executed on the CentOS machine, the default output is */etc/krb5.keytab* as needed. If the command is executed on a separate machine then the output should be transported to the CentOS host machine.
 
 > ktadd host/centos7.sb.com@CENTOS.COM.REALM<br>
 > ktadd host/centos7@CENTOS.COM.REALM<br>
@@ -142,7 +142,7 @@ Next weapon is to run **sshd** daemon manually on the CentOS machine with -d (de
 During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, the auto-generated certificates. For more serious purpose, more reliable certificates should be deployed, follow the remarks on the web page.
 > docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env LDAP_DOMAIN="centos7.com" --name ldap --detach osixia/openldap<br>
 
-Important: the hostname **--hostname ldap.sb.com** should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work.
+Important: the hostname *--hostname ldap.sb.com* should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work.
 The admin dn is "cn=admin,dc=centos7,dc=com" and password is admin. The base db is "dc=centos7,dc=com"
 # Kerberos client setup
 ## Install client software
