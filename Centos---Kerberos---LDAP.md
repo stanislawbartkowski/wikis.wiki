@@ -398,11 +398,11 @@ Certificate Nickname                                         Trust Attributes
 LDAP CA                                                      CT,, 
 ```
 ## Test LDAP+TLS and certificate
-Verify that parameters TLS_CACERTDIR points to */etc/openldap/cacerts* directory.
+Verify that parameters TLS_CACERTDIR points to */etc/openldap/certs* directory.
 >  cat /etc/openldap/ldap.conf
 ```
 .....
-TLS_CACERTDIR /etc/openldap/cacerts
+TLS_CACERTDIR /etc/openldap/certs
 ```
 In the root home directory create a file:
 > vi .ldaprc 
