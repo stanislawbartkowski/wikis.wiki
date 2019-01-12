@@ -411,3 +411,6 @@ dsa
 ```
 Run ldapsearch against secure port.<br>
 > ldapsearch -H ldaps://ldap.sb.com -b dc=centos7,dc=com -D "cn=admin,dc=centos7,dc=com" -w admin 
+The command should output the same result when using non-secure port *ldap*
+# Enable CentOS LDAP for secure LDAP+TLS
+> authconfig --enableldaptls --update
