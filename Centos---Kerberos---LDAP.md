@@ -407,6 +407,7 @@ TLS_CACERTDIR /etc/openldap/cacerts
 In the root home directory create a file:
 > vi .ldaprc 
 ```
+dsa
 ```
 Run ldapsearch against secure port.<br>
 > ldapsearch -H ldaps://ldap.sb.com -b dc=centos7,dc=com -D "cn=admin,dc=centos7,dc=com" -w admin 
