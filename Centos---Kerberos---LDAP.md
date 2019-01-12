@@ -442,8 +442,9 @@ tls_cacertdir /etc/openldap/certs
 The output should report *ldapusers* groups and *user1* and *user2* users.
 ## nslcd daemon and SELinux
 *nslcd* running as a systemctl service can be denied access to /tmp directory and the users and groups are not extracted from LDAP server. To test it, relax SELinux temporarily:<br>
-> setenforce 0
-> systemctl restart nslcd
-> getent group
+> setenforce 0<br>
+> systemctl restart nslcd<br>
+> getent group<br>
+
 If LDAP groups are returned correctly, it means that *nslcd* is confined by SELinux. Of course, disabling SELinux for good is not an option because we want to harden, not to soften, security. The solution is extending security policy for *nslcd_t* service.
 
