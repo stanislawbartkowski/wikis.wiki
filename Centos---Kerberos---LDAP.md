@@ -441,10 +441,18 @@ tls_cacertdir /etc/openldap/certs
 > getent passwd<br>
 The output should report *ldapusers* groups and *user1* and *user2* users.
 ## nslcd daemon and SELinux
-*nslcd* running as a systemctl service can be denied access to /tmp directory and the users and groups are not extracted from LDAP server. To test it, relax SELinux temporarily:<br>
+*nslcd* running as a systemctl service can be denied access to /tmp directory and the users and groups are not extracted from LDAP server. In */var/log/audit/audit.log* file look for entries like:
+```
+type=AVC msg=audit(1547120540.771:482): avc:  denied  { write } for  pid=14179 comm="nslcd" name="tmp" dev="dm-0" ino=16777288 scontext=system_u:system_r:nslcd_t:s0 tcontext=system_u:object_r:tmp_t:s0 tclass=dir permissive=0
+type=SYSCALL msg=audit(1547120540.771:482): arch=c000003e syscall=83 success=no exit=-13 a0=7fe4a8036240 a1=1c0 a2=ffffffffffffff60 a3=313833 items=0 ppid=1 pid=14179 auid=4294967295 uid=65 gid=55 euid=65 suid=65 fsuid=65 egid=55 sgid=55 fsgid=55 tty=(none) ses=4294967295 comm="nslcd" exe="/usr/sbin/nslcd" subj=system_u:system_r:nslcd_t:s0 key=(null)
+type=PROCTITLE msg=audit(1547120540.771:482): proctitle="/usr/sbin/nslcd"
+```
+To test it, relax SELinux temporarily:<br>
 > setenforce 0<br>
 > systemctl restart nslcd<br>
 > getent group<br>
 
 If LDAP groups are returned correctly, it means that *nslcd* is confined by SELinux. Of course, disabling SELinux for good is not an option because we want to harden, not to soften, security. The solution is extending security policy for *nslcd_t* service.
+Install additional packages to deal with SELinux
+> yum install setools-console policycoreutils-python
 
