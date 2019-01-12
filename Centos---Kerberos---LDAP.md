@@ -376,14 +376,16 @@ SSL-Session:
 ## Copy LDAP server CA and SSL certificates.
 The certificates should be copied from LDAP server. Because certificates are plain text files, can be copied by simply copy and paste. In the case of docker container, it is possible to get into docker using a command:
 > docker exec -it ldap bash
-Then change to */container/service/slapd/assets/certs* directory and copy and paste three files: ca.crt, ldap.crt and ldap.key. The files should be placed in */etc/openldap/cacerts* directory on CentOS server. The ldap.key should be not readable by the outside world, so the permissions should be set Linux *600*.
+Then change to */container/service/slapd/assets/certs* directory and copy and paste three files: ca.crt, ldap.crt and ldap.key. The files should be placed in */etc/openldap/cacerts* directory on CentOS server. The ldap.key should be not readable by the outside world, so the permissions should be set Linux *600*. Also the ownership should be restricted to nslcd user.<br>
+> chown nslcd:ldap /etc/openldap/cacerts/*
 ```
 /etc/openldap/cacerts
 [root@centos7 cacerts]# ll
+[root@centos7 etc]# ll /etc/openldap/cacerts/
 razem 12
--rw-r--r--. 1 root root 1043 01-12 00:56 ca.crt
--rw-r--r--. 1 root root 1043 01-12 00:56 ldap.crt
--rw-------. 1 root root  289 01-12 00:57 ldap.key
+-rw-r--r--. 1 nslcd ldap 1043 01-12 00:56 ca.crt
+-rw-r--r--. 1 nslcd ldap 1095 01-12 01:43 ldap.crt
+-rw-------. 1 nslcd ldap  288 01-12 01:22 ldap.key
 [root@centos7 cacerts]# 
 ```
 Add *ca.crt* to */etc/openldap/certs* NSS database.<br>
@@ -414,3 +416,21 @@ Run ldapsearch against secure port.<br>
 The command should output the same result when using non-secure port *ldap*
 # Enable CentOS LDAP for secure LDAP+TLS
 > authconfig --enableldaptls --update
+Update configuration file manually.
+> vi /etc/nslcd.conf <br>
+Important: comment out *ssl start_tls*. It is in conflict with ldaps in uri parameter.
+
+```
+........
+uri ldaps://ldap.sb.com
+........
+# Client certificate and key
+# Use these, if your server requires client authentication.
+tls_cert  /etc/openldap/cacerts/ldap.crt
+tls_key  /etc/openldap/cacerts/ldap.key
+.....
+#ssl start_tls
+tls_cacertdir /etc/openldap/certs
+```
+> systemctl restart nslcd
+## Test
