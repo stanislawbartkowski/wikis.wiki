@@ -387,7 +387,16 @@ razem 12
 -rw-------. 1 root root  289 01-12 00:57 ldap.key
 [root@centos7 cacerts]# 
 ```
+Add *ca.crt* to */etc/openldap/certs* NSS database.<br>
+> certutil -d /etc/openldap/certs/ -A -n "LDAP CA" -t CT,, -a -i /etc/openldap/cacerts/ca.crt
+Check that certificate is present in the database.
+>  certutil -L -d /etc/openldap/certs/
+```
 
+Certificate Nickname                                         Trust Attributes
+                                                             SSL,S/MIME,JAR/XPI
 
+LDAP CA                                                      CT,, 
+```
 
 
