@@ -107,7 +107,7 @@ guest@centos7's password:
 # Kerberos passwordless login
 ## Configure
 It is a recommended method of authentication. Obtain a Kerberos ticket on the client machine and log in to the CentOS host without passing a password across the network.<br>
-On the client side, verify the *ssh_config* file and make sure the following parameters are enabled. Parameter *GSSAPIDelegateCredentials* causes that the Kerberos ticket is transported from local host to the receiving end and it is not necessary to authenticate again to obtain a Kerberos ticker.<br>
+On the client side, verify the *ssh_config* file and make sure the following parameters are enabled. Parameter *GSSAPIDelegateCredentials* causes that the Kerberos ticket is transported from local host to the receiving end and it is not necessary to authenticate again to obtain a Kerberos ticket.<br>
 > vi /etc/ssh/ssh_config
 ```
 Host *
