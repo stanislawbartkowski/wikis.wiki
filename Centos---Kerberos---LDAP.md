@@ -66,7 +66,7 @@ Enter password for principal "guest@CENTOS.COM.REALM":
 Re-enter password for principal "guest@CENTOS.COM.REALM": 
 Principal "guest@CENTOS.COM.REALM" created.
 ```
-Authenticate as newly created **guest** and get ticket.
+Authenticate as newly created **guest** and get a ticket.
 > kinit guest
 > klist
 ```
@@ -84,6 +84,15 @@ More details: https://www.certdepot.net/rhel7-configure-system-authenticate-usin
 > authconfig --enablekrb5 --update<br>
 > systemctl reload sshd<br>
 
+Review the sshd_config file. Make sure that the following parameters are enabled.
+> vi /etc/ssh/sshd_config
+```
+..........
+# GSSAPI options
+GSSAPIAuthentication yes
+GSSAPICleanupCredentials yes
+..........
+```
 ## Test
 Add user guest (without password)
 > adduser guest
@@ -96,7 +105,14 @@ guest@centos7's password:
 ```
 # Kerberos passwordless login
 ## Configure
-It is the recommended method of authentication. Get a Kerberos ticket on the client machine and log in to the CentOS host without passing a password across the network.
+It is the recommended method of authentication. Obtain a Kerberos ticket on the client machine and log in to the CentOS host without passing a password across the network.
+On the client side, verify the *ssh_config* file and make sure the following parameters are enabled. Parameter *GSSAPIDelegateCredentials* causes that the Kerberos ticket is transported from local host to the receiving end and it is not necessary to authenticate again to obtain a Kerberos ticker.<br>
+> vi /etc/ssh/ssh_config
+```
+Host *
+        GSSAPIAuthentication yes
+        GSSAPIDelegateCredentials yes
+```
 Add host credentials to the Kerberos
 
 > kadmin -p admin/admin<br>
@@ -139,7 +155,7 @@ Next weapon is to run **sshd** daemon manually on the CentOS machine with -d (de
 > systemctl stop sshd <br>
 > /usr/sbin/sshd -d -d -d
 # Install OpenLDAP host with LDAPS enabled
-During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, the auto-generated certificates. For more serious purpose, more reliable certificates should be deployed, follow the remarks on the web page.
+During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, the auto-generated certificates. For a more serious purpose, more reliable certificates should be deployed, follow the remarks on the web page.
 > docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env LDAP_DOMAIN="centos7.com" --name ldap --detach osixia/openldap<br>
 
 Important: the hostname *--hostname ldap.sb.com* should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work.
