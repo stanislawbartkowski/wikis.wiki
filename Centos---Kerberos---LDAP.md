@@ -161,7 +161,7 @@ Next weapon is to run **sshd** daemon manually on the CentOS machine with -d (de
 > systemctl stop sshd <br>
 > /usr/sbin/sshd -d -d -d
 # Install OpenLDAP host with LDAPS enabled
-During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, the auto-generated certificates. For a more serious purpose, more reliable certificates should be deployed, follow the remarks on the web page.
+During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, use the auto-generated certificates. For a more serious purpose, more reliable certificates should be deployed, follow the remarks on the web page.
 > docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env LDAP_DOMAIN="centos7.com" --name ldap --detach osixia/openldap<br>
 
 Important: the hostname *--hostname ldap.sb.com* should match the hostname used in LDAP authorization. Otherwise, LDAPS (secure LDAP) will not work.
