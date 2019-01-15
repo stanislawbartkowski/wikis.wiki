@@ -41,6 +41,7 @@ Configure<br>
 CENTOS.COM.REALM = {
   kdc = kerberos.sb.com
   admin_server = kerberos.sb.com
+  default_domain = sb.com
  }
 ```
 Verify connection:
@@ -68,7 +69,7 @@ Re-enter password for principal "guest@CENTOS.COM.REALM":
 Principal "guest@CENTOS.COM.REALM" created.
 ```
 Authenticate as newly created **guest** and get a ticket.
-> kinit guest
+> kinit guest<br>
 > klist
 ```
 Ticket cache: KEYRING:persistent:0:0
@@ -100,7 +101,8 @@ Add host credentials to the Kerberos
 > addprinc -randkey host/centos7.sb.com@CENTOS.COM.REALM<br>
 > addprinc -randkey host/centos7@CENTOS.COM.REALM<br>
 
-The host credentials should be added to the /etc/krb5.keytab store on the host machine. But there is one tip to remember. The *kvno* number for the credentials should be equal to one. So before exporting credentials to the keytab file, *purgekeys* command should be launched to zero the kvno number. 
+The host credentials should be added to the /etc/krb5.keytab store on the host machine. But there is one tip to remember. The *kvno* number for the credentials should be equal to one. So before exporting credentials to the keytab file, *purgekeys* command should be launched to zero the kvno number. <br>
+Remark: if *default_domain* parameter is set in */etc/krb5.conf* then *host/centos* principal (without domain name) can be ignored.
 
 > purgekeys -all host/centos7.sb.com@CENTOS.COM.REALM<br>
 > purgekeys -all host/centos7@CENTOS.COM.REALM<br>
