@@ -486,5 +486,20 @@ Extend policy for nslcd service and rerun the test.<br>
 > systemctl restart nslcd<br>
 > getent group<br>
 > getent passwd
+# FreeIPA
+Using FreeIPA is a weight off someone's shoulders. It automizes most of the task including LDAPS. Only some usefull information.
+* Install FreeIPA https://computingforgeeks.com/install-freeipa-server-centos-7/
+* Open necessary ports.
+>firewall-cmd  --permanent --add-port=88/tcp <br>
+>firewall-cmd  --permanent --add-port=389/tcp <br>
+>firewall-cmd  --permanent --add-port=443/tcp <br>
+* Client machine https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/identity_management_guide/linux-manual
+* GUI: https://{IPA host name}/ipa/ui/#/e/user/search
+* Run ipa-client-install
+* To enable home directory creation:
+> authconfig --enablemkhomedir --update<br>
+> systemctl restart sshd
+
+
 
 
