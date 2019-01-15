@@ -34,8 +34,11 @@ Install Kerberos client software on CentOS machine
 Configure<br>
 >vi /etc/krb5.conf
 ```
+[libdefaults]
 ............
  default_realm = CENTOS.COM.REALM
+ dns_canonicalize_hostname = false
+
 ............
 [realms]
 CENTOS.COM.REALM = {
