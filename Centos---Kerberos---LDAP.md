@@ -94,26 +94,6 @@ GSSAPIAuthentication yes
 GSSAPICleanupCredentials yes
 ..........
 ```
-## Test
-Add user guest (without password)
-> adduser guest
-
-Login as user guest
->ssh guest@centos7  (use password defined while the principal **guest** was created in Kerberos)
-```
-guest@centos7's password: 
-[guest@centos7 ~]$ 
-```
-# Kerberos passwordless login
-## Configure
-It is a recommended method of authentication. Obtain a Kerberos ticket on the client machine and log in to the CentOS host without passing a password across the network.<br>
-On the client side, verify the *ssh_config* file and make sure the following parameters are enabled. Parameter *GSSAPIDelegateCredentials* causes that the Kerberos ticket is transported from local host to the receiving end and it is not necessary to authenticate again to obtain a Kerberos ticket.<br>
-> vi /etc/ssh/ssh_config
-```
-Host *
-        GSSAPIAuthentication yes
-        GSSAPIDelegateCredentials yes
-```
 Add host credentials to the Kerberos
 
 > kadmin -p admin/admin<br>
@@ -137,6 +117,26 @@ Entry for principal host/centos7@CENTOS.COM.REALM with kvno 1, encryption type a
 Entry for principal host/centos7@CENTOS.COM.REALM with kvno 1, encryption type aes128-cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.
 ```
 Pay attention to knvo number equals to one.
+## Test
+Add user guest (without password)
+> adduser guest
+
+Login as user guest
+>ssh guest@centos7  (use password defined while the principal **guest** was created in Kerberos)
+```
+guest@centos7's password: 
+[guest@centos7 ~]$ 
+```
+# Kerberos passwordless login
+## Configure
+It is a recommended method of authentication. Obtain a Kerberos ticket on the client machine and log in to the CentOS host without passing a password across the network.<br>
+On the client side, verify the *ssh_config* file and make sure the following parameters are enabled. Parameter *GSSAPIDelegateCredentials* causes that the Kerberos ticket is transported from local host to the receiving end and it is not necessary to authenticate again to obtain a Kerberos ticket.<br>
+> vi /etc/ssh/ssh_config
+```
+Host *
+        GSSAPIAuthentication yes
+        GSSAPIDelegateCredentials yes
+```
 ## Test
 Obtain Kerberos ticket on a separate machine.
 > kinit guest<br>
