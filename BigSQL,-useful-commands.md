@@ -78,7 +78,26 @@ $BIGSQL_HOME/libexec/sched internal getPartitionEliminationInfo 2>/dev/null
 >  db2 +w "select INSERT_TIMESTAMP,ROWS_RETURNED,ROWS_READ, MEMBER, EXT_TABLE_READ_VOLUME,EXT_TABLE_RECV_VOLUME,EXT_TABLE_RECVS_TOTAL,EXT_TABLE_RECV_WAIT_TIME,FCM_TQ_RECV_WAIT_TIME,FCM_RECV_WAIT_TIME,VARCHAR(STMT_TEXT,50) AS STMT_TEXT FROM TABLE(MON_GET_PKG_CACHE_STMT(NULL, NULL,NULL,NULL)) WHERE MEMBER=0"
 ## Application handle for current connection
 >  db2 "select application_handle, application_name, application_id, member, rows_read from table(sysproc.mon_get_connection(sysproc.mon_get_application_handle(), -1)) as conn"
-
+## Hive-BigSQL synchronization
+> db2 "SELECT DISTINCT PROCEDURE_NAME from SYSTOOLS.ADMIN_TASK_LIST"<br>
+> db2 "SELECT TASKID, STATUS, SQLCODE, SQLSTATE, RC,VARCHAR( SQLERRM( 'SQL' || CHAR( ABS(SQLCODE) ),SQLERRMC, x'FF', 'en_US', 1 ), 256) AS MSG_TXT FROM SYSTOOLS.ADMIN_TASK_STATUS"
+## All database locks
+> db2 "select * from table(MON_GET_LOCKS(NULL,-2))"
+## Applications waiting 
+> db2 "SELECT * FROM TABLE (MON_GET_APPL_LOCKWAIT(NULL, -2))"
+## Identify the lock
+Identify the agent<br>
+> db2 list application show detail | grep Lock<br>
+Identify the owner of the lock<br>
+> db2 get snapshot for locks for application agentid 
+## Parquet schema
+> hadoop jar  /var/iophome/bigsql/eh2krjc/parquet-tools-1.6.0-IBM-7.jar schema -d  hdfs://(parquet HDFS file).parquet
+## Memory statistics
+> db2pd -dbptnmem
+## Collect statistics
+> db2 "RUNSTATS ON TABLE (table name with schema) WITH DISTRIBUTION"
+## Check statistics
+> db2 "SELECT * FROM SYSSTAT.COLUMNS WHERE TABNAME='table name'"
 
 
 
