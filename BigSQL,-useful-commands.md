@@ -35,7 +35,7 @@ Output a list of invalid views<br>
 > select rtrim(tabschema) || '.' || tabname, tbspace from syscat.tables where tbspaceid > 1 and tbspace <> 'SYSTOOLSPACE'
 ## List of database schemas
 >  db2 "select * from syscat.schemata"
-## View body
+## Body of the view
 > db2 "SELECT TEXT FROM SYSCAT.VIEWS WHERE VIEWNAME = 'view name' and viewschema = 'view schema'"
 ## Discover the owner of the table
 > db2 "SELECT VARCHAR(TABSCHEMA,20),VARCHAR(OWNER,20) FROM SYSCAT.TABLES WHERE TABNAME = 'table name'"
