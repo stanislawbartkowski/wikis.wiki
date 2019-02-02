@@ -70,5 +70,13 @@ uid=1603200500(administrator) gid=1603200513(domain users) grupy=1603200513(doma
 There is no general rule how to position Linux user in Active Directory domain. But assume that we do not want to mix regular Windows user and Linux users. So the approach is to create a separate container for Linux users and restrict CentOS only to this set of users and groups. It does not make any sense to allow AD Administrator to login as Linux user.<br>
 So I created a separate container *CN=centos,DC=fyre,DC=net* in AD and two users *user1* and *user2* belonging to *centosuser* group. 
 
+![alt](https://github.com/stanislawbartkowski/wikis/blob/master/Zrzut%20ekranu%20z%202019-02-03%2000-06-33.png)
+```
+[root@C11 ~]# id user1
+uid=1603201215(user1) gid=1603200513(domain users) grupy=1603200513(domain users),1603201214(centosgroup)
+[root@C11 ~]# id user2
+uid=1603201216(user2) gid=1603200513(domain users) grupy=1603200513(domain users),1603201214(centosgroup)
+[root@C11 ~]# 
+```
 
 
