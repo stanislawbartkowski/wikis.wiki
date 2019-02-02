@@ -25,7 +25,8 @@ fyre.net
 ```
 ## Join AD Domain
 It is the only moment when AD Administrator credentials are necessary.
-* realm join verse1.fyre.net
+* realm join verse1.fyre.net 
+(Administrator password should be at hand)
 This command should configure /etc/krb5.conf and /etc/sssd/sssd.conf. Also proper entry in AD Directory container should be created.
 * realm list
 ```
@@ -44,3 +45,6 @@ fyre.net
   login-formats: %U@fyre.net
   login-policy: allow-realm-logins
 ```
+
+![alt text](https://github.com/stanislawbartkowski/wikis/blob/master/Zrzut%20ekranu%20z%202019-02-02%2023-34-37.png)
+
