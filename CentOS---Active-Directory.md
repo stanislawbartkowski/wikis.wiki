@@ -8,7 +8,7 @@ Very important thing: Active Directory Domain name should match Windows 2016 hos
 ## Install client software
 * yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y
 ## Check that AD Domain is visible
-* realm discover verse1.fyre.net
+> realm discover verse1.fyre.net
 ```
 fyre.net
   type: kerberos
@@ -25,10 +25,11 @@ fyre.net
 ```
 ## Join AD Domain
 It is the only moment when AD Administrator credentials are necessary.
-* realm join verse1.fyre.net 
-(Administrator password should be at hand)
-This command should configure /etc/krb5.conf and /etc/sssd/sssd.conf. Also proper entry in AD Directory container should be created.
-* realm list
+> realm join verse1.fyre.net<br>
+
+(Administrator password should be at hand)<br>
+This command will configure /etc/krb5.conf and /etc/sssd/sssd.conf. Also proper entry in AD Directory container should be created and AD authentication is ready.
+> realm list
 ```
 fyre.net
   type: kerberos
@@ -47,4 +48,27 @@ fyre.net
 ```
 
 ![alt text](https://github.com/stanislawbartkowski/wikis/blob/master/Zrzut%20ekranu%20z%202019-02-02%2023-34-37.png)
+> id Administrator@FYRE.NET<br>
+```
+uid=1603200500(administrator@fyre.net) gid=1603200513(domain users@fyre.net) grupy=1603200513(domain users@fyre.net),1603200520(group policy creator owners@fyre.net),1603200519(enterprise admins@fyre.net),1603200572(denied rodc password replication group@fyre.net),1603200518(schema admins@fyre.net),1603200512(domain admins@fyre.net)
+```
+## Drop domain name from user name
+It does not make sense to qualify user name with domain name if we are not going to authenticate in several AD domains.<br>
+Modify /etc/sssd/sssd.conf<br>
+```
+use_fully_qualified_names = False
+fallback_homedir = /home/%u
+```
+Restart sssd after applying changes. The domain name is not required any longer and also user home directory is not qualified with domain name whatsoever.
+> systemctl restart sssd<br>
+
+> id Administrator
+```
+uid=1603200500(administrator) gid=1603200513(domain users) grupy=1603200513(domain users),1603200520(group policy creator owners),1603200519(enterprise admins),1603200572(denied rodc password replication group),1603200518(schema admins),1603200512(domain admins)
+```
+## Create users in Active Directory
+There is no general rule how to position Linux user in Active Directory domain. But assume that we do not want to mix regular Windows user and Linux users. So the approach is to create a separate container for Linux users and restrict CentOS only to this set of users and groups. It does not make any sense to allow AD Administrator to login as Linux user.<br>
+So I created a separate container *CN=centos,DC=fyre,DC=net* in AD and two users *user1* and *user2* belonging to *centosuser* group. 
+
+
 
