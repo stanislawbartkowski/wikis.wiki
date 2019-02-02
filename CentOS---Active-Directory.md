@@ -78,5 +78,38 @@ uid=1603201215(user1) gid=1603200513(domain users) grupy=1603200513(domain users
 uid=1603201216(user2) gid=1603200513(domain users) grupy=1603200513(domain users),1603201214(centosgroup)
 [root@C11 ~]# 
 ```
+## Logon from remote host as new Linux user
+```
+ssh user1@c11
+user1@c11's password: 
+Creating home directory for user1.
+[user1@C11 ~]$ pwd
+/home/user1
+[user1@C11 ~]$ 
+```
+User home directory should be created without domain name.
+## Passwordless connection using Kerbers authentication
+Configure remote Kerberos client
+* vi /etc/krb5.conf
+```
+.............
+[realms]
+ FYRE.NET = {
+  kdc = verse1.fyre.net
+  admin_server = verse1.fyre.net
+ }
+```
+* kinit user1@FYRE.NET:
+```
+Password for user1@FYRE.NET: 
+```
+* klist
+```
+Ticket cache: KEYRING:persistent:1001:1001
+Default principal: user1@FYRE.NET
 
-
+Valid starting       Expires              Service principal
+03.02.2019 00:22:24  03.02.2019 10:22:24  krbtgt/FYRE.NET@FYRE.NET
+	renew until 10.02.2019 00:22:21
+```
+Log into CentOS again, the password should not be requested again.
