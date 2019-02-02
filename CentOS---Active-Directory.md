@@ -90,7 +90,7 @@ Creating home directory for user1.
 User home directory should be created without domain name.
 ## Passwordless connection using Kerbers authentication
 Configure remote Kerberos client
-* vi /etc/krb5.conf
+> vi /etc/krb5.conf
 ```
 .............
 [realms]
@@ -99,11 +99,11 @@ Configure remote Kerberos client
   admin_server = verse1.fyre.net
  }
 ```
-* kinit user1@FYRE.NET:
+> kinit user1@FYRE.NET
 ```
 Password for user1@FYRE.NET: 
 ```
-* klist
+> klist
 ```
 Ticket cache: KEYRING:persistent:1001:1001
 Default principal: user1@FYRE.NET
