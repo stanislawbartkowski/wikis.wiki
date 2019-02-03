@@ -113,3 +113,21 @@ Valid starting       Expires              Service principal
 	renew until 10.02.2019 00:22:21
 ```
 Log into CentOS again, the password should not be requested again.
+## Troubleshooting
+Run *ssh* command with -v parameter
+> ssh user1@c11 -vv
+Enable more talkative logging for sssd daemno
+> vi /etc/sssd/sssd
+```
+[sssd]
+.........
+debug_level=9
+
+[domain/fyre.net]
+.............
+debug_level=9
+
+```
+Run *sshd* daemon in debug mode
+> systemctl stop sshd<br>
+> /usr/sbin/sshd -d -d  -d
