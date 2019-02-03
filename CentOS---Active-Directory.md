@@ -6,7 +6,7 @@ The purpose is to have Linux users and groups managed by Active Directory. The u
 CentOS hosts and Windows Active Directory is up and running.<br>
 Lessons learnt.
  * Active Directory Domain name should match Windows 2016 host name. In my test environment Active Directory Domain name is *verse1.fyre.net* but Windows 2016 hostname is different. So I added *verse1.fyre.net* entry to /etc/hosts file to map *verse1.fyre.net* to a proper IP address.
-* Avoid mixing small and capital letters in the hostname. There could be the problem with implementing passwordlerss loging into Linux host. Use small letters all only.
+* Avoid mixing small and capital letters in the hostname. There could be a problem with implementing passwordless logging into a Linux host. Use small letters all only.
 ## Install client software
 * yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y
 ## Check that AD Domain is visible
@@ -30,7 +30,7 @@ It is the only moment when AD Administrator credentials are necessary.
 > realm join verse1.fyre.net<br>
 
 (Administrator password should be at hand)<br>
-This command will configure /etc/krb5.conf and /etc/sssd/sssd.conf. Also proper entry in AD Directory container should be created and AD authentication is ready.
+This command will configure /etc/krb5.conf and /etc/sssd/sssd.conf. Also, proper entry in AD Directory container should be created and AD authentication is ready.
 > realm list
 ```
 fyre.net
