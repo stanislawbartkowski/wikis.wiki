@@ -115,8 +115,9 @@ Valid starting       Expires              Service principal
 Log into CentOS again, the password should not be requested again.
 ## Troubleshooting
 Run *ssh* command with -v parameter
-> ssh user1@c11 -vv
-Enable more talkative logging for sssd daemno
+> ssh user1@c11 -vv<br>
+
+Enable more talkative logging for sssd daemon.
 > vi /etc/sssd/sssd
 ```
 [sssd]
