@@ -43,7 +43,7 @@ Modify /etc/openldap/ldap.conf file
 ```
 ...
 #TLS_CACERTDIR  /etc/openldap/certs
-TLS_CACERT /etc/openldap/ad1.cert
+TLS_CACERT /etc/openldap/ad.cert
 ...
 ```
 Run ldapsearch again using secure connection (the only difference with non-secure is **ldaps**)
