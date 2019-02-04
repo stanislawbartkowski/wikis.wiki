@@ -141,5 +141,6 @@ javax.naming.CommunicationException: simple bind failed: verse1.fyre.net:636 [Ro
         at com.sun.jndi.ldap.LdapCtx.connect(LdapCtx.java:2791)
         at com.sun.jndi.ldap.LdapCtx.<init>(LdapCtx.java:319)
 ```
-Incorrect certificate. Solution: verify the ambari-server trusted keystore. Restart ambari-server
+Incorrect AD certificate.<br>
+Solution: verify the ambari-server trusted keystore. Import again a valid CA. Restart ambari-server. 
 
