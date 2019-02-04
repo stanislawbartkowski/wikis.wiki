@@ -143,4 +143,32 @@ javax.naming.CommunicationException: simple bind failed: verse1.fyre.net:636 [Ro
 ```
 Incorrect AD certificate.<br>
 Solution: verify the ambari-server trusted keystore. Import again a valid CA. Restart ambari-server. 
+# Test
+Authenticate *user1* on remote client
+> kinit user1@FYRE.NET<br>
+
+Log into HDP host
+> ssh user1@host1<br>
+
+List HDFS directory
+> hdfs dfs -ls /tmp
+```
+Found 6 items
+drwx------   - ambari-qa hdfs          0 2019-02-03 20:57 /tmp/ambari-qa
+drwxr-xr-x   - hdfs      hdfs          0 2019-02-03 20:19 /tmp/entity-file-history
+-rwxr-xr-x   3 hdfs      hdfs       1450 2019-02-04 13:48 /tmp/id10ac4abf_date480419
+-rwxr-xr-x   3 hdfs      hdfs       1515 2019-02-03 20:53 /tmp/id10acdb97_date530319
+drwxr-xr-x   - ambari-qa hdfs          0 2019-02-03 20:57 /tmp/tezsmokeinput
+drwxr-xr-x   - ambari-qa hdfs          0 2019-02-04 13:49 /tmp/tezsmokeoutput
+```
+Invalidate Kerberos ticket
+> kdestroy<br>
+
+Try to access HDFS again
+> hdfs dfs -ls /tmp<br>
+```
+9/02/04 19:25:12 WARN ipc.Client: Exception encountered while connecting to the server : javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]
+ls: Failed on local exception: java.io.IOException: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]; Host Details : local host is: "host1.fyre.ibm.com/172.16.158.91"; destination host is: "host2.fyre.ibm.com":8020; 
+```
+Good news! Your HDP cluster is guarded by combined forces of Kerberos and Active Directory.
 
