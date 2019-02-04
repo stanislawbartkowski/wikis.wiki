@@ -18,7 +18,7 @@ In the example above:
 Firstly test that non-secure connection is working. Run the command:
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldap://verse1/fyre.net<br>
 ## Get AD certificate
-Check that AD is responding on secure port.
+Check that AD is responding on a secure port.
 > openssl s_client -connect verse1.fyre.net:636<br>
 
 Obtain Active Directory Domain certificate authority (CA).
@@ -51,6 +51,6 @@ Run ldapsearch again using secure connection (the only difference with non-secur
 
 The command should yield the same result as non-secure
 ## LDAPS troubleshooting
-If non-secure connection is working and secure is failing then the problem is related to invalid certificate.
-Run *ldapsearch* again with debug option and try figure out the reason.
+If the non-secure connection is working and secure is failing then the problem is related to invalid certificate.
+Run *ldapsearch* again with debug option and try to figure out the reason.
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldaps://verse1.fyre.net -d 1<br>
