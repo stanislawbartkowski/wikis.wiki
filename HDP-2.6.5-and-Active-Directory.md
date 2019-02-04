@@ -14,15 +14,43 @@ In the example above:
 * Admin account : CN=hadoopadmin,CN=hadoop,DC=fyre,DC=net
 * Admin Kerberos principal: hadoopadmin@FYRE.NET
 # Configure secure LDAP connection between Ambari server and Active Directory
+## Test non-secure connection
 Firstly test that non-secure connection is working. Run the command:
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldap://verse1/fyre.net<br>
+## Get AD certificate
+Check that AD is responding on secure port.
+> openssl s_client -connect verse1.fyre.net:636<br>
 
-The next step is to enable secure connection. Obtain Active Directory Domain certificate authority (CA).
+Obtain Active Directory Domain certificate authority (CA).
 Windows:<br>
 Certificate Authority -> (domain) -> Properties -> General -> View Certificates -> Details -> Copy to file -> Base-4 encoded X.509
+![alt](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202019-02-04%2016-16-06.png)
+The certificate is a text file and can be safely copied and pasted.
+```
+-----BEGIN CERTIFICATE-----
+MIIF0zCCBLugAwIBAgITSAAAAAS50zoLbfaRKwAAAAAABDANBwwwkdleoe12l2l3
+.............
+1qaw23w044kfkBh/XIac6H4qHuYmH9cHX3wl3IVpUx8R/Mharls0SRMpvG2hk8x0
+/pseem9sgQ==
+-----END CERTIFICATE-----
+```
+## Configure CentOS secure LDAP
+Copy Active Directory CA to /etc/openldap/ad.cert (can be any other location)
+> vi /etc/openldap/ad.cert
+(copy and paste)
+Modify /etc/openldap/ldap.conf file
+> vi /etc/openldap/ldap.conf
+```
+...
+#TLS_CACERTDIR  /etc/openldap/certs
+TLS_CACERT /etc/openldap/ad1.cert
+...
+```
+Run ldapsearch again using secure connection (the only difference with non-secure is **ldaps**)
+> ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldaps://verse1.fyre.net<br>
 
-
-
-
-
-
+The command should yield the same result as non-secure
+## LDAPS troubleshooting
+If non-secure connection is working and secure is failing then the problem is related to invalid certificate.
+Run *ldapsearch* again with debug option and try figure out the reason.
+> ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldaps://verse1.fyre.net -d 1<br>
