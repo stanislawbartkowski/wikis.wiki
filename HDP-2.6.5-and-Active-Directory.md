@@ -13,7 +13,7 @@ In the example above:
 * Container CN : CN=hadoop,DC=fyre,DC=net
 * Admin account : CN=hadoopadmin,CN=hadoop,DC=fyre,DC=net
 * Admin Kerberos principal: hadoopadmin@FYRE.NET
-# Configure secure LDAP connection between Ambari server and Active Directory
+# Configure secure LDAP connection between Ambari host and Active Directory
 ## Test non-secure connection
 Firstly test that non-secure connection is working. Run the command:
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldap://verse1/fyre.net<br>
@@ -54,3 +54,92 @@ The command should yield the same result as non-secure
 If the non-secure connection is working and secure is failing then the problem is related to invalid certificate.
 Run *ldapsearch* again with debug option and try to figure out the reason.
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldaps://verse1.fyre.net -d 1<br>
+# Prepare Ambari server for Active directory
+## Create keystore and include Active Directory CA
+>  keytool -import -file /etc/openldap/ad.cert -alias ambari-server -keystore /etc/openldap/truststore.jks<br>
+
+Instead of */etc/openldap/truststore.jks* any other location can be used.<br>
+Verify the content of keystore using command
+>keytool -list -keystore /etc/openldap/truststore.jks<br>
+```
+Enter keystore password:  
+Keystore type: jks
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+ambari-server, 2019-02-04, trustedCertEntry, 
+Certificate fingerprint (SHA1): 67:E2:01:ED:36:1C:1F:4B:AA:2C:B5:07:D1:92:E6:5E:B3:70:ED:8E
+```
+## Import keystore into Ambari server
+> ambari-server setup-security<br>
+```
+Using python  /usr/bin/python
+Security setup options...
+===========================================================================
+Choose one of the following options: 
+  [1] Enable HTTPS for Ambari server.
+  [2] Encrypt passwords stored in ambari.properties file.
+  [3] Setup Ambari kerberos JAAS configuration.
+  [4] Setup truststore.
+  [5] Import certificate to truststore.
+===========================================================================
+Enter choice, (1-5): 4
+Do you want to configure a truststore [y/n] (y)? y
+TrustStore type [jks/jceks/pkcs12] (jks):
+Path to TrustStore file :/etc/openldap/truststore.jks
+Password for TrustStore:
+Re-enter password: 
+Ambari Server 'setup-security' completed successfully.
+```
+## Restart ambari-server
+> ambari-server restart
+## Check Active Directory prerequisites
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/_installing_the_jce.html<br>
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/_use_an_existing_active_directory_domain.html
+# Enable Kerberos Security
+## Collect all information
+| Information | Description | Example
+|---|---|---|
+| KDC host | AD hostname | verse1.fyre.net
+| Realm name | AD/Kerberos realm name | FYRE.NET
+| Secure LDAP URL | AD LDAP URL | ldaps://verse1.fyre.net
+| AD container | CN of previously created AD container | CN=hadoop,DC=fyre,DC=net
+| KAdmin host | AD hostname | verse1.fyre.net
+| Admin principal | Admin account for AD container |  hadoopadmin@FYRE.NET 
+| Admin password | | 
+## Run Kerberos Wizard
+https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/_launching_the_kerberos_wizard_automated_setup.html
+## Troubleshooting
+Lesson learnt: If Kerbers Wizard is stopped or cancelled in the middle of the process then the cluster can be reported as "Kerberos enabled" which is wrong. Also "Disable Kerberos" Wizard is not operating. The solution is to remove security marker directly in Postgres/MySQL database. Run the command:
+```sql
+ update clusters set security_type='NONE';
+```
+and restart Ambari server. 
+
+If Wizard fails, the log files can be found in */var/log/ambari-server/ambari-server.log*. <br>
+Possible problems:
+```
+Caused by: javax.naming.NoPermissionException: [LDAP: error code 50 - 00000005: SecErr: DSID-03152870, problem 4003 (INSUFF_ACCESS_RIGHTS), data 0
+^@]; remaining name 'cn=mycluster-020419,CN=hadoop,DC=fyre,DC=net'
+        at com.sun.jndi.ldap.LdapCtx.mapErrorCode(LdapCtx.java:3162)
+        at com.sun.jndi.ldap.LdapCtx.processReturnCode(LdapCtx.java:3100)
+        at com.sun.jndi.ldap.LdapCtx.processReturnCode(LdapCtx.java:2891)
+        at com.sun.jndi.ldap.LdapCtx.c_createSubcontext(LdapCtx.java:812)
+        at com.sun.jndi.toolkit.ctx.ComponentDirContext.p_createSubcontext(ComponentDirContext.java:341)
+        at com.sun.jndi.toolkit.ctx.PartialCompositeDirContext.createSubcontext(PartialCompositeDirContext.java:268)
+        at javax.naming.directory.InitialDirContext.createSubcontext(InitialDirContext.java:202)
+        at org.apache.ambari.server.serveraction.kerberos.ADKerberosOperationHandler.createPrincipal(ADKerberosOperationHandler.java:336)
+        ... 8 more
+```
+Solution: verify that container administrator has required privileges.
+```
+04 lut 2019 12:37:16,169  INFO [ambari-client-thread-2974] AmbariManagementControllerImpl:4173 - Received action execution request, clusterName=MyCluster, request=isCommand :true, action :null, command :KERBEROS_SERVICE_CHECK, inputs :{HAS_RESOURCE_FILTERS=true}, resourceFilters: [RequestResourceFilter{serviceName='KERBEROS', componentName='null', hostNames=[]}], exclusive: false, clusterName :MyCluster
+04 lut 2019 12:37:16,303  WARN [ambari-client-thread-2974] ADKerberosOperationHandler:470 - Failed to communicate with the Active Directory at ldaps://verse1.fyre.net: simple bind failed: verse1.fyre.net:636
+javax.naming.CommunicationException: simple bind failed: verse1.fyre.net:636 [Root exception is javax.net.ssl.SSLHandshakeException: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target]
+        at com.sun.jndi.ldap.LdapClient.authenticate(LdapClient.java:219)
+        at com.sun.jndi.ldap.LdapCtx.connect(LdapCtx.java:2791)
+        at com.sun.jndi.ldap.LdapCtx.<init>(LdapCtx.java:319)
+```
+Incorrect certificate. Solution: verify the ambari-server trusted keystore. Restart ambari-server
+
