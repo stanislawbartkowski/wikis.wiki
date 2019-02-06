@@ -150,6 +150,16 @@ Authenticate *user1* on remote client
 Log into HDP host
 > ssh user1@host1<br>
 
+Verify group membership, should reflect group memberhip in Active Directory tree.
+> hdfs groups sb<br>
+```
+sb@FYRE.NET : domain users
+```
+> hdfs groups user1
+```
+user1 : domain users centosgroup
+```
+
 List HDFS directory
 > hdfs dfs -ls /tmp
 ```
@@ -169,15 +179,6 @@ Try to access HDFS again
 ```
 9/02/04 19:25:12 WARN ipc.Client: Exception encountered while connecting to the server : javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]
 ls: Failed on local exception: java.io.IOException: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]; Host Details : local host is: "host1.fyre.ibm.com/172.16.158.91"; destination host is: "host2.fyre.ibm.com":8020; 
-```
-Verify group membership, should reflect group memberhip in Active Directory tree.
-> hdfs groups sb<br>
-```
-sb@FYRE.NET : domain users
-```
-> hdfs groups user1
-```
-user1 : domain users centosgroup
 ```
 # Good news! Your HDP cluster is guarded by combined forces of Kerberos and Active Directory.
 
