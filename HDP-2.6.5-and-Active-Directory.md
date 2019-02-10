@@ -143,7 +143,7 @@ javax.naming.CommunicationException: simple bind failed: verse1.fyre.net:636 [Ro
 ```
 Incorrect AD certificate.<br>
 Solution: verify the ambari-server trusted keystore. Import again a valid CA. Restart ambari-server. 
-# Test
+# Test1, authentication
 Authenticate *user1* on remote client
 > kinit user1@FYRE.NET<br>
 
@@ -180,5 +180,41 @@ Try to access HDFS again
 9/02/04 19:25:12 WARN ipc.Client: Exception encountered while connecting to the server : javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]
 ls: Failed on local exception: java.io.IOException: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]; Host Details : local host is: "host1.fyre.ibm.com/172.16.158.91"; destination host is: "host2.fyre.ibm.com":8020; 
 ```
+# Test2, authorization
+## Test description
+In Active Directory create a group *datascience* and make *user3* the member of the group. Then create HDFS directory */apps/datalake* and make *user2* the owner of the directory and *datascience* group allowed to read only the data.<br>
+Expected result<br>
+* *user1* - not belonging to *datascience* group, not having any access to data in */apps/datalake*
+* *user2* - data owner, can upload, modify or delete data in */apps/datalake*
+* *user3* - proud *datascience* member, can read data but is not allowed to modify data any way.
+## Prepare *datalake* directory
+As *hdfs* user:
+> hdfs dfs -mkdir /apps/datalake<br>
+> hdfs dfs -chown user2:datascience /apps/datalake<br>
+> hdfs dfs -chmod 750 /apps/datalake<br>
+## Data owner, upload data
+As *user2* user:
+> echo "Hello, confidential data" >data.txt<br>
+> hdfs dfs -copyFromLocal data.txt /apps/datalake<br>
+> hdfs dfs -ls /apps/datalake
+```
+Found 1 items
+-rw-r--r--   3 user2 datascience         25 2019-02-10 20:19 /apps/datalake/data.txt
+```
+## Not authorized access
+As malicious *user1* user, try to steal data:
+> hdfs dfs -cat /apps/datalake/data.txt
+```
+cat: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalake/data.txt":user2:datascience:drwxr-x---
+```
+> hdfs dfs -copyToLocal /apps/datalake/data.txt<br>
+```
+copyToLocal: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalake/data.txt":user2:datascience:drwxr-x---
+
+```
+## Authorized read only access
+As trusted *user* user:
+
+
 # Good news! Your HDP cluster is guarded by combined forces of Kerberos and Active Directory.
 
