@@ -51,7 +51,7 @@ Run ldapsearch again using secure connection (the only difference with non-secur
 
 The command should yield the same result as non-secure
 ## LDAPS troubleshooting
-If the non-secure connection is working and secure is failing then the problem is related to invalid certificate.
+If the non-secure connection is working and secure is failing then the problem is related to an invalid certificate.
 Run *ldapsearch* again with debug option and try to figure out the reason.
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldaps://verse1.fyre.net -d 1<br>
 # Prepare Ambari server for Active directory
@@ -212,9 +212,22 @@ cat: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalake/data.t
 copyToLocal: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalake/data.txt":user2:datascience:drwxr-x---
 
 ```
-## Authorized read only access
-As trusted *user* user:
-
-
+## Authorized read-only access
+As a trusted *user* user:
+> hdfs dfs -cat /apps/datalake/data.txt
+```
+Hello, confidential data
+```
+Try to delete  data
+> hdfs dfs -rm -skipTrash /apps/datalake/data.txt
+```
+hdfs dfs -rm -skipTrash /apps/datalake/data.txt
+```
+Try to upload new data
+> echo "Hello, confidential data" >data1.txt
+> hdfs dfs -copyFromLocal data1.txt /apps/datalake
+```
+copyFromLocal: Permission denied: user=user3, access=WRITE, inode="/apps/datalake/data1.txt._COPYING_":user2:datascience:drwxr-x---
+```
 # Good news! Your HDP cluster is guarded by combined forces of Kerberos and Active Directory.
 
