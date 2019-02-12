@@ -224,7 +224,7 @@ Try to delete  data
 rm: Permission denied: user=user3, access=EXECUTE, inode="/apps/datalake/data.txt":hdfs:hdfs:drwx------
 ```
 Try to upload new data
-> echo "Hello, confidential data" >data1.txt
+> echo "Hello, confidential data" >data1.txt<br>
 > hdfs dfs -copyFromLocal data1.txt /apps/datalake
 ```
 copyFromLocal: Permission denied: user=user3, access=WRITE, inode="/apps/datalake/data1.txt._COPYING_":user2:datascience:drwxr-x---
