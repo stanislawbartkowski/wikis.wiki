@@ -221,7 +221,7 @@ Hello, confidential data
 Try to delete  data
 > hdfs dfs -rm -skipTrash /apps/datalake/data.txt
 ```
-hdfs dfs -rm -skipTrash /apps/datalake/data.txt
+rm: Permission denied: user=user3, access=EXECUTE, inode="/apps/datalake/data.txt":hdfs:hdfs:drwx------
 ```
 Try to upload new data
 > echo "Hello, confidential data" >data1.txt
