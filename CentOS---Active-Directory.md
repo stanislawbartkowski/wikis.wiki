@@ -134,3 +134,34 @@ debug_level=9
 Run *sshd* daemon in debug mode
 > systemctl stop sshd<br>
 > /usr/sbin/sshd -d -d  -d
+# AD keytabs
+The recommended method to authenticate in Kerberos environment is passwordless connection with the use of keytabs. <br> More details :  https://www.ibm.com/support/knowledgecenter/SSEQTP_8.5.5/com.ibm.websphere.base.iseries.doc/ae/tsec_kerb_create_spn.html<br>
+Example, generate keytab for *user1* user.
+ktpass /princ user1@FYRE.NET /pass Arkadiusz123? /ptype KRB5_NT_PRINCIPAL /out user1.keytab<br>
+
+Do not pay attention to confusing message:
+```
+NOTE: creating a keytab but not mapping principal to any user.
+For the account to work within a Windows domain, the
+principal must be mapped to an account, either at the
+domain level (with /mapuser) or locally (using ksetup)
+If you intend to map user1@FYRE.NET to an account through other means
+or don't need to map the user, this message can safely be ignored.
+WARNING: pType and account type do not match. This might cause problems.
+Key created.
+Output keytab to user1.keytab:
+Keytab version: 0x502
+keysize 48 user1@FYRE.NET ptype 1 (KRB5_NT_PRINCIPAL) vno 1 etype 0x17 (RC4-HMAC) keylength 16 (0xa11851e19f53c60d42efe70d90d95d54)
+```
+Copy *user1.keytab* to protected space in client machine and produce Kerbetos ticket.
+>kinit -kt user1.keytab user1@FYRE.NET<br>
+>klist<br>
+```
+Ticket cache: FILE:/tmp/krb5cc_0
+Default principal: user1@FYRE.NET
+
+Valid starting       Expires              Service principal
+13.02.2019 12:08:18  13.02.2019 22:08:18  krbtgt/FYRE.NET@FYRE.NET
+	renew until 20.02.2019 12:08:18
+```
+
