@@ -153,7 +153,7 @@ Output keytab to user1.keytab:
 Keytab version: 0x502
 keysize 48 user1@FYRE.NET ptype 1 (KRB5_NT_PRINCIPAL) vno 1 etype 0x17 (RC4-HMAC) keylength 16 (0xa11851e19f53c60d42efe70d90d95d54)
 ```
-Copy *user1.keytab* to protected space in client machine and produce Kerbetos ticket.
+Copy *user1.keytab* to protected space in client machine and obtain Kerbetos ticket.
 >kinit -kt user1.keytab user1@FYRE.NET<br>
 >klist<br>
 ```
