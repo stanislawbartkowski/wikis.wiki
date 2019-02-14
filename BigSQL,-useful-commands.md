@@ -92,13 +92,15 @@ Identify the owner of the lock<br>
 > db2 get snapshot for locks for application agentid 
 ## Parquet schema
 > hadoop jar  /var/iophome/bigsql/eh2krjc/parquet-tools-1.6.0-IBM-7.jar schema -d  hdfs://(parquet HDFS file).parquet
-## Memory statistics
+## Memory statistics and info
 > db2pd -dbptnmem
+> db2 select * from syscat.bufferpools<br>
+> db2pd -db bigsql -bufferpools<br>
+> db2mtrk -i -d -a -r 10
 ## Collect statistics
 > db2 "RUNSTATS ON TABLE (table name with schema) WITH DISTRIBUTION"
 ## Check statistics
 > db2 "SELECT * FROM SYSSTAT.COLUMNS WHERE TABNAME='table name'"
-
 
 
 
