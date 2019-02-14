@@ -61,7 +61,7 @@ Output a list of invalid views<br>
 $BIGSQL_HOME/libexec/sched internal getPartitionEliminationInfo 2>/dev/null
 /usr/ibmpacks/bigsql/4.2.0.0/bigsql/libexec/sched internal getPartitionEliminationInfo
 ```
-## Reset Hiva table cache
+## Reset Hive table cache
 > db2 "CALL SYSHADOOP.HCAT_CACHE_SYNC ('bigsql')"
 ## High cost queries currently running
 > db2 +w "SELECT application_handle,CHAR(activity_state, 10) AS activity_state,CHAR(REGEXP_REPLACE(REGEXP_REPLACE(stmt_text,'\n|\r|\t',' ',1,0,'c'),' +',' ',1,0,'c'),150) AS stmt_text,query_cost_estimate  FROM sysibmadm.mon_current_sql WHERE 150000 < query_cost_estimate ORDER BY query_cost_estimate DESC"
