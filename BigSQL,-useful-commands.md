@@ -5,6 +5,8 @@ DB2, catalog views https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/
 DB2, monitoring views
 https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.sql.rtn.doc/doc/c0053963.html<br>
 ## DB2 privileges
+DB2, memory configuration
+https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.admin.dbobj.doc/doc/c0051495.html
 > db2 "select * from syscat.dbauth"<br>
 > db2 "select * from sysibmadm.privileges"<br>
 > db2 "select * from sysibmadm.privileges where authidtype = 'G'"<br>
