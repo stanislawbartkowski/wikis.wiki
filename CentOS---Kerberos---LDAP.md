@@ -112,7 +112,8 @@ Remark: if *default_domain* parameter is set in */etc/krb5.conf* then *host/cent
 > purgekeys -all host/centos7.sb.com@CENTOS.COM.REALM<br>
 > purgekeys -all host/centos7@CENTOS.COM.REALM<br>
 
-Then run *ktadd* command. Because every execution of ktadd increases the kvno number, the kvno number at this moment is one as desired. The next time it would be 2. If the *kadmin* is executed on the CentOS machine, the default output is */etc/krb5.keytab* as needed. If the command is executed on a separate machine then the output should be transported to the CentOS host machine.
+Then run *ktadd* command. Because every execution of ktadd increases the kvno number, the kvno number at this moment is one as desired. The next time it would be 2. <br>
+If the *kadmin* is executed on the CentOS machine, the default output is */etc/krb5.keytab* as needed. If the command is executed on a separate machine then the output should be transported to the CentOS host machine.
 
 > ktadd host/centos7.sb.com@CENTOS.COM.REALM<br>
 > ktadd host/centos7@CENTOS.COM.REALM<br>
