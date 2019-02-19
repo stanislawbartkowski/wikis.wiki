@@ -338,6 +338,15 @@ bindpw secret
 map    passwd loginShell    "/bin/bash"
 ...
 ```
+Verify *vi /etc/nsswitch.conf*
+```
+....
+passwd:     files sss ldap
+shadow:     files sss ldap
+group:      files sss ldap
+....
+```
+Execute
 > systemctl enable autofs <br>
 > systemctl restart autofs <br>
 > systemctl enable nslcd <br>
