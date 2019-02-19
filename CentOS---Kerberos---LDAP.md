@@ -48,7 +48,7 @@ CENTOS.COM.REALM = {
  }
 ```
 Verify connection:
-> kadmin -p admin/admin (password: admin) <br>
+> kadmin -p admin/admin (default password: admin) <br>
 ```
 Authenticating as principal admin/admin with password.
 Password for admin/admin@CENTOS.COM.REALM: 
