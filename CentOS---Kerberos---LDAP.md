@@ -37,7 +37,7 @@ Configure<br>
 [libdefaults]
 ............
  default_realm = CENTOS.COM.REALM
- dns_canonicalize_hostname = false
+# dns_canonicalize_hostname = false
 
 ............
 [realms]
