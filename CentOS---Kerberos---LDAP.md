@@ -49,6 +49,8 @@ CENTOS.COM.REALM = {
 ```
 Verify connection:
 > kadmin -p admin/admin (default password: admin) <br>
+
+(Important: in order to launch *kadmin* from remote machine, the Kerberos realms should be configure as default on a this  machine, otherwise *kadmin* will hange after entering the password)
 ```
 Authenticating as principal admin/admin with password.
 Password for admin/admin@CENTOS.COM.REALM: 
