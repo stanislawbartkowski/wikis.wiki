@@ -162,7 +162,8 @@ It does not always run smoothly. Very often after enabling passwordless Kerberos
 The ssh command is outputting a lot of information and we can look for a clue.
 Next weapon is to run **sshd** daemon manually on the CentOS machine with -d (debug) parameter and analyze the output.
 > systemctl stop sshd <br>
-> /usr/sbin/sshd -d -d -d
+> /usr/sbin/sshd -d -d -d<br>
+>  tail -f /var/log/secure<br>
 # Install OpenLDAP host with LDAPS enabled
 During my test, I used the Docker version: https://github.com/osixia/docker-openldap. Base dn is "centos7.com". For the purpose of the test, use the auto-generated certificates. For a more serious purpose, more reliable certificates should be deployed, follow the remarks on the web page.
 > docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env LDAP_DOMAIN="centos7.com" --name ldap --detach osixia/openldap<br>
