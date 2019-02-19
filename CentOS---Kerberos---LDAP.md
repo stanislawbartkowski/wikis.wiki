@@ -338,7 +338,7 @@ bindpw secret
 map    passwd loginShell    "/bin/bash"
 ...
 ```
-> systemctl restart nscd <br>
+> systemctl enable autofs <br>
 > systemctl restart autofs <br>
 > systemctl enable nslcd <br>
 > systemctl restart nslcd <br>
