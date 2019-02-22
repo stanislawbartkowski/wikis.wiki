@@ -457,7 +457,12 @@ TLS_KEY /etc/openldap/cacerts/ldap.key
 Run ldapsearch against secure port.<br>
 > ldapsearch -H ldaps://ldap.sb.com -b dc=centos7,dc=com -D "cn=admin,dc=centos7,dc=com" -w admin<br>
 
-The command should output the same result when using non-secure port *ldap*
+The command should output the same result when using non-secure port *ldap*.<br>
+If something is wrong, do not pay attention to the message below, it is as expected.
+```
+TLS certificate verification: Error, self signed certificate in certificate chain
+```
+Look for other errors. 
 # Enable CentOS LDAP for secure LDAP+TLS
 ## Configure
 > authconfig --enableldaptls --update<br>
