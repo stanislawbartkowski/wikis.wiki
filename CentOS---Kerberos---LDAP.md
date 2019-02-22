@@ -455,7 +455,8 @@ TLS_CERT /etc/openldap/cacerts/ldap.crt
 TLS_KEY /etc/openldap/cacerts/ldap.key
 ```
 Run ldapsearch against secure port.<br>
-> ldapsearch -H ldaps://ldap.sb.com -b dc=centos7,dc=com -D "cn=admin,dc=centos7,dc=com" -w admin 
+> ldapsearch -H ldaps://ldap.sb.com -b dc=centos7,dc=com -D "cn=admin,dc=centos7,dc=com" -w admin<br>
+
 The command should output the same result when using non-secure port *ldap*
 # Enable CentOS LDAP for secure LDAP+TLS
 ## Configure
