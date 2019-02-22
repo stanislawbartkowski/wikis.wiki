@@ -460,9 +460,11 @@ Run ldapsearch against secure port.<br>
 The command should output the same result when using non-secure port *ldap*
 # Enable CentOS LDAP for secure LDAP+TLS
 ## Configure
-> authconfig --enableldaptls --update
+> authconfig --enableldaptls --update<br>
+
 Update configuration file manually.
 > vi /etc/nslcd.conf <br>
+
 Important: comment out *ssl start_tls*. It is in conflict with ldaps in uri parameter.
 
 ```
