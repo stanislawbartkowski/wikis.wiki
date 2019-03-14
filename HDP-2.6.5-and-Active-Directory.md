@@ -229,5 +229,9 @@ Try to upload new data
 ```
 copyFromLocal: Permission denied: user=user3, access=WRITE, inode="/apps/datalake/data1.txt._COPYING_":user2:datascience:drwxr-x---
 ```
+# Test3, Java client and authorization
+
+
+
 # Good news! Your HDP cluster is guarded by combined forces of Kerberos and Active Directory.
 
