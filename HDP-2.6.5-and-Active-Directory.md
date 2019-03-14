@@ -213,7 +213,7 @@ copyToLocal: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalak
 
 ```
 ## Authorized read-only access
-As a trusted *user* user:
+As a trusted *user3* user:
 > hdfs dfs -cat /apps/datalake/data.txt
 ```
 Hello, confidential data
@@ -230,8 +230,78 @@ Try to upload new data
 copyFromLocal: Permission denied: user=user3, access=WRITE, inode="/apps/datalake/data1.txt._COPYING_":user2:datascience:drwxr-x---
 ```
 # Test3, Java client and authorization
+## Java application
+In order to prove that our cluster is protected also against raw Java API access I created a simple Java application.<br>
+https://github.com/stanislawbartkowski/JavaHadoopClient
+Just clone the project.
+> git clone https://github.com/stanislawbartkowski/JavaHadoopClient.git<br>
+> cd JavaHadoopClient/jar<br>
+Review *env.rc* source file and adjust it to your environment if necessary. The application should be executed inside Hadoop cluster.
+## Data owner, upload data
+As *user2* user. *upload.sh* creates a text file in confidential */aps/datalake* directory
+> ./upload.sh
+```
+Deleted /apps/datalake/uploaded.txt
+19/03/14 20:51:27 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Current user:user2@FYRE.NET (auth:KERBEROS)
+19/03/14 20:51:30 WARN shortcircuit.DomainSocketFactory: The short-circuit local reads feature cannot be used because libhadoop cannot be loaded.
+Create file /apps/datalake/uploaded.txt
 
+Now I'm reading using hdfs command line
 
+I was created directly but Hadoop Java Clinet
+I'm good
+How are you? How things are going?
+```
+## Not authorized access
+As malicious *user1* user, try to download confidential data */apps/datalake/uploaded.txt* created by data owner *user2*
+> ./download.sh
+```
+9/03/14 20:58:41 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Current user:user1@FYRE.NET (auth:KERBEROS)
+19/03/14 20:58:44 WARN shortcircuit.DomainSocketFactory: The short-circuit local reads feature cannot be used because libhadoop cannot be loaded.
+Output file /apps/datalake/uploaded.txt
+Exception in thread "main" org.apache.hadoop.security.AccessControlException: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalake/uploaded.txt":hdfs:hdfs:drwx------
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.check(FSPermissionChecker.java:353)
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.checkTraverse(FSPermissionChecker.java:292)
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.checkPermission(FSPermissionChecker.java:238)
+	at org.apache.ranger.authorization.hadoop.RangerHdfsAuthorizer$RangerAccessControlEnforcer.checkDefaultEnforcer(RangerHdfsAuthorizer.java:538)
+```
+>./list.sh
+```
+19/03/14 21:00:17 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Current user:user1@FYRE.NET (auth:KERBEROS)
+19/03/14 21:00:20 WARN shortcircuit.DomainSocketFactory: The short-circuit local reads feature cannot be used because libhadoop cannot be loaded.
+List directory content :/apps/datalake
+Exception in thread "main" org.apache.hadoop.security.AccessControlException: Permission denied: user=user1, access=READ_EXECUTE, inode="/apps/datalake":hdfs:hdfs:drwx------
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.check(FSPermissionChecker.java:353)
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.checkPermission(FSPermissionChecker.java:252)
 
+```
+## Authorized read-only access
+As a trusted *user3* user, try to read or download data.
+>./download.sh
+```
+19/03/14 21:02:57 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Current user:user3@FYRE.NET (auth:KERBEROS)
+19/03/14 21:03:00 WARN shortcircuit.DomainSocketFactory: The short-circuit local reads feature cannot be used because libhadoop cannot be loaded.
+Output file /apps/datalake/uploaded.txt
+I was created directly but Hadoop Java Clinet
+I'm good
+How are you? How things are going?
+```
+Try to create data. Beforehand, remove previously created */apps/datalake/uploaded.txt* file.
+> ./upload.sh
+```
+rm: `/apps/datalake/uploaded.txt': No such file or directory
+19/03/14 21:08:56 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Current user:user3@FYRE.NET (auth:KERBEROS)
+19/03/14 21:08:59 WARN shortcircuit.DomainSocketFactory: The short-circuit local reads feature cannot be used because libhadoop cannot be loaded.
+Create file /apps/datalake/uploaded.txt
+Exception in thread "main" org.apache.hadoop.security.AccessControlException: Permission denied: user=user3, access=EXECUTE, inode="/apps/datalake/uploaded.txt":hdfs:hdfs:drwx------
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.check(FSPermissionChecker.java:353)
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.checkTraverse(FSPermissionChecker.java:292)
+	at org.apache.hadoop.hdfs.server.namenode.FSPermissionChecker.checkPermission(FSPermissionChecker.java:238)
+```
 # Good news! Your HDP cluster is guarded by combined forces of Kerberos and Active Directory.
 
