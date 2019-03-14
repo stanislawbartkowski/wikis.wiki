@@ -232,13 +232,16 @@ copyFromLocal: Permission denied: user=user3, access=WRITE, inode="/apps/datalak
 # Test3, Java client and authorization
 ## Java application
 In order to prove that our cluster is protected also against raw Java API access I created a simple Java application.<br>
-https://github.com/stanislawbartkowski/JavaHadoopClient
+
+https://github.com/stanislawbartkowski/JavaHadoopClient<br>
+
 Just clone the project.
 > git clone https://github.com/stanislawbartkowski/JavaHadoopClient.git<br>
 > cd JavaHadoopClient/jar<br>
+
 Review *env.rc* source file and adjust it to your environment if necessary. The application should be executed inside Hadoop cluster.
 ## Data owner, upload data
-As *user2* user. *upload.sh* creates a text file in confidential */aps/datalake* directory
+As *user2* user. *upload.sh*, create a text file in confidential */aps/datalake* directory
 > ./upload.sh
 ```
 Deleted /apps/datalake/uploaded.txt
