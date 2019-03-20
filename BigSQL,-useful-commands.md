@@ -8,6 +8,8 @@ https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.sql.rt
 https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.admin.dbobj.doc/doc/c0051495.html
 > db2pd -mempools<br>
 > db2pd -memsets<br>
+> db2 "select substr(DB_NAME,1,10) as DBNAME, MEMORY_SET_TYPE, MEMORY_POOL_TYPE, MEMORY_POOL_ID, APPLICATION_HANDLE, EDU_ID, MEMORY_POOL_USED, MEMORY_POOL_USED_HWM from table(MON_GET_MEMORY_POOL(null,null,member number))"<br>
+> db2 "select SUM(MEMORY_POOL_USED)/1000  as TOT_MEMORY_USED_MB from table(MON_GET_MEMORY_POOL(null,null,0))"<br>
 ## DB2 privileges
 > db2 "select * from syscat.dbauth"<br>
 > db2 "select * from sysibmadm.privileges"<br>
