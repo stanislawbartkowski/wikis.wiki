@@ -100,7 +100,7 @@ GSSAPIAuthentication yes
 GSSAPICleanupCredentials yes
 ..........
 ```
-Add host credentials to the Kerberos
+Add host credentials to the Kerberos (replace *centos7.sb.com* with the hostname of the Kerberized machine)
 
 > kadmin -p admin/admin<br>
 > addprinc -randkey host/centos7.sb.com@CENTOS.COM.REALM<br>
