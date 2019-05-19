@@ -4,9 +4,9 @@ A very good description can be found here https://www.rootusers.com/how-to-join-
 The purpose is to have Linux users and groups managed by Active Directory. The user can be created, authenticated and assigned to the group through Active Directory Domain.
 ## Prerequisites
 CentOS hosts and Windows Active Directory is up and running.<br>
-Lessons learnt.
+Lessons learned.
  * Active Directory Domain name should match Windows 2016 host name. In my test environment Active Directory Domain name is *verse1.fyre.net* but Windows 2016 hostname is different. So I added *verse1.fyre.net* entry to /etc/hosts file to map *verse1.fyre.net* to a proper IP address.
-* Avoid mixing small and capital letters in the hostname. There could be a problem with implementing passwordless logging into a Linux host. Use small letters all only.
+* Avoid mixing small and capital letters in the hostname. There could be a problem with implementing passwordless logging into a Linux host. Use small letters only.
 ## Install client software
 * yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y
 ## Check that AD Domain is visible
