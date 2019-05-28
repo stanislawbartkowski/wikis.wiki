@@ -38,7 +38,7 @@ MIIF0zCCBLugAwIBAgITSAAAAAS50zoLbfaRKwAAAAAABDANBwwwkdleoe12l2l3
 Copy Active Directory CA to /etc/openldap/ad.cert (can be any other location)
 > vi /etc/openldap/ad.cert<br>
 
-(copy and paste)
+(copy and paste)<br>
 Modify /etc/openldap/ldap.conf file
 > vi /etc/openldap/ldap.conf
 ```
