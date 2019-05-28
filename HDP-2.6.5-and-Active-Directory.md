@@ -112,7 +112,7 @@ https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/_us
 ## Run Kerberos Wizard
 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/_launching_the_kerberos_wizard_automated_setup.html
 ## Troubleshooting
-Lesson learnt: If Kerbers Wizard is stopped or cancelled in the middle of the process then the cluster can be reported as "Kerberos enabled" which is wrong. Also "Disable Kerberos" Wizard is not operating. The solution is to remove security marker directly in Postgres/MySQL database. Run the command:
+Lesson learned: If Kerbers Wizard is stopped or cancelled in the middle of the process then the cluster can be reported as "Kerberos enabled" which is wrong. Also "Disable Kerberos" Wizard is not operating. The solution is to remove security marker directly in Postgres/MySQL database. Run the command:
 ```sql
  update clusters set security_type='NONE';
 ```
