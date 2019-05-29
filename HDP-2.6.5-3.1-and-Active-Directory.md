@@ -23,7 +23,7 @@ If the container administrator is created, make sure the permissions for the con
 # Configure secure LDAP connection between Ambari host and Active Directory
 ## Test non-secure connection
 Firstly test that non-secure connection is working. Run the command:
-> ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldap://verse1/fyre.net<br>
+> ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldap://verse1.fyre.net<br>
 ## Get AD certificate
 Check that AD is responding on a secure port.
 > openssl s_client -connect verse1.fyre.net:636<br>
