@@ -107,6 +107,7 @@ Identify the owner of the lock<br>
 > db2 "RUNSTATS ON TABLE (table name with schema) WITH DISTRIBUTION"
 ## Check statistics
 > db2 "SELECT * FROM SYSSTAT.COLUMNS WHERE TABNAME='table name'"
-
+## Discover queued queries
+https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.admin.wlm.doc/doc/c0056919.html
 
 
