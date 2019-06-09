@@ -59,7 +59,8 @@ Output a list of invalid views<br>
 >  db2look -d bigsql -z GMCO_CSA -v (view name) -nofed -e -x
 ## Workflow queue
 > db2 "SELECT * FROM TABLE(MON_GET_QUEUE_STATS('','','',-1))"<br>
-> db2 "SELECT THRESHOLD_PREDICATE,QUEUE_SIZE_CURRENT,QUEUE_SIZE_TOP,THRESHOLD_MAX_CONCURRENCY FROM TABLE(MON_GET_QUEUE_STATS('','','',-1))"<br>
+> db2 "SELECT VARCHAR(THRESHOLD_NAME,20) AS THRESHOLD_NAME,THRESHOLD_PREDICATE,QUEUE_SIZE_CURRENT,QUEUE_SIZE_TOP,THRESHOLD_MAX_CONCURRENCY FROM TABLE(MON_GET_QUEUE_STATS('','','',-1))"
+<br>
 ## Treshold for long queries
 > db2 "select varchar(WORKCLASSNAME,30),type,cast(value1 as integer),cast(value2 as integer) from SYSCAT.WORKCLASSATTRIBUTES"
 ## Partition elimination
@@ -109,5 +110,6 @@ Identify the owner of the lock<br>
 > db2 "SELECT * FROM SYSSTAT.COLUMNS WHERE TABNAME='table name'"
 ## Discover queued queries
 https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.admin.wlm.doc/doc/c0056919.html
-
-
+## Force applications
+> db2 list applications<br>
+> db2 "force application (number)"<br>
