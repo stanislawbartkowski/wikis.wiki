@@ -116,4 +116,5 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.adm
 > db2 "force application (number)"<br>
 
 ## HADR
->  bigsql status -failoverController
+>  bigsql status -failoverController<br>
+> db2 get db cfg for BIGSQL | grep -i hadr
