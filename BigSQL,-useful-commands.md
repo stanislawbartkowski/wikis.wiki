@@ -119,3 +119,8 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.adm
 ## HADR
 >  bigsql status -failoverController<br>
 > db2 get db cfg for BIGSQL | grep -i hadr
+
+## Explain
+> db2 "CALL SYSPROC.SYSINSTALLOBJECTS('EXPLAIN', 'C', CAST (NULL AS VARCHAR(128)), CAST (NULL AS VARCHAR(128)))"<br>
+> db2 "explain plan for \<query\>"<br>
+> db2exfmt -d bigsql -1
