@@ -48,7 +48,8 @@ Output a list of invalid views<br>
 ## Partitions for hive table
 > db2 "SELECT location FROM SYSHADOOP.HCAT_TABLEPARTS WHERE TABNAME='table name'"
 ## Details on Hive table
->  db2 "select * from syshadoop.hcat_tables where tabname = 'table name'"
+>  db2 "select * from syshadoop.hcat_tables where tabname = 'table name'"<br>
+>  db2 "select varchar(PROP_NAME,30),varchar(prop_value,50) from syshadoop.hcat_tableprops where tabname = 'table name'" 
 ## Columns in Hive table
 >  db2 "select * from  SYSHADOOP.HCAT_COLUMNS where tabname = 'table name'"
 ## Discover the partitioning column in Hive table
