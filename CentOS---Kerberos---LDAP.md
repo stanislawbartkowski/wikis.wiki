@@ -275,7 +275,7 @@ objectClass: top
 uid: user2
 uidNumber: 2001
 ```
-The schema above contains user *cn=proxy,dc=centos7,dc=com* (password: secret), and two Linux accounts. ForLinux accounts the password is not provided here because the users are going to authenticate in Kerberos.
+The schema above contains user *cn=proxy,dc=centos7,dc=com* (password: secret), and two Linux accounts. For Linux accounts the password is not provided here because the users are going to authenticate in Kerberos.
 
 * cn=proxy,dc=centos7,dc=com (readonly binding)
 * ou=users,dc=centos7,dc=com (subtree to keep Linux users)
@@ -386,6 +386,11 @@ Sometimes problems emerge. One method is to use *ldapsearch* command with -d1 pa
 Another method is to launch *nslcd* daemon manually in debug mode and try to make out something from the output.
 > systemctl stop nslcd<br>
 > nslcd -d
+## New group membership not visible after applying the change in LDAP
+To improve the performance, Linux is keeping group membership in a local cache. The side effect could be that adding a new group for the existing user, may not be visible in Linux immediately. The enforce the visibility, it is enough to restart nscd deamom.
+> systemctl restart nscd<br>
+> id \<user\><br>
+
 # Secure LDAP, LDAP+TLS, client configuration
 ## Check if LDAP server is listening on a secure port
 > openssl s_client -showcerts -connect ldap.sb.com:636
