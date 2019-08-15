@@ -29,9 +29,7 @@ Ncat: Version 7.50 ( https://nmap.org/ncat )
 Ncat: Connected to 9.30.54.109:389.
 Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
 ```
-
->  nc -zv verse1.fyre.net 636
-Firstly test that non-secure connection is working. Run the command:
+Test that non-secure connection is working. Run the command:
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldap://verse1.fyre.net<br>
 ## Get AD certificate
 > openssl s_client -connect verse1.fyre.net:636<br>
