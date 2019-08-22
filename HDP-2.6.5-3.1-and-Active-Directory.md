@@ -117,8 +117,8 @@ https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/_us
 |---|---|---|
 | KDC host | AD hostname | verse1.fyre.net
 | Realm name | AD/Kerberos realm name | FYRE.NET
-| Secure LDAP URL | AD LDAP URL | ldaps://verse1.fyre.net
-| AD container | CN of previously created AD container | CN=hadoop,DC=fyre,DC=net
+| Secure LDAP URL | AD/LDAP URL | ldaps://verse1.fyre.net
+| AD container | DN of previously created AD container | CN=hadoop,DC=fyre,DC=net
 | KAdmin host | AD hostname | verse1.fyre.net
 | Admin principal | Admin account for AD container |  hadoopadmin@FYRE.NET 
 | Admin password | | 
