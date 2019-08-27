@@ -468,6 +468,11 @@ If something is wrong, do not pay attention to the message below, it is as expec
 TLS certificate verification: Error, self signed certificate in certificate chain
 ```
 Look for other errors. 
+# Server Side certificates only
+Docker LDAP<br>
+> docker run -d -p 389:389 -p 636:636 --hostname ldap.sb.com --env LDAP_TLS_VERIFY_CLIENT=try --env LDAP_DOMAIN="centos7.com" --name ldap --detach osixia/openldap<br>
+
+For some reason, *ldapsearch* ignores *TLS_CACERT* parameter in */etc/openldap/ldap.con* configuration file. Use *TLS_CACERT* parameter and add server certificates to the *TLS_CACERT* database using *certutil* tool.
 # Enable CentOS LDAP for secure LDAP+TLS
 ## Configure
 > authconfig --enableldaptls --update<br>
