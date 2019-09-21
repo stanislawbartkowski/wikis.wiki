@@ -322,3 +322,22 @@ Exception in thread "main" org.apache.hadoop.security.AccessControlException: Pe
 ```
 # Good news! Your HDP cluster is guarded by combined forces of Kerberos and Active Directory.
 
+## HDP and MIT Kerberos
+
+Securing cluster by MIT Kerberos requires almost the same steps as for Active Directory and provides the same level of protection. MIT Kerberos is only KDC service provider, to get LDAP services, the additional solution should be configured, for instance, OpenLDAP.<br>
+Information how to enable RedHat/CentOS machine for MIT Kerberos and OpenLDDAP https://github.com/stanislawbartkowski/wikis/wiki/CentOS---Kerberos---LDAP
+
+### Server not found in Kerberos database while getting initial credentials
+This problem happens if the Kerberos machine hostname is not identical with the hostname used by client machine. It could happen in case of Docker Kerberos. The client machine is expecting *kadmin/{hostname}@{REALM}* principal in KDC database.<bt>
+To sort this problem, the expected *kadmin* principal should be added manually.
+Example assumig *kerberos.sb.com* Kerberos machine hostname and *CENTOS.COM.REALM* realm.<br>
+> kadmin -p admin/admin
+```
+Authenticating as principal admin/admin with password.
+Password for admin/admin@CENTOS.COM.REALM: 
+```
+> addprinc -randkey kadmin/kerberos.sb.com@CENTOS.COM.REALM
+```
+WARNING: no policy specified for kadmin/kerberos.sb.com@CENTOS.COM.REALM; defaulting to no policy
+Principal "kadmin/kerberos.sb.com@CENTOS.COM.REALM" created.
+```
