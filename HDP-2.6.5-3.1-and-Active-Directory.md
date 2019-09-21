@@ -341,3 +341,5 @@ Password for admin/admin@CENTOS.COM.REALM:
 WARNING: no policy specified for kadmin/kerberos.sb.com@CENTOS.COM.REALM; defaulting to no policy
 Principal "kadmin/kerberos.sb.com@CENTOS.COM.REALM" created.
 ```
+### kinit troubleshooting
+> export env KRB5_TRACE=/dev/stdout
