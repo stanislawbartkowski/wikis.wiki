@@ -343,3 +343,10 @@ Principal "kadmin/kerberos.sb.com@CENTOS.COM.REALM" created.
 ```
 ### kinit troubleshooting
 > export env KRB5_TRACE=/dev/stdout
+
+### Zookeeper cannot start after Kerberization
+```
+java.io.IOException: Could not configure server because SASL configuration did not allow the  ZooKeeper server to authenticate itself properly
+```
+Add property to *krb5.conf* template.<br>
+>   udp_preference_limit = 1
