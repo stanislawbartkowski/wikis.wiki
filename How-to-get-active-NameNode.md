@@ -63,6 +63,26 @@ If the cluster is Kerberized, the valid Kerberos ticket should be obtained and *
   } ]
 }
 ```
+### A simple bash script to discover active NameNode
+```bash
+NN1="a1.fyre.ibm.com"
+NN2="hurds1.fyre.ibm.com"
+PORT=50070
+
+checkstate() {
+    local -r host=$1
+    curl -# http://$host:$PORT/jmx?qry=Hadoop:service=NameNode,name=NameNodeStatus 2>/dev/null | sed -n 's/\"State" *: *"\(active\|standby\)\"/\1/p'
+}
+
+getactive() {
+    if [ `checkstate $NN1` == 'active' ]; then echo $NN1; 
+      elif [ `checkstate $NN2` == 'active' ]; then echo $NN2; 
+        else echo "No active NameNode"
+    fi   
+}
+
+getactive
+```
 ## Use *hdfs* command.
 https://hadoop.apache.org/docs/r2.7.0/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html#haadmin<br>
 This command can be executed only localy, on the node belonging to the cluster. <br>
