@@ -63,26 +63,6 @@ If the cluster is Kerberized, the valid Kerberos ticket should be obtained and *
   } ]
 }
 ```
-### A simple bash script to discover an active NameNode
-```bash
-NN1="a1.fyre.ibm.com"
-NN2="hurds1.fyre.ibm.com"
-PORT=50070
-
-checkstate() {
-    local -r host=$1
-    curl -# http://$host:$PORT/jmx?qry=Hadoop:service=NameNode,name=NameNodeStatus 2>/dev/null | sed -n 's/\"State" *: *"\(active\|standby\)\"/\1/p'
-}
-
-getactive() {
-    if [ `checkstate $NN1` == 'active' ]; then echo $NN1; 
-      elif [ `checkstate $NN2` == 'active' ]; then echo $NN2; 
-        else echo "No active NameNode"
-    fi   
-}
-
-getactive
-```
 ## Use *hdfs* command.
 https://hadoop.apache.org/docs/r2.7.0/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html#haadmin<br>
 This command can be executed only localy, on the node belonging to the cluster. <br>
@@ -109,4 +89,67 @@ active
 >hdfs haadmin -getServiceState nn2
 ```
 standby
+```
+### A simple bash script to discover an active NameNode
+```bash
+NN1NODE=a1.fyre.ibm.com
+NN2NODE=hurds1.fyre.ibm.com
+
+#NN1NODE=mdp1.sb.com
+#NN2NODE=mdp1.sb.com
+
+NN1=nn1
+NN2=nn2
+
+PORT=50070
+
+# comment out if cluster not Kerberized
+#KEYTAB=/home/sbartkowski/bin/keytabs/sb.keytab
+#KEYTAB=/home/sb/sb.keytab
+#PRINCIPAL=sb@CENTOS.COM.REALM
+
+KERBEROSPARAM=
+
+# comment out if use hdfs haadmin
+# remove comment if jmx is to be used 
+
+#USEJMX=X
+
+checkjmx() {
+    local -r host=$1
+    curl $KERBEROSPARAM -# http://$host:$PORT/jmx?qry=Hadoop:service=NameNode,name=NameNodeStatus 2>/dev/null | 
+        sed -n 's/\"State" *: *"\(active\|standby\)\"/\1/p'
+}
+
+checkhdfs() {
+  local -r nn=$1
+  hdfs haadmin -getServiceState $nn
+}
+
+checkstate() {
+    [ -n "$USEJMX" ] && checkjmx $1
+    [ -z "$USEJMX" ] && checkhdfs $2
+}
+
+getactive() {
+    if [ `checkstate $NN1NODE $NN1`X == 'activeX' ]; then echo $NN1NODE; 
+      elif [ `checkstate $NN2NODE $NN2`X == 'activeX' ]; then echo $NN2NODE; 
+        else echo "No active NameNode, verify that cluster is up and running."
+    fi   
+}
+
+checkkerberos() {
+    if [ -n "$KEYTAB" ]; then 
+      kinit -kt $KEYTAB $PRINCIPAL
+      if [ $? -ne 0 ]; then 
+        echo "kinit - cannot obtain Kerberos ticket."
+        exit
+      fi
+      KERBEROSPARAM=" -i --negotiate -u : "
+    fi
+}
+
+checkkerberos
+getactive
+[ -n "$KEYTAB" ] && kdestroy -A
 ```
