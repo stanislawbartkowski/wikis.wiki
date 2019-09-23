@@ -91,6 +91,16 @@ active
 standby
 ```
 ### A simple bash script to discover an active NameNode
+This script is pretty straightforward and does not require match comment. <br>
+Customization.<br>
+
+| Variable | Description |
+| ---- | ---- |
+| NN1NODE | a hostname where nn1 NameNode is deployed  |
+| NN2NODE | a hostname where nn2 NameNode is deployed |
+| KEYTAB | keytab used to deal with Kerberized cluster. If cluster is not Kerberized, comment out the variable
+| PRINCIPAL | principal in KEYTAB
+| USEJXM | Set this variable if the active name node is extracted from JMX. Comment out if *hdfs haadmin* command is going to be used
 ```bash
 NN1NODE=a1.fyre.ibm.com
 NN2NODE=hurds1.fyre.ibm.com
