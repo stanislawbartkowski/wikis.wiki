@@ -63,7 +63,7 @@ If the cluster is Kerberized, the valid Kerberos ticket should be obtained and *
   } ]
 }
 ```
-### A simple bash script to discover active NameNode
+### A simple bash script to discover an active NameNode
 ```bash
 NN1="a1.fyre.ibm.com"
 NN2="hurds1.fyre.ibm.com"
