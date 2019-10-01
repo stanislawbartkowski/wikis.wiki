@@ -79,5 +79,14 @@ shell			Shell command
 ## Enable python interpreter
 > /usr/hdp/current/zeppelin-server/bin/install-interpreter.sh -n python<br>
 
+(be patient, can take several minutes)<br>
+```
+...
+Interpreter python installed under /usr/hdp/current/zeppelin-server/interpreter/python.
 
+1. Restart Zeppelin
+2. Create interpreter setting in 'Interpreter' menu on Zeppelin GUI
+3. Then you can bind the interpreter on your note
+
+```
 
