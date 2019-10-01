@@ -113,3 +113,9 @@ Create a simple *python3* notebook.<br>
 ```
 3.6.8
 ```
+Another simple plot test.<br>
+https://matplotlib.org/tutorials/introductory/usage.html#sphx-glr-tutorials-introductory-usage-py<br>
+```
+import matplotlib.pyplot as plt
+import numpy as np
+```
