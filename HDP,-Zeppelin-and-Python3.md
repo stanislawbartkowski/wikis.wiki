@@ -38,7 +38,8 @@ Install pakacges<br>
 > python3 -m pip install numpy<br>
 > python3 -m pip install pandas<br>
 > python3 -m pip install scikit-learn<br>
->  python3 -m pip install matplotlib<br>
+> python3 -m pip install matplotlib<br>
+> python3 -m pip install py4j<br>
 
 Verify
 ```
