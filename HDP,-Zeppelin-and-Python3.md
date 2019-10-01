@@ -106,4 +106,10 @@ Logon to Zeppelin as the user with *admin* authority and open *Interpreter* sett
 | Interpreter name | Name of the interpreter | python3
 | Interpreter group | python
 | zeppelin.python | python3 
-
+### Test
+Create a simple *python3* notebook.<br>
+> from platform import python_version<br>
+> print (python_version())<br>
+```
+3.6.8
+```
