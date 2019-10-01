@@ -106,3 +106,4 @@ Logon to Zeppelin as the user with *admin* authority and open *Interpreter* sett
 | Interpreter name | Name of the interpreter | python3
 | Interpreter group | python
 | zeppelin.python | python3 
+
