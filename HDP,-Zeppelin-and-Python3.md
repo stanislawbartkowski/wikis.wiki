@@ -96,3 +96,13 @@ Ambari->Zeppelin->Configs
 | Parameter | Value | Example |
 | -- | -- | -- |
 | zeppelin.interpreter.group.order | Add **python** group at the end | spark,angular,jdbc,livy,md,sh,python
+
+Restart Zeppelin from Ambari console.
+### Add Python 3 interpreter
+Logon to Zeppelin as the user with *admin* authority and open *Interpreter* setting. Create a new interpreter.
+
+| Parameter | Value | Example |
+| -- | -- | -- |
+| Interpreter name | Name of the interpreter | python3
+| Interpreter group | python
+| zeppelin.python | python3 
