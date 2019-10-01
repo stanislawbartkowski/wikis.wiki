@@ -89,4 +89,9 @@ Interpreter python installed under /usr/hdp/current/zeppelin-server/interpreter/
 3. Then you can bind the interpreter on your note
 
 ```
+### Ambari, Zeppelin configuration
+Ambari->Zeppelin->Configs
 
+| Parameter | Value | Example |
+| -- | -- | -- |
+| zeppelin.interpreter.group.order | Add **python** group at the end | spark,angular,jdbc,livy,md,sh,python
