@@ -218,7 +218,8 @@ result: 0 Success
 # Prepare simple LDAP schema
 
 ## Deploy schema
-It is a good practice to have a read-only user for scanning LDAP tree and do not use **admin** for this purpose. Also anonymous binding is not recommended for security reason.
+It is a good practice to have a read-only user for scanning LDAP tree and do not use **admin** for this purpose. Also, anonymous binding is not recommended for security reason.<br>
+Security issue: the example sets *proxy* user password as *secret*. Do not use any defaults, in a production environment apply strong password following the best practice.
 
 ```
 # proxy, sb.my.com
