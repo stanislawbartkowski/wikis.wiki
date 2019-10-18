@@ -1,0 +1,6 @@
+# Introduction
+Apache Knox Gateway [link](https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.4/security-overview/content/apache_knox_gateway_overview.html) does not come with HA solution ready to use. It is possible to install more than one Knox server. But the client software should specify the hostname of the Knox server is going to connect to and in case of the failure, the client should be manually switched to another Knox server. But there is easy way to overcome this problem.
+# Solution
+The solution is [HAProxy](https://en.wikipedia.org/wiki/HAProxy). Install more than one Knox servers and between the client software and the Hadoop cluster position HAProxy server. HAProxy not only resolves automatic failover issue but also provides the load balancer service allowing spreading requests across multiple Knox Getaways in case of heavy traffic.
+# Docker HAProxy
+The easiest way is to use Docker [HAProxy](https://hub.docker.com/_/haproxy/). 
