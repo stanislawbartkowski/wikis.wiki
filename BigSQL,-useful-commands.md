@@ -127,4 +127,4 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.adm
 ## Change DB2 log diagnostic level
 > DB2 UPDATE DBM CFG USING DIAGLEVEL 4<br>
 
-Important: reduce the debug log level to default 3, otherwise, you can end up with "out of space" problem.
+Important: reduce the debug log level to default 3 when the problem is sorted, otherwise, you can end up with "out of space" problem.
