@@ -73,7 +73,7 @@ X           NAME
 ```
 
 
-RCAC policy is also enforced for other DML commands, UPDATE, DELETE and INSERT. For instance, user1 is allowed only to touch or insert rows meeting the expression defined in CREATE PERMISSION command, here X=1
+RCAC policy is also enforced for other DML commands, UPDATE, DELETE and INSERT. For instance, user1 is allowed only to touch or insert rows meeting the expression defined in CREATE PERMISSION command, here X=1, and rejected for other rows.
 
 As user1<br>
 
