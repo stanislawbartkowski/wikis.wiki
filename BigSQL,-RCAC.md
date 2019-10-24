@@ -90,7 +90,7 @@ SQL20471N  The INSERT or UPDATE statement failed because a resulting row did
 not satisfy row permissions.  SQLSTATE=22542
 ```
 ### More complicated example
-The SQL query in the WHERE clause of the CREATE PERMISSION statement can be also more complicated and meet the whole variety of demands. There are a lot of restriction on this query: https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.commsql.doc/doc/r0057429.html
+The SQL query in the WHERE clause of the CREATE PERMISSION statement can be also more complicated and meet the whole variety of demands. There are a lot of restrictions on this query: https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.commsql.doc/doc/r0057429.html
 <br>
 Assume we have a list of managers and a list of employees supervised by them. The managers and employees are linked by a foreign key in *employees* table.
 > db2 "create hadoop table testdb.managers(ID INTEGER NOT NULL PRIMARY KEY, NAME VARCHAR(100))"<br>
