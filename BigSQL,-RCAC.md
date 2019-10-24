@@ -138,7 +138,7 @@ ENAME                                                                           
 
   0 record(s) selected.
 ```
-The same applies for INSERT command. "User2" manager can only add employees supervises by him, not by other managers.<br>
+The same applies to INSERT command. "User2" manager can only add employees supervises by him, not by other managers.<br>
 As user2:<br>
 > db2 "insert into testdb.employees values ('empl32',2)"
 ```
@@ -166,7 +166,7 @@ not satisfy row permissions.  SQLSTATE=22542
 * The policy can be lifted or reactivated by ALTER PERMISSION /<policy name/> ENABLE/DISABLE statement.
 * It is a good practice to specify a policy for a role or group instead of a specific user. In the WHERE clause use VERIFY_ROLE_FOR_USER or VERIFY_GROUP_FOR_USER function.
 * More than one policy can be created for a single table.
-
+* For HADOOP tables, the policy is implemented purely in the BigSQL engine. No changes are applied to the raw HDFS data. Regardless of the BigSQL RCAC policy, the data is available from HDFS level or Hive SQL level.
 
 
 
