@@ -7,11 +7,11 @@ Examples provided there are long and complicated, I will try to make it clear us
 The RCAC complements general SQL privileges. SQL privileges are applied to the whole SQL object. For instance, the user can scan all table or is denied access at all. The RCAC is more granular, the user is allowed to scan only the subset of the table rows making the rest of the table invisible. The SQL privileges take precedence over RCAC, firstly the user should be granted access to the table and secondly the appropriate RCAC policy is resolved.
 ## Very simple example
 Let's create a simple DB2 table.
-```SQL
-db2 "create schema testdb"
-db2 "create hadoop table testdb.testra (x int, name varchar(100))"
-db2 "insert into testdb.testra values(1,'name1'),(2,'name2'),(3,'name3')"
-```
+
+> db2 "create schema testdb"<br>
+> db2 "create hadoop table testdb.testra (x int, name varchar(100))"<br>
+> db2 "insert into testdb.testra values(1,'name1'),(2,'name2'),(3,'name3')<br
+
 Assume four DB2 users.
 
 | User | Rows visible
@@ -21,14 +21,14 @@ Assume four DB2 users.
 | user3 | All rows
 | user4 | No rows
 
-Create RCAC policy 
-```SQL
-db2 "CREATE OR REPLACE PERMISSION testdb_rows ON testdb.testra as T for rows where (TRIM(SESSION_USER) = 'USER1' AND T.X = 1) OR (TRIM(SESSION_USER) = 'USER2' AND T.X = 2)   OR TRIM(SESSION_USER) = 'USER3' ENFORCED FOR ALL ACCESS enable"
-```
-Enable table for RCAC
-```SQL
-db2 "ALTER TABLE testdb.testra  ACTIVATE ROW ACCESS CONTROL"
-```
+Create RCAC policy<br>
+> db2 "CREATE OR REPLACE PERMISSION testdb_rows ON testdb.testra as T for rows where (TRIM(SESSION_USER) = 'USER1' AND T.X = 1) OR (TRIM(SESSION_USER) = 'USER2' AND T.X = 2) OR TRIM(SESSION_USER) = 'USER3' ENFORCED FOR ALL ACCESS enable"<br>
+
+Enable table for RCAC<br>
+
+> db2 "ALTER TABLE testdb.testra  ACTIVATE ROW ACCESS CONTROL"
+
+
 That's all, now try to run SELECT command against the table after authenticating as appropriate user.
 <br>
 > db2 "select * from testdb.testra"
@@ -90,3 +90,87 @@ SQL20471N  The INSERT or UPDATE statement failed because a resulting row did
 not satisfy row permissions.  SQLSTATE=22542
 ```
 ### More complicated example
+The SQL query in the WHERE clause of the CREATE PERMISSION statement can be also more complicated and meet the whole variety of demands. There are a lot of restriction on this query enlisted: https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.commsql.doc/doc/r0057429.html
+<br>
+Assume we have a list of managers and a list of employees supervised by them. The managers and employees are linked by a foreign key in *employees* table.
+> db2 "create hadoop table testdb.managers(ID INTEGER NOT NULL PRIMARY KEY, NAME VARCHAR(100))"<br>
+
+> db2 "create hadoop table testdb.employees (ENAME VARCHAR(100), MANID INTEGER NOT NULL,  FOREIGN KEY (MANID) REFERENCES testdb.managers(ID))"<br>
+<br>
+Insert some data<br>
+
+> db2 "insert into testdb.managers values(1,'user1'),(2,'user2')"<br>
+> db2 "insert into testdb.employees values ('empl11',1),('empl12',1),('empl21',2),('empl22',2)"<br>
+<br>
+We want to create RCAC policy that the manager has access only to subordinate employees. <br>
+
+> db2 "CREATE OR REPLACE PERMISSION manager_rows ON testdb.employees as E for rows where E.MANID IN (SELECT M.ID FROM testdb.managers as M where UPPER(NAME)=TRIM(SESSION_USER)) ENFORCED FOR ALL ACCESS enable"
+
+Enable RCAC for testdb.employees:
+> db2 "ALTER TABLE testdb.employees  ACTIVATE ROW ACCESS CONTROL"<br>
+
+RCAC is activated only for testdb.empoyees table, there is no need to do the same for testdb.managers.<br>
+Now run:
+> db2 "select * from testdb.employees"<br>
+
+As user1:
+```
+ENAME                                                                                                MANID      
+---------------------------------------------------------------------------------------------------- -----------
+empl11                                                                                                         1
+empl12                                                                                                         1
+
+  2 record(s) selected.
+```
+As user2:
+```
+ENAME                                                                                                MANID      
+---------------------------------------------------------------------------------------------------- -----------
+empl21                                                                                                         2
+empl22                                                                                                         2
+
+  2 record(s) selected.
+```
+As user3:
+```
+ENAME                                                                                                MANID      
+---------------------------------------------------------------------------------------------------- -----------
+
+  0 record(s) selected.
+```
+The same applies for INSERT command. "User2" manager can only add employees supervises by him, not by other managers.<br>
+As user2:<br>
+> db2 "insert into testdb.employees values ('empl32',2)"
+```
+DB20000I  The SQL command completed successfully.
+```
+> db2 "select * from testdb.employees"
+```
+ENAME                                                                                                MANID      
+---------------------------------------------------------------------------------------------------- -----------
+empl32                                                                                                         2
+empl21                                                                                                         2
+empl22                                                                                                         2
+
+  3 record(s) selected.
+```
+> db2 "insert into testdb.employees values ('empl31',1)"
+```
+DB21034E  The command was processed as an SQL statement because it was not a 
+valid Command Line Processor command.  During SQL processing it returned:
+SQL20471N  The INSERT or UPDATE statement failed because a resulting row did 
+not satisfy row permissions.  SQLSTATE=22542
+```
+## Additional remarks
+* Every table expected to be under RCAC policy should be activated by ALTER TABLE \<table\>  ACTIVATE ROW ACCESS CONTROL. Specifying the policy by using CREATE PERMISSION statement without activating an appropriate table does not cause any effect
+* The policy can be lifted or reactivated by ALTER PERMISSION /<policy name/> ENABLE/DISABLE statement.
+* It is a good practice to specify a policy for a role or group instead of a specific user. In the WHERE clause use VERIFY_ROLE_FOR_USER or VERIFY_GROUP_FOR_USER function.
+* More than one policy can be created for a single table.
+
+
+
+
+
+
+
+
