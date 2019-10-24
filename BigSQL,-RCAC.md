@@ -167,10 +167,56 @@ not satisfy row permissions.  SQLSTATE=22542
 * It is a good practice to specify a policy for a role or group instead of a specific user. In the WHERE clause use VERIFY_ROLE_FOR_USER or VERIFY_GROUP_FOR_USER function.
 * More than one policy can be created for a single table.
 * For HADOOP tables, the policy is implemented purely in the BigSQL engine. No changes are applied to the raw HDFS data. Regardless of the BigSQL RCAC policy, the data is available from HDFS level or Hive SQL level.
+## Column masking
+RCAC can be used not only to cut tables horizontally but also vertically. Columns containing confidential or vulnerable data can be masked. https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.commsql.doc/doc/r0058564.html
+A masking rule is applied for a single column in a single table. The expression to determine how a column is to be masked is standard SQL CASE clause.<br>
+Assume testdb.managers table as above and testdb.emplsalaries table containing also SALARY column.<br>
+> db2 "create hadoop table testdb.emplsalaries  (ENAME VARCHAR(100), MANID INTEGER NOT NULL,  salary INTEGER, FOREIGN KEY (MANID) REFERENCES testdb.managers(ID)) "<br>
 
+Insert some data:<br>
+> db2 "insert into testdb.emplsalaries values ('empl11',1,100),('empl12',1,200),('empl21',2,300),('empl22',2,400)"<br>
 
+We want to create a mask policy that SALARY column in testdb.emplsalaries is exposed only for the manager. Create RCAC policy:<br>
+> db2 "CREATE OR REPLACE MASK empl_salaries ON testdb.emplsalaries as S FOR  COLUMN SALARY RETURN CASE WHEN  S.MANID IN (SELECT M.ID FROM testdb.managers AS M WHERE TRIM(SESSION_USER)=UPPER(M.NAME)) THEN SALARY ELSE -1 END ENABLE"<br>
+<br>
+The CASE expression after RETURN keyword specifies the masking rule.<br>
+Enable RCAC for column masking on table testdb.emplsalaries:<br>
+> db2 "ALTER TABLE testdb.emplsalaries ACTIVATE COLUMN ACCESS CONTROL"<br>
 
+Now run the SELECT statement after authenticating as different users.<br>
+> db2 "ALTER TABLE testdb.emplsalaries ACTIVATE COLUMN ACCESS CONTROL"<br>
 
+As user1
+```
+NAME                                                                                      MANID       SALARY     
+--------------------------------------------------------------------------------------- ----------- -----------
+empl11                                                                                    1         100
+empl12                                                                                    1         200
+empl21                                                                                    2         300
+empl22                                                                                    2         400
+```
 
+As user2
+```
+ENAME                                                                                    MANID       SALARY     
+---------------------------------------------------------------------------------------- ----------- -----------
+empl11                                                                                   1          -1
+empl12                                                                                   1          -1
+empl21                                                                                   2         300
+empl22                                                                                   2         400
+```
 
+As user3 (all column is masked, the user3 does not manage anybody).
+```
+ENAME                                                                                    MANID       SALARY     
+-------------------------------------------------------------------------------------- ----------- -----------
+empl11                                                                                  1          -1  
+empl12                                                                                  1          -1
+empl21                                                                                  2          -1
+empl22                                                                                  2          -1
+```
 
+## Additional remarks
+* More than one MASK policy can be defined for a single table. But any column could bear at most one policy.
+* A table expected to be restricted by MASK rule should be activated for masking by ALTER TABLE \<table\> ACTIVATE COLUMN ACCESS CONTROL"
+* The MASK policy can be lifted or reactivated by ALTER MASK /<policy name/> ENABLE/DISABLE statement.
