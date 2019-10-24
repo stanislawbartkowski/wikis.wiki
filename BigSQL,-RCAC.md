@@ -4,7 +4,7 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.adm
 
 https://www.ibm.com/support/knowledgecenter/en/SSCRJT_6.0.0/com.ibm.swg.im.bigsql.doc/doc/admin_rcac_overview.html
 Examples provided there are long and complicated, I will try to make it clear using simpler scenarios.<br>
-The RCAC comes together with general SQL privileges. But SQL privileges are applied to the whole SQL object. For instance, the user can scan all table or is denied access at all. The RCAC is more granular, the user is allowed to scan only the subset of the table rows making the rest of the table invisible. The SQL privileges take precedence over RCAC, firstly the user should be granted access to the table and secondly the appropriate RCAC policy is resolved.
+The RCAC complements general SQL privileges. SQL privileges are applied to the whole SQL object. For instance, the user can scan all table or is denied access at all. The RCAC is more granular, the user is allowed to scan only the subset of the table rows making the rest of the table invisible. The SQL privileges take precedence over RCAC, firstly the user should be granted access to the table and secondly the appropriate RCAC policy is resolved.
 ## Very simple example
 Let's create a simple DB2 table.
 ```SQL
@@ -29,3 +29,64 @@ Enable table for RCAC
 ```SQL
 db2 "ALTER TABLE testdb.testra  ACTIVATE ROW ACCESS CONTROL"
 ```
+That's all, now try to run SELECT command against the table after authenticating as appropriate user.
+<br>
+> db2 "select * from testdb.testra"
+
+As user1
+```
+X           NAME                                                                                                
+----------- ----------------------------------------------------------------------------------------------------
+          1 name1                                                                                               
+
+  1 record(s) selected.
+```
+
+As user2
+```
+X           NAME                                                                                                
+----------- ----------------------------------------------------------------------------------------------------
+          2 name2                                                                                               
+
+  1 record(s) selected.
+
+```
+
+As user3
+```
+X           NAME                                                                                                
+----------- ----------------------------------------------------------------------------------------------------
+          1 name1                                                                                               
+          2 name2                                                                                               
+          3 name3                                                                                               
+
+  3 record(s) selected.
+
+```
+As user4
+```
+X           NAME                                                                                                
+----------- ----------------------------------------------------------------------------------------------------
+
+  0 record(s) selected.
+
+```
+
+
+RCAC policy is also enforced for other DML commands, UPDATE, DELETE and INSERT. For instance, user1 is allowed only to touch or insert rows meeting the expression defined in CREATE PERMISSION command, here X=1
+
+As user1<br>
+
+>db2 "insert into testdb.testra values(1,'name11')"
+```
+DB20000I  The SQL command completed successfully.
+```
+
+>db2 "insert into testdb.testra values(2,'name22')"
+```
+DB21034E  The command was processed as an SQL statement because it was not a 
+valid Command Line Processor command.  During SQL processing it returned:
+SQL20471N  The INSERT or UPDATE statement failed because a resulting row did 
+not satisfy row permissions.  SQLSTATE=22542
+```
+### More complicated example
