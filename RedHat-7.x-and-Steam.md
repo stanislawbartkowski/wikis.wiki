@@ -93,7 +93,6 @@ Modify the line where *steam_runtime_library_paths* is set by adding */usr/local
 
 steam_runtime_library_paths="/usr/local/lib64:$host_library_paths$STEAM_RUNTIME/i386/lib/i386-linux-gnu:$STEAM_RUNTIME/i386/lib:$STEAM_RUNTIME/i386/usr/lib/i386-linux-gnu:$STEAM_RUNTIME/i386/usr/lib:$STEAM_RUNTIME/amd64/lib/x86_64-linux-gnu:$STEAM_RUNTIME/amd64/lib:$STEAM_RUNTIME/amd64/usr/lib/x86_64-linux-gnu:$STEAM_RUNTIME/amd64/usr/lib"
 ```
-### Restart steam, launch the game and enjoy
-
+### Restart steam, launch the game and have a good time
 
 
