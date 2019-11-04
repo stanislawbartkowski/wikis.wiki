@@ -93,6 +93,8 @@ Modify the line where *steam_runtime_library_paths* is set by adding */usr/local
 
 steam_runtime_library_paths="/usr/local/lib64:$host_library_paths$STEAM_RUNTIME/i386/lib/i386-linux-gnu:$STEAM_RUNTIME/i386/lib:$STEAM_RUNTIME/i386/usr/lib/i386-linux-gnu:$STEAM_RUNTIME/i386/usr/lib:$STEAM_RUNTIME/amd64/lib/x86_64-linux-gnu:$STEAM_RUNTIME/amd64/lib:$STEAM_RUNTIME/amd64/usr/lib/x86_64-linux-gnu:$STEAM_RUNTIME/amd64/usr/lib"
 ```
+### Bad news
+*run.sh* script files should be fixed after every upgrade of steam because it is overwritten.
 ### Restart steam, launch the game and have a good time
 
 
