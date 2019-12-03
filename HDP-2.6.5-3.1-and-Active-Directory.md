@@ -32,7 +32,7 @@ Ncat: 0 bytes sent, 0 bytes received in 0.01 seconds.
 Test that non-secure connection is working. Run the command:
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldap://verse1.fyre.net<br>
 ## Get AD certificate
-> openssl s_client -connect verse1.fyre.net:636<br>
+> openssl s_client -connect verse1.fyre.net:636 -showcerts<br>
 
 Obtain Active Directory Domain certificate authority (CA).
 Windows:<br>
