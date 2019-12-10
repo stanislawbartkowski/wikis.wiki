@@ -21,7 +21,7 @@ Obtain Zeppelin SSL certificate.
 > openssl s_client -connect \<zeppelin host\>:9995 -showcerts<br>
 
 Copy and paste the certificate and save it into *z.crt* file.<br>
-Import certificate into Java cacert keystore at the node where Knox is deployed. Usually, it is *... /jre/lib/security/cacerts* file. The default password is *changeit*.
+Import certificate into Java cacert keystore at the node where Knox is deployed. Usually, it is *\<java home dir\>/jre/lib/security/cacerts* file. The default password is *changeit*.
 > keytool -import -file z.crt -alias \<knox host name\>  -keystore /etc/alternatives/jre_1.8.0/lib/security/cacerts<br>
 
 Restart Knox.
