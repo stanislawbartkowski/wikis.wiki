@@ -102,7 +102,7 @@ Identify the owner of the lock<br>
 ## Parquet schema
 > hadoop jar  /var/iophome/bigsql/eh2krjc/parquet-tools-1.6.0-IBM-7.jar schema -d  hdfs://(parquet HDFS file).parquet
 ## Memory statistics and info
-> db2pd -dbptnmem
+> db2pd -dbptnmem<br>
 > db2 select * from syscat.bufferpools<br>
 > db2pd -db bigsql -bufferpools<br>
 > db2mtrk -i -d -a -r 10
