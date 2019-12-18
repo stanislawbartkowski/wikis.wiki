@@ -31,7 +31,8 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.adm
 ## Invalid objects
 > db2 "SELECT * FROM SYSCAT.INVALIDOBJECTS"<br>
 
-##Output a list of invalid views<br>
+## Output a list of invalid views
+
 >db2 "SELECT 'DROP VIEW', TRIM(OBJECTSCHEMA) || '.' || TRIM(OBJECTNAME) || ';'  FROM SYSCAT.INVALIDOBJECTS WHERE  objecttype = 'V'"
 ## Revalidate objects
 > db2 "CALL SYSPROC.ADMIN_REVALIDATE_DB_OBJECTS(NULL, 'SYSIBMADM', NULL)" 
