@@ -98,6 +98,7 @@ $BIGSQL_HOME/libexec/sched internal getPartitionEliminationInfo 2>/dev/null
 ## Identify the lock
 Identify the agent<br>
 > db2 list application show detail | grep Lock<br>
+
 Identify the owner of the lock<br>
 > db2 get snapshot for locks for application agentid 
 ## Parquet schema
