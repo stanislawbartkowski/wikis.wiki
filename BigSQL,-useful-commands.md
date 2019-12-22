@@ -132,3 +132,19 @@ https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.adm
 > db2 UPDATE DBM CFG USING DIAGLEVEL 4<br>
 
 Important: reduce the debug log level to default 3 when the problem is sorted, otherwise you can end up with "out of space" problem.
+## Access plan for a stored procedure
+### Discover package name for a procedure
+>select d.bschema SCHEMA, p.routinename PROCEDURE, d.bname PACKAGE from sysibm.sysdependencies d, sysibm.sysroutines p where d.dtype = 'F' and d.btype = 'K' and p.specificname = d.dname and p.routineschema = d.dschema AND p.routinename='SP_NAME'<br>
+### Identify a statement and a section number 
+> db2 "select sectno, text from syscat.statements where pkgschema='SCHEMA_NAME' and pkgname='PACKAGE_NAME'"<br>
+### Make sure that explain plan schema is created already
+https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.admin.explain.doc/doc/t0059594.html
+
+### Create an access plan
+>  db2 "call EXPLAIN_FROM_CATALOG( 'PACKAGE_SCHEMA_NAME', 'PACKAGE_NAME', ' ', SECTION_NUMBER, '', ?, ?, ?, ?, ? )" <br>
+### Extract the access plan in human readable format
+> db2exfmt -d DATABASE_NAME -g TIC -w % -s PACKAGE_SCHEMA_NAME -n PACKAGE_NAME -# 0 -e DB2INST1 -o exfmt.out
+
+
+
+
