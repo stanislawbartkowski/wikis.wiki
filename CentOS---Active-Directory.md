@@ -137,7 +137,7 @@ Run *sshd* daemon in debug mode
 # AD keytabs
 The recommended method to authenticate in Kerberos environment is passwordless connection with the use of keytabs. <br> More details :  https://www.ibm.com/support/knowledgecenter/SSEQTP_8.5.5/com.ibm.websphere.base.iseries.doc/ae/tsec_kerb_create_spn.html<br>
 Example, generate keytab for *user1* user.
-ktpass /princ user1@FYRE.NET /pass Arkadiusz123? /ptype KRB5_NT_PRINCIPAL /out user1.keytab<br>
+ktpass /princ user1@FYRE.NET /pass secret /ptype KRB5_NT_PRINCIPAL /out user1.keytab<br>
 
 Do not pay attention to the confusing message:
 ```
