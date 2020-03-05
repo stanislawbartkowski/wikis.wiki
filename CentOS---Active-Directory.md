@@ -30,7 +30,7 @@ It is the only moment when AD Administrator credentials are necessary.
 > realm join verse1.fyre.net<br>
 
 (Administrator password should be at hand)<br>
-This command will configure /etc/krb5.conf and /etc/sssd/sssd.conf. Also, proper entry in AD Directory container should be created and AD authentication is ready.
+This command will configure /etc/krb5.conf and /etc/sssd/sssd.conf. Also, a proper entry in AD Directory container is created and AD authentication is ready.
 > realm list
 ```
 fyre.net
@@ -69,7 +69,7 @@ Restart sssd after applying changes. The domain name is not required any longer 
 uid=1603200500(administrator) gid=1603200513(domain users) grupy=1603200513(domain users),1603200520(group policy creator owners),1603200519(enterprise admins),1603200572(denied rodc password replication group),1603200518(schema admins),1603200512(domain admins)
 ```
 ## Create users in Active Directory
-There is no general rule how to position Linux user in Active Directory domain. But assume that we do not want to mix regular Windows user and Linux users. So the approach is to create a separate container for Linux users and restrict CentOS only to this set of users and groups. It does not make any sense to allow AD Administrator to login as Linux user.<br>
+There is no general rule on how to position Linux user in Active Directory domain. But assume that we do not want to mix regular Windows user and Linux users. So the approach is to create a separate container for Linux users and restrict CentOS only to this set of users and groups. It does not make any sense to allow AD Administrator to log in as Linux user.<br>
 So I created a separate container *CN=centos,DC=fyre,DC=net* in AD and two users *user1* and *user2* belonging to *centosuser* group. 
 
 ![alt](https://github.com/stanislawbartkowski/wikis/blob/master/Zrzut%20ekranu%20z%202019-02-03%2000-06-33.png)
@@ -139,7 +139,7 @@ The recommended method to authenticate in Kerberos environment is passwordless c
 Example, generate keytab for *user1* user.
 ktpass /princ user1@FYRE.NET /pass Arkadiusz123? /ptype KRB5_NT_PRINCIPAL /out user1.keytab<br>
 
-Do not pay attention to confusing message:
+Do not pay attention to the confusing message:
 ```
 NOTE: creating a keytab but not mapping principal to any user.
 For the account to work within a Windows domain, the
