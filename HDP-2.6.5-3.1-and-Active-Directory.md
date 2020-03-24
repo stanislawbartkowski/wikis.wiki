@@ -60,7 +60,7 @@ Modify /etc/openldap/ldap.conf file
 TLS_CACERT /etc/openldap/ad.cert
 ...
 ```
-Run ldapsearch again using secure connection (the only difference with non-secure is **ldaps**)
+Run ldapsearch again using secure connection (the only difference to non-secure is **ldaps**)
 > ldapsearch -b "cn=hadoop,dc=fyre,dc=net"   -W  -D hadoopadmin@FYRE.NET  -H ldaps://verse1.fyre.net<br>
 
 The command should yield the same result as non-secure
