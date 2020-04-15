@@ -352,6 +352,9 @@ Execute
 > systemctl restart autofs <br>
 > systemctl enable nslcd <br>
 > systemctl restart nslcd <br>
+> systemctl restart nslcd <br>
+
+(Wait several minutes).
 ## Test
 > getent group
 ```
