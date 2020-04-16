@@ -386,6 +386,10 @@ Creating directory '/home/user1'.
 ```
 uid=2000(user1) gid=2000(ldapusers) grupy=2000(ldapusers) kontekst=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 ```
+The LDAP users and groups are cached to increase performance. To make changes visible at once, it is necessary to clear caches.
+<br>
+> for f in /var/db/nscd/*; do nscd -i $(basename $f); done <br>
+<br>
 # LDAP troubleshooting.
 Sometimes problems emerge. One method is to use *ldapsearch* command with -d1 parameter.<br>
 > ldapsearch .... -d1
@@ -519,7 +523,7 @@ To test it, relax SELinux temporarily:<br>
 > systemctl restart nslcd<br>
 > getent group<br>
 
-If LDAP groups are returned correctly, it means that *nslcd* is confined by SELinux. Of course, disabling SELinux for good is not an option because we want to harden, not to soften, security. The solution is extending security policy for *nslcd_t* service.<br>
+If LDAP groups are returned wrongly, it means that *nslcd* is confined by SELinux. Of course, disabling SELinux for good is not an option because we want to harden, not to soften, security. The solution is extending security policy for *nslcd_t* service.<br>
 Install additional packages to deal with SELinux
 > yum install setools-console policycoreutils-python<br>
 
