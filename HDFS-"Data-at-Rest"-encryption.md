@@ -40,4 +40,15 @@ Create "sefezone" key.<br>
 zone_encr  safezone 
 
 ```
+### Create test users
+
+| User | Group | Expected privileges |
+| --- | --- | -- |
+| user2 | dataadmin | Can read and write in the encrypted zone
+| user3 | datascience | Can only read data from encrypted zone
+| user1 | no group | Malicious user, the encrypted zone is hidden from him
+
+### Grant privileges
+Using Ranger Web UI, give *dataadmin* group full HDFS access to */zone_enr*, *datascience* read only access. As a test, also malicious *user1* user is given full HDFS access to */zone_enc*<br>
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-04-29%2013-19-19.png}
 
