@@ -49,6 +49,10 @@ zone_encr  safezone
 | user1 | no group | Malicious user, the encrypted zone is hidden from him
 
 ### Grant privileges
-Using Ranger Web UI, give *dataadmin* group full HDFS access to */zone_enr*, *datascience* read only access. As a test, also malicious *user1* user is given full HDFS access to */zone_enc*<br>
+Using Ranger Web UI, give *dataadmin* group full HDFS access to */zone_encr*, *datascience* read only access. As a test, also malicious *user1* user is given full HDFS access to */zone_encr*<br>
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-04-29%2013-19-19.png)
 
+### Create encryption policy
+Using Ranger KMS Web UI, prepare policy for *dataadmin* and *datascience* group. Malicious *user1* user is not included here.
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-04-29%2013-25-02.png)
+Because *datascience* group is supposed to read data only, it is enough to grant *Decrypt EEK* privilege.
