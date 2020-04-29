@@ -30,4 +30,14 @@ While authenticating in Ranger KMS UI, use *keyadmin* Linux password.
 
 ## Test
 ### Create a secure key
+Create "sefezone" key.<br>
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-04-29%2013-10-48.png)
+### Create HDFS safe zone
+> hdfs dfs -mkdir /zone_encr<br>
+> hdfs crypto -createZone -keyName safezone -path /zone_encr<br>
+> hdfs crypto -listZones<br>
+```
+zone_encr  safezone 
+
+```
 
