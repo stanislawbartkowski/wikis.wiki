@@ -25,5 +25,6 @@ If **AD** authentication method is used, the *keyadmin* user should be created i
 If AD authentication is **Unix**, *keyadmin* user should be created as local Linux user on the node where "Ranger User Sync" service is running. Also, /etc/shadow file should be readable for *ranger* user.<br>
 > chmod 444 /etc/shadow<br>
 <br>
+
 While authenticating in Ranger KMS UI, use *keyadmin* Linux password.
 
