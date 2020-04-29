@@ -50,5 +50,5 @@ zone_encr  safezone
 
 ### Grant privileges
 Using Ranger Web UI, give *dataadmin* group full HDFS access to */zone_enr*, *datascience* read only access. As a test, also malicious *user1* user is given full HDFS access to */zone_enc*<br>
-![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-04-29%2013-19-19.png}
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-04-29%2013-19-19.png)
 
