@@ -12,10 +12,12 @@ But on the other hand, HDFS encryption puts another layer of complexity and shou
 Ranger Key Management System (KMS) is an extension to Ranger and allows administering cryptographic keys used for data encryption and decryption.
 
 Installing Ranger KMS using Ambari Wizard is very straightforward.
+
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.0.1/installing-ranger-kms/content/installing_the_ranger_key_management_service.html
 
 ### Ranger KMS Web UI
 https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/configuring-hdfs-encryption/content/using_the_ranger_key_management_service.html
+
 Ranger KMS Web UI is accessed using the same URL as Ranger Web UI (<ranger_admin_host>:6080). The only difference is the **keyadmin** user name. After successful authentication, the user is forwarded to KMS specific screen panel.<br>
 The default password for *keyadmin* user is *keyadmin* password but it is not always working as expected.<br>
 For Ranger KMS Web UI authentication, the Ranger authentication method is used. It is available from Ranger panel: Ranger->Configs->Advanced->Ranger Setting.<br>
