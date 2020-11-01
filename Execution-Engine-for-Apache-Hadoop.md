@@ -147,3 +147,13 @@ After registering CP4D, a corresponding endpoint specification is created.
 > ./status.py<br>
 > ./stop.py<br>
 
+# Register Hadoop Engine in CP4D
+
+CP4D Console->Configure Platform->Hadoop integration->Add Registration<br>
+<br>
+| Property | Value |
+| ---- | ---- |
+| Name | (any name) MyCluster |
+| Service user ID | dsxhi |
+| Service URL | (output from ./manage_known_dsx.py -l command) https://exile1.fyre.ibm.com:8443/gateway/zen-cpd-zen |
+
