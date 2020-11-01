@@ -55,6 +55,7 @@ Directories after installation.
 ## Configuration 
 
 Collect Hadoop endpoints
+
 | Endpoint | Example |
 | ---- | ---- |
 | WebHDFS | (here secure) 
@@ -62,5 +63,87 @@ Collect Hadoop endpoints
 | Ambari URL | http://exile1.fyre.ibm.com:8080 |
 | Ambari credentials | admin/admin
 
+> cd /opt/ibm/dsxhi/conf<br>
+> cp dsxhi_install.conf.template.HDP  dsxhi_install.conf<br>
 
+Customize *dsxhi_install.conf* property file according to HDP cluster configuration. Below is an example. <br>
+
+> vi dsxhi_install.conf<br>
+```
+...
+# Mandatory - Specify the username and group of the user (dsxhi service user)
+# running the dsxhi service.
+dsxhi_serviceuser=dsxhi
+dsxhi_serviceuser_group=dsxhi
+....
+# Mandatory - Specify the Ambari URL and admin username for the HDP cluster.
+# User will be prompted for password during installation. If the url is not
+# specified, some pre-checks for the install will not be performed.
+cluster_manager_url=http://exile1.fyre.ibm.com:8080
+cluster_admin=admin
+...........
+# Optional - Specify the hadoop services that dsxhi service should expose.
+#exposed_hadoop_services=webhdfs,webhcat,livyspark2,jeg
+exposed_hadoop_services=webhdfs,livyspark2,jeg
+..........
+# Optional - Specify the list of URL for the dsx local clusters that will
+# register this dsxhi service. The URL should include the port number if
+# necessary.
+#known_dsx_list=https://dsxlcluster1.ibm.com,https://dsxlcluster2.ibm.com:31843
+known_dsx_list=https://exile1.fyre.ibm.com:31843
+...........
+# Optional - Provide client side Hive JDBC url:
+# (e.g., hive_jdbc_client_url=jdbc:hive2://remotehost:port)
+hive_jdbc_client_url=jdbc:hive2://bushily2.fyre.ibm.com:10000
+```
+
+## Configure HDFS
+
+Ambari Console->HDFS->Configs->Advanced<br>
+
+Custom core-site<br>
+
+| Property | Value
+| ---- | ---- |
+| hadoop.proxyuser.dsxhi.groups | * |
+| hadoop.proxyuser.dsxhi.hosts | * |
+| hadoop.proxyuser.dsxhi.users | * |
+
+Restart all HDP services impacted.
+
+## Install
+
+> cd /opt/ibm/dsxhi/bin<br>
+> ./install.py 
+
+## WebHDFS on SSL
+
+If WebHDFS is listening on a secure port, add WebHDFS certificates to Hadoop Engine truststore. It is done automatically by a script.<br>
+
+> cd /opt/ibm/dsxhi/bin<br>
+> util/add_cert.sh bushily1.fyre.ibm.com:50470<br>
+
+## Register CP4D URL
+
+> cd /opt/ibm/dsxhi/bin<br>
+> ./manage_known_dsx.py -d https://zen-cpd-zen.apps.rumen.os.fyre.ibm.com:443<br>
+
+Verify and mind Hadoop Engine endpoint.
+> ./manage_known_dsx.py -l<br>
+```
+DSX Local Cluster URL			                                            DSXHI Service URL
+https://zen-cpd-zen.apps.rumen.os.fyre.ibm.com:443			https://exile1.fyre.ibm.com:8443/gateway/zen-cpd-zen
+```
+
+After registering CP4D, a corresponding endpoint specification is created.
+> ll ../gateway/conf/topologies/zen-cpd-zen.xml 
+```
+-rw-r--r-- 1 dsxhi dsxhi 2924 11-01 12:44 ../gateway/conf/topologies/zen-cpd-zen.xml
+
+```
+## Start/Stop the service
+> cd /opt/ibm/dsxhi/bin<br>
+> ./start.py<br>
+> ./status.py<br>
+> ./stop.py<br>
 
