@@ -174,6 +174,7 @@ Example: *https://exile1.fyre.ibm.com:8443/gateway/zen-cpd-zen/webhdfs/v1*
 SSL Certificate<br>
 Copy and paste certificate sent by Hadoop Engine gateway<br>
 > openssl s_client  -connect exile1.fyre.ibm.com:8443<br>
+
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-11-02%2023-42-49.png)
 
 ### Prepare test data in HDFS
@@ -190,6 +191,9 @@ Found 1 items
 ```
 ### Add dataset in CP4D project
 
+Project->Add to project (top button)->Connected data->Select source<br>
+
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-11-02%2023-50-30.png)
 
 
 
