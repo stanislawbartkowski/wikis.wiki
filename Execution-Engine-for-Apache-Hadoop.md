@@ -157,3 +157,40 @@ CP4D Console->Configure Platform->Hadoop integration->Add Registration<br>
 | Service user ID | dsxhi |
 | Service URL | (output from ./manage_known_dsx.py -l command) https://exile1.fyre.ibm.com:8443/gateway/zen-cpd-zen |
 
+# Verify
+
+## Verify HDFS
+
+### Create connection
+
+Add a connection to Watson Studio Project.<br>
+Project->Assets->Add to project (top button)->Connection->HDFS via Execution Engine for Hadoop<br>
+<br>
+WebHDFS URL: *<URL>/webhdfs/v1* <br>
+URL: *The Service URL provided while registering Hadoop Cluster*<br>
+Example: *https://exile1.fyre.ibm.com:8443/gateway/zen-cpd-zen/webhdfs/v1*
+<br>
+
+SSL Certificate<br>
+Copy and paste certificate sent by Hadoop Engine gateway<br>
+> openssl s_client  -connect exile1.fyre.ibm.com:8443<br>
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-11-02%2023-42-49.png)
+
+### Prepare test data in HDFS
+Assuming CP4D logon user is *admin*<br>
+> su - hdfs<br>
+> hdfs dfs -mkdir /user/admin<br>
+> hdfs dfs -chown admin:admin /user/admin<br>
+> echo "Hello" >hello.txt<br>
+> hdfs dfs -copyFromLocal hello.txt /user/admin<br>
+> hdfs dfs -ls /user/admin
+```
+Found 1 items
+-rw-r--r--   3 hdfs admin          6 2020-11-02 22:24 /user/admin/hello.txt
+```
+### Add dataset in CP4D project
+
+
+
+
+
