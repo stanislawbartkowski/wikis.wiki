@@ -183,6 +183,8 @@ Assuming CP4D logon user is *admin*<br>
 > hdfs dfs -mkdir /user/admin<br>
 > hdfs dfs -chown admin:admin /user/admin<br>
 > echo "Hello" >hello.txt<br>
+>echo "I am" >>hello.txt<br>
+>echo "Stanisław" >>hello.txt<br>
 > hdfs dfs -copyFromLocal hello.txt /user/admin<br>
 > hdfs dfs -ls /user/admin
 ```
