@@ -267,7 +267,19 @@ Make sure that SPARK_HOME variable is properly set in kernel specification. It c
    ]
 }
 ```
+## Create JEG Python 3 environment
 
+Project->Environment-> New environment definition
 
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-11-03%2013-57-49.png)
+
+## Create a test notebook
+
+Project->Add to project->Notebook->Select runtime (JEG environment)
+> !hostname<br>
+> rr = spark.sparkContext.textFile("/user/admin/hello.txt")<br>
+> print(rr.take(3))<br>
+
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-11-03%2014-10-03.png)
 
 
