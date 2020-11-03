@@ -197,6 +197,45 @@ Project->Add to project (top button)->Connected data->Select source<br>
 
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202020-11-02%2023-50-30.png)
 
+## Jupyter notebook integrated with remote Hadoop cluster
+
+Watson Studio Jupyter Notebook can run distributed Spark application on remote Hadoop cluster using HDFS/Hadoop resources. The integration is done by JEG (Jupyter Enterprise Gateway), one of CP4D Hadoop Execution Engine services.
+
+https://www.ibm.com/support/producthub/icpdata/docs/content/SSQNUZ_current/wsj/local/hadoopmodels.html
+
+### Prerequisites
+
+Make sure that JEG service is started and running.
+
+> cd /opt/ibm/dsxhi/bin<br>
+> ./status.py <br>
+```
+--Status of DSXHI REST server
+dsxhi rest is running with PID 11621.
+--Status of JEG
+JEG is running with PID 11847.
+--Status of gateway server
+Gateway is running with PID 11909.
+```
+<br>
+*admin* user cannot start remote JEG session. It is hardcoded in configuration file.<br>
+> vi /opt/ibm/dsxhi/jeg/bin/jeg.sh<br>
+```
+function appStart {
+  export PYTHON_PATH=${VENV_DIR}/lib/python3.6
+  export PATH=${VENV_DIR}/bin:$PATH
+#  export EG_UNAUTHORIZED_USERS="root,admin,${dsxhi_serviceuser}"
+  export EG_UNAUTHORIZED_USERS="root,${dsxhi_serviceuser}"
+```
+Either remove *admin* from an excluded list (not recommended) or logon to CP4D as a different user (recommended).<br>
+<br>
+Make sure that SPARK_HOME variable is properly set in kernel specification. It could happen if Spark was installed in HDP after installation of Execution Engine for Hadoop.
+> vi /opt/ibm/dsxhi/jeg/kernelspecs/kernels/spark_python_yarn_cluster/kernel.json<br>
+```JSON
+{"language": "python3", "display_name": "Spark - Python (YARN Cluster Mode)", "metadata": {"process_proxy": {"class_name": "enterprise_gateway.services.processproxies.yarn.YarnClusterProcessProxy"}}, "env": {"SPARK_HOME": "/usr/hdp/current/spark2-client", "PYSPARK_PYTHON": "/usr/bin/python", "PYTHONPATH": "/opt/ibm/dsxhi/lib/virtualenvs/jeg_base/lib/python3.6/site-packages:/python", "SPARK_OPTS": "--master yarn --deploy-mode cluster --name ${KERNEL_ID:-ERROR__NO__KERNEL_ID} --conf spark.sql.catalogImplementation=hive --conf spark.yarn.submit.waitAppCompletion=false --conf spark.yarn.appMasterEnv.PYTHONUSERBASE=.local ${KERNEL_EXTRA_SPARK_OPTS}", "LAUNCH_OPTS": "", "HADOOP_CONF_DIR": "", "EG_IMPERSONATION_ENABLED": "False", "EG_KERNEL_LAUNCH_TIMEOUT": "120"}, "argv": ["/opt/ibm/dsxhi/jeg/kernelspecs/spark_python_yarn_cluster/bin/run.sh", "--RemoteProcessProxy.kernel-id", "{kernel_id}", "--RemoteProcessProxy.response-address", "{response_address}", "--RemoteProcessProxy.port-range", "{port_range}", "--RemoteProcessProxy.spark-context-initialization-mode", "lazy"]}
+
+```
+
 
 
 
