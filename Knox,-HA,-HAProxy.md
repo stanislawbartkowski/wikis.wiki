@@ -98,5 +98,5 @@ Logon to *mdp1.sb.com* host and check */var/log/knox/gateway.log*. Discover the 
 ### Simulate Knox Gateway failure
 Assume that the requests are currently serviced by *mdp1.sb.com*. Stop the service or simply kill the process. Use Knox KateWay again.<br>
 >  curl -i -k  -u user1:secret -X GET "https://localhost:8443/gateway/default/webhdfs/v1/user?op=LISTSTATUS"<br>
-The command should bring back the result again as though nothing has happended. Logon the *mdp2.sb.com* and examine the *gateway.log* file again to be sure that request wqas redirected there.
-### Congratulations, automatic failover is activce.
+The command should bring back the result again as though nothing has happened. Logon the *mdp2.sb.com* and examine the *gateway.log* file again to be sure that request was redirected there.
+### Congratulations, automatic failover is active.
