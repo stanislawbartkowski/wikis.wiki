@@ -205,7 +205,61 @@ timestamp=2020-11-24-17.12.01.393534;
 
 The first attempt is valid (event status=0), the next one is failed (event status=-30082). Timestamp, application name (db2bp, CLI) and application name including client IP are recorded.
 
-## Identify unauthorized trials to create a database
+## Identify unauthorized attemps to create a database
+
+Turn on monitoring of all instance-level object creation.
+
+> db2audit configure scope objmaint status both<br>
+> db2audit start<br>
+
+>db2 attach to db2cont user test<br>
+```
+Enter current password for test: 
+
+   Instance Attachment Information
+
+ Instance server        = DB2/LINUXX8664 11.5.5.0
+ Authorization ID       = TEST
+ Local instance alias   = DB2CONT
+```
+
+> db2 create database testdata<br>
+```
+SQL1092N  The requested command or operation failed because the user ID does 
+not have the authority to perform the requested command or operation.  User 
+ID: "TEST".
+```
+> db2audit stop<br>
+> db2audit flush<br>
+> db2audit archive<br>
+```
+Member   DB Partition   AUD      Archived or Interim Log File                     
+Number   Number         Message                                                   
+-------- -------------- -------- -------------------------------------------------
+       0              0 AUD0000I db2audit.instance.log.0.20201124172822             
+```
+
+>db2audit extract file audit.txt from files db2audit.instance.log.0.20201124172822<br>
+
+>vi audit.txt<br>
+```
+timestamp=2020-11-24-17.27.51.466154;
+  category=OBJMAINT;
+  audit event=CREATE_OBJECT;
+  event correlator=3;
+  event status=-1092;
+  userid=test;
+  authid=TEST;
+  application id=192.168.0.242.54174.201124182832;
+  application name=db2bp;
+  object name=TESTDATA;
+  object type=DATABASE;
+  instance name=db2inst1;
+  hostname=adda9f1176f9;
+
+```
+
+
 
 
 
