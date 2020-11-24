@@ -258,6 +258,11 @@ timestamp=2020-11-24-17.27.51.466154;
   hostname=adda9f1176f9;
 
 ```
+# Database-level audit
+
+Database-level audit monitors activities regarding database objects. Unlike the instance-level audit, it allows more granular and more specific control. <br>
+To activate database-level auditing, two steps are required. Firstly audit policy is created and secondly, the policy is attached to a particular database object. <br>
+The database auditing is not impacted by *db2audit start/stop* command, immediately after connecting database object with policy, audit records are generated.<br>
 
 
 
