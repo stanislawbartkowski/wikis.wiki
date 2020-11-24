@@ -60,13 +60,44 @@ Audit Archive Path: "/home/db2inst1/archaudit/"
 ```
 # db2audit, useful commands
 
+https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0002072.html
+
+## Most common commands
+
 | Command | Description | Example
 | ------- | ----------- | -------- |
 | db2audit start/stop | Starts and stop instance-level auditing. Does not impact database auditing
 | db2audit flush | Make sense if *AUDIT_BUF_SZ* non-zero. Flush audit memory cache
 | db2audit archive | Moves current audit log file to *archive* directory, resets current audit log
 | db2audit configure | Controle over events to be audited | db2audit configure scope validate status both
-| db2audit extract | Transforms audit log files to human-readable format
+| db2audit extract | Transforms archived audit log files to human-readable format. The command input directory is *archaudit*
+| dbaudit --help 
+
+## db2audit configure
+
+> db2audit configure scope checking status both<br>
+
+Turn on all *checking* authorization events.
+
+> db2audit configure scope all status both errortype normal<br>
+
+Turn on all instance level audit events. Not recommended.
+
+> db2audit configure scope all status none <br>
+
+Turn off all instance level audit.
+
+## db2audit extract
+
+Two options are available. Creates a single human-readable file or create a series of CVS files ready to be loaded to SQL tables.
+
+> db2audit extract file audit.aud from files db2audit.instance.log.0.20201124100008<br>
+
+Transforms archived audit log file to *audit.aud* text file.
+
+> db2audit extract delasc to /tmp/dir  from files db2audit.instance.log.0.20201124100008<br>
+
+Transforma archived audit log file into series for CVS files in */tmp/dir* directory.
 
 
 
