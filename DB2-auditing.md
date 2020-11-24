@@ -99,7 +99,22 @@ Transforms archived audit log file to *audit.aud* text file.
 
 Transforma archived audit log file into series for CVS files in */tmp/dir* directory.
 
-# Sample audit session, identify failed attempts to attach to DB2 instance
+> ll /tmp/dir<br>
+```
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 audit.del
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 auditlobs
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 checking.del
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 context.del
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 execute.del
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 objmaint.del
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 secmaint.del
+-rw-rw-rw-. 1 db2inst1 db2inst1   0 Nov 24 17:24 sysadmin.del
+-rw-rw-rw-. 1 db2inst1 db2inst1 829 Nov 24 17:24 validate.del
+```
+
+# Sample audit session
+
+## Identify failed attempts to attach to DB2 instance
 
 Monitor all successful and failed attempts to attach to DB2 instance.
 
@@ -189,6 +204,9 @@ timestamp=2020-11-24-17.12.01.393534;
 ```
 
 The first attempt is valid (event status=0), the next one is failed (event status=-30082). Timestamp, application name (db2bp, CLI) and application name including client IP are recorded.
+
+## Identify unauthorized trials to create a database
+
 
 
 
