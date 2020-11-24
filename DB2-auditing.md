@@ -99,7 +99,7 @@ Transforms archived audit log file to *audit.aud* text file.
 
 Transforma archived audit log file into series for CVS files in */tmp/dir* directory.
 
-# Sample audit session
+# Sample audit session, identify failed attempts to attach to DB2 instance
 
 Monitor all successful and failed attempts to attach to DB2 instance.
 
@@ -121,6 +121,77 @@ Audit Data Path: "/home/db2inst1/audit/"
 Audit Archive Path: "/home/db2inst1/archaudit/"
 
 ```
+> db2audit start<br>
+
+> db2 attach to db2cont user db2inst1
+```
+Enter current password for db2inst1: 
+
+   Instance Attachment Information
+
+ Instance server        = DB2/LINUXX8664 11.5.5.0
+ Authorization ID       = DB2INST1
+ Local instance alias   = DB2CONT
+```
+<br>
+
+> db2 attach to db2cont user db2inst1
+```
+Enter current password for db2inst1: 
+SQL30082N  Security processing failed with reason "24" ("USERNAME AND/OR 
+PASSWORD INVALID").  SQLSTATE=08001
+```
+
+> db2audit stop<br>
+> db2audit flush<br>
+> db2audit archive<br>
+```
+Member   DB Partition   AUD      Archived or Interim Log File                     
+Number   Number         Message                                                   
+-------- -------------- -------- -------------------------------------------------
+       0              0 AUD0000I db2audit.instance.log.0.20201124171417             
+
+AUD0000I  Operation succeeded.
+```
+> db2audit extract file audit.txt from files db2audit.instance.log.0.20201124171417<br>
+
+> vi audit.txt<br>
+```
+timestamp=2020-11-24-17.11.57.967182;
+  category=VALIDATE;
+  audit event=AUTHENTICATION;
+  event correlator=1;
+  event status=0;
+  userid=db2inst1;
+  authid=DB2INST1;
+  execution id=sbartkowski;
+  application id=192.168.0.242.53946.201124181246;
+  application name=db2bp;
+  auth type=SERVER;
+  plugin name=IBMOSauthserver;
+  instance name=db2inst1;
+  hostname=adda9f1176f9;
+
+timestamp=2020-11-24-17.12.01.393534;
+  category=VALIDATE;
+  audit event=AUTHENTICATION;
+  event correlator=1;
+  event status=-30082;
+  userid=db2inst1;
+  execution id=sbartkowski;
+  application id=192.168.0.242.53948.201124181250;
+  application name=db2bp;
+  auth type=SERVER;
+  plugin name=IBMOSauthserver;
+  instance name=db2inst1;
+  hostname=adda9f1176f9;
+
+```
+
+The first attempt is valid (event status=0), the next one is failed (event status=-30082). Timestamp, application name (db2bp, CLI) and application name including client IP are recorded.
+
+
+
 
 
 
