@@ -358,11 +358,52 @@ Create policy<br>
 Activate policy on table PERSONS
 
 >  db2  "AUDIT TABLE PERSONS  USING POLICY ALL_STATEMENTS"<br>
+<br>
+Execute several statements on PERSONS
 
+> db2 "insert into persons values(1,'John')"<br>
+> db2 "insert into persons values(2,'Adam')"<br>
+> db2 "select * from persons"<br>
+```
+ID          NAME                                                                                                
+----------- ----------------------------------------------------------------------------------------------------
+          1 John                                                                                                
+          2 Adam                                                                                                
 
+  2 record(s) selected.
+```
+Not-authorized user *test* is trying to scan table PERSONS
 
+>db2 connect to db2db user test<br>
+```
+Enter current password for test: 
 
+   Database Connection Information
 
+ Database server        = DB2/LINUXX8664 11.5.5.0
+ SQL authorization ID   = TEST
+ Local database alias   = DB2DB
+```
+
+> db2 "select * from db2inst1.persons"<br>
+```
+SQL0551N  The statement failed because the authorization ID does not have the 
+required authorization or privilege to perform the operation.  Authorization 
+ID: "TEST".  Operation: "SELECT". Object: "DB2INST1.PERSONS".  SQLSTATE=42501
+```
+
+Verify audit records
+
+> db2audit flush<br>
+> db2audit archive database db2db<br>
+```
+Member   DB Partition   AUD      Archived or Interim Log File                     
+Number   Number         Message                                                   
+-------- -------------- -------- -------------------------------------------------
+       0              0 AUD0000I db2audit.db.DB2DB.log.0.20201124205840             
+```
+> db2audit extract file audit.txt from files db2audit.db.DB2DB.log.0.20201124205840<br>
+> vi audit.txt
 
 
 
