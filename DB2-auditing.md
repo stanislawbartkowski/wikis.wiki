@@ -28,6 +28,19 @@ Several remarks
 * The *audit* directory should be monitored. The data can grow rapidly and cause *out of space* problem.
 * The auditing can be stopped and restarted again. Usually, it is not recommended to audit database without analyzing the audit data, it is counterproductive. Turn on auditing if there is a purpose, for instance, company security policy requirement or there is a suspicious of doubtful activity to be discovered and prevented.
 
+# Configuration
+
+## Increase audit buffer
+
+> db2 "update dbm cfg using AUDIT_BUF_SZ 64"
+
+## Prepare *audit* and *archaudit* directories
+
+> mkdir audit<br>
+> mkdir archaudit<br>
+> db2audit configure datapath /home/db2inst1/audit archivepath /home/db2inst1/archaudit<br>
+
+Verify
 
 
 
