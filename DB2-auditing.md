@@ -14,6 +14,22 @@ Two kinds of auditing are available: instance level and database level. Instance
 <br>
 Auditing is not activated by default. Instance level audit is controlled by *db2audit* tool, a database-level audit is controlled by *AUDIT* SQL command.<br>
 <br>
-Auditing can be general, all activities are collected, or more granular, an only certain type of events are under control. 
+Auditing can be general, all activities are collected, or more granular, an only certain type of events are under control. General auditing is not recommended, the audit log will be flooded with volumes of data and extracting useful information will be problematic.<br>
+<br>
+The lifecycle of the audit is the following:
+* DB2 is storing current audit records in *audit* directory. Database audit record and instance audit are collected separately.
+* *db2audit archive* command moves current audit data to *auditarch* directory and resets current audit log.
+* *db2audit extract* command transforms audit data to human-readable format. There is also an option to transform audit data into text delimited format and load the data into DB2 tables for further analysis.
+* After audit data is analyzed, the data can be removed to free the storage space or archived.
+<br>
+
+Several remarks
+
+* The *audit* directory should be monitored. The data can grow rapidly and cause *out of space* problem.
+* The auditing can be stopped and restarted again. Usually, it is not recommended to audit database without analyzing the audit data, it is counterproductive. Turn on auditing if there is a purpose, for instance, company security policy requirement or there is a suspicious of doubtful activity to be discovered and prevented.
+
+
+
+
 
 
