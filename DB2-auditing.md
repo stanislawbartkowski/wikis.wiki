@@ -10,4 +10,10 @@ DB2 provides a very powerful facility to monitor all aspects of a database or in
 
 # DB2 auditing 
 
-Two kinds of auditing are available: instance level and database level. Instance level audit monitors activities outside databases
+Two kinds of auditing are available: instance level and database level. Instance level audit monitors activities outside databases like creating and dropping databases, databases level audit keeps control over activities related to database objects like tables, views or triggers.<br>
+<br>
+Auditing is not activated by default. Instance level audit is controlled by *db2audit* tool, a database-level audit is controlled by *AUDIT* SQL command.<br>
+<br>
+Auditing can be general, all activities are collected, or more granular, an only certain type of events are under control. 
+
+
