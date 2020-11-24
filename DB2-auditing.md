@@ -6,7 +6,7 @@ Also useful: https://www.ibm.com/support/producthub/db2w/docs/content/SSCJDQ/com
 <br>
 Auditing is a way to monitor and control how database users or services are accessing database object. Auditing is frequently used by the database administrators or auditors for security reasons, to detect and prevent access to sensitive data and discover any suspicious behaviour.
 <br>
-DB2 provides a very powerful means to monitor all aspects of a database or instance activity.
+DB2 provides a very powerful facility to monitor all aspects of a database or instance activity.
 
 # DB2 auditing 
 
