@@ -353,11 +353,11 @@ Assume having very confidential PERSONS table and monitor all access to this tab
 
 Create policy<br>
 
-> db2  "CREATE AUDIT POLICY ALL_STATEMENTS CATEGORIES EXECUTE WITH DATA   STATUS BOTH ERROR TYPE AUDIT"<br>
+> db2 "CREATE AUDIT POLICY ALL_STATEMENTS CATEGORIES EXECUTE WITH DATA STATUS BOTH ERROR TYPE AUDIT"<br>
 
-Activate policy on table PERSONS
+Activate policy on table PERSONS. Important: This policy does not record denied access to the table because of insufficient privileges.
 
->  db2  "AUDIT TABLE PERSONS  USING POLICY ALL_STATEMENTS"<br>
+>  db2  "AUDIT TABLE PERSONS USING POLICY ALL_STATEMENTS"<br>
 <br>
 Execute several statements on PERSONS
 
@@ -372,6 +372,23 @@ ID          NAME
 
   2 record(s) selected.
 ```
+
+Verify audit records
+
+> db2audit flush<br>
+> db2audit archive database db2db<br>
+```
+```
+## Monitor all unauthorized access to the tables
+
+Create a policy
+
+>db2 "CREATE AUDIT POLICY FAILURE_CHECKING CATEGORIES CHECKING STATUS FAILURE ERROR TYPE AUDIT"<br>
+
+Activate the policy on all database. It is not possible to activate this policy on a single table. The only policy which can be restricted to a single table is *EXECUTE*.
+
+> db2 audit database using policy FAILURE_CHEKING<br>
+
 Not-authorized user *test* is trying to scan table PERSONS
 
 >db2 connect to db2db user test<br>
@@ -391,21 +408,41 @@ SQL0551N  The statement failed because the authorization ID does not have the
 required authorization or privilege to perform the operation.  Authorization 
 ID: "TEST".  Operation: "SELECT". Object: "DB2INST1.PERSONS".  SQLSTATE=42501
 ```
-
-Verify audit records
-
 > db2audit flush<br>
 > db2audit archive database db2db<br>
 ```
-Member   DB Partition   AUD      Archived or Interim Log File                     
+ember   DB Partition   AUD      Archived or Interim Log File                     
 Number   Number         Message                                                   
 -------- -------------- -------- -------------------------------------------------
-       0              0 AUD0000I db2audit.db.DB2DB.log.0.20201124205840             
+       0              0 AUD0000I db2audit.db.DB2DB.log.0.20201124222049      
 ```
-> db2audit extract file audit.txt from files db2audit.db.DB2DB.log.0.20201124205840<br>
+
+> db2audit extract file audit.txt from files  db2audit.db.DB2DB.log.0.20201124222049<br>
 > vi audit.txt
+```
+timestamp=2020-11-24-22.20.21.019591;
+  category=CHECKING;
+  audit event=CHECKING_OBJECT;
+  event correlator=7;
+  event status=-551;
+  database=DB2DB;
+  userid=test;
+  authid=TEST;
+  application id=192.168.0.242.36824.201124221401;
+  application name=db2bp;
+  package schema=NULLID;
+  package name=SQLC2P30;
+  package section=201;
+  object schema=DB2INST1;
+  object name=PERSONS;
+  object type=TABLE;
+  access approval reason=DENIED;
+  access attempted=SELECT;
+  local transaction id=0x4909000000000000;
+  global transaction id=0x0000000000000000000000000000000000000000;
+  instance name=db2inst1;
+  hostname=adda9f1176f9;
+  access control manager=INTERNAL;
 
-
-
-
+```
 
