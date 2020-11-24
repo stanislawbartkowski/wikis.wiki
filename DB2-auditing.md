@@ -345,8 +345,19 @@ timestamp=2020-11-24-20.31.39.577206;
   hostname=adda9f1176f9;
 
 ```
+## Record all SQL statements on a single table
 
+Assume having very confidential PERSONS table and monitor all access to this table
 
+> db2 "create table persons (ID INT, NAME VARCHAR(100))"<br>
+
+Create policy<br>
+
+> db2  "CREATE AUDIT POLICY ALL_STATEMENTS CATEGORIES EXECUTE WITH DATA   STATUS BOTH ERROR TYPE AUDIT"<br>
+
+Activate policy on table PERSONS
+
+>  db2  "AUDIT TABLE PERSONS  USING POLICY ALL_STATEMENTS"<br>
 
 
 
