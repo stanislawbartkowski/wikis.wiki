@@ -42,6 +42,23 @@ Several remarks
 
 Verify
 
+>db2audit describe<br>
+```
+DB2 AUDIT SETTINGS:
+
+Audit active: "FALSE "
+Log audit events: "FAILURE"
+Log checking events: "FAILURE"
+Log object maintenance events: "FAILURE"
+Log security maintenance events: "FAILURE"
+Log system administrator events: "FAILURE"
+Log validate events: "FAILURE"
+Log context events: "NONE"
+Return SQLCA on audit error: "FALSE "
+Audit Data Path: "/home/db2inst1/audit/"
+Audit Archive Path: "/home/db2inst1/archaudit/"
+```
+
 
 
 
