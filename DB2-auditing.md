@@ -263,6 +263,91 @@ timestamp=2020-11-24-17.27.51.466154;
 Database-level audit monitors activities regarding database objects. Unlike the instance-level audit, it allows more granular and more specific control. <br>
 To activate database-level auditing, two steps are required. Firstly audit policy is created and secondly, the policy is attached to a particular database object. <br>
 The database auditing is not impacted by *db2audit start/stop* command, immediately after connecting database object with policy, audit records are generated.<br>
+It is possible to audit all events in the database but it is not recommended, the better practice is to use more granular and sensitive policy.<br>
+
+# Useful command
+
+| Command | Description | Example |
+| ------- | ----------- | --------- |
+| CREATE AUDIT POLICY | Creates audit policy at the database level | db2 "CREATE AUDIT POLICY ALL_AUDIT CATEGORIES ALL STATUS BOTH ERROR TYPE NORMAL" |
+| AUDIT | Assigns and activates policy for particular database object | db2 "AUDIT database USING POLICY ALL_AUDIT"
+| SYSCAT.AUDITPOLICIES | Contains all database audit policies | db2 "select * from SYSCAT.AUDITPOLICIES"
+| SYSCAT.AUDITUSE | Contains existing connections between audit policies and object | db2 "select * from SYSCAT.AUDITUSE"
+| AUDIT <object> REMOVE POLICY | Disconnects database object and policy, the audit records are not generated | db2 "AUDIT database REMOVE POLICY" 
+| DROP AUDIT POLICY | Removes audit policy | db2 "drop audit policy ALL_AUDIT"
+
+# Examples of database-level audit
+
+## Audit all database activity (not recommended)
+
+Turn on all audit policy<br>
+
+> db2 "CREATE AUDIT POLICY ALL_AUDIT CATEGORIES ALL STATUS BOTH ERROR TYPE NORMAL"<br>
+> db2 "AUDIT database USING POLICY ALL_AUDIT"
+
+Perform several activities on the database
+
+> db2 "create table x (x int)"<br>
+> db2 "insert into x value(1)"<br>
+> db2 "insert into x values(1)"<br>
+> db2 "select * from x"<br>
+
+Deactivate policy on database
+
+> db2 audit database remove policy<br>
+
+Check audit records
+> db2audit flush<br>
+> db2audit archive database db2db<br>
+```
+Member   DB Partition   AUD      Archived or Interim Log File                     
+Number   Number         Message                                                   
+-------- -------------- -------- -------------------------------------------------
+       0              0 AUD0000I db2audit.db.DB2DB.log.0.20201124203708             
+```
+> db2audit extract file audit.txt from files db2audit.db.DB2DB.log.0.20201124203708<br>
+> vi audit.txt<br>
+```
+timestamp=2020-11-24-20.31.09.291112;
+  category=CONTEXT;
+  audit event=EXECUTE_IMMEDIATE;
+  event correlator=8;
+  database=DB2DB;
+  userid=db2inst1;
+  authid=DB2INST1;
+  application id=192.168.0.242.34992.201124205833;
+  application name=db2bp;
+  package schema=NULLID;
+  package name=SQLC2P30;
+  package section=203;
+  text=create table (x int);
+  local transaction id=0x1908000000000000;
+  global transaction id=0x0000000000000000000000000000000000000000;
+  instance name=db2inst1;
+  hostname=adda9f1176f9;
+..........
+timestamp=2020-11-24-20.31.39.577206;
+  category=CONTEXT;
+  audit event=EXECUTE_IMMEDIATE;
+  event correlator=11;
+  database=DB2DB;
+  userid=db2inst1;
+  authid=DB2INST1;
+  application id=192.168.0.242.34992.201124205833;
+  application name=db2bp;
+  package schema=NULLID;
+  package name=SQLC2P30;
+  package section=203;
+  text=insert into x values(1);
+  local transaction id=0x1c08000000000000;
+  global transaction id=0x0000000000000000000000000000000000000000;
+  instance name=db2inst1;
+  hostname=adda9f1176f9;
+
+```
+
+
+
 
 
 
