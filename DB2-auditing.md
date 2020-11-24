@@ -71,7 +71,7 @@ https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.
 | db2audit archive | Moves current audit log file to *archive* directory, resets current audit log
 | db2audit configure | Controle over events to be audited | db2audit configure scope validate status both
 | db2audit extract | Transforms archived audit log files to human-readable format. The command input directory is *archaudit*
-| dbaudit --help 
+| db2audit --help 
 
 ## db2audit configure
 
@@ -112,7 +112,7 @@ Transforma archived audit log file into series for CVS files in */tmp/dir* direc
 -rw-rw-rw-. 1 db2inst1 db2inst1 829 Nov 24 17:24 validate.del
 ```
 
-# Sample audit session
+# Sample instance-level audit session
 
 ## Identify failed attempts to attach to DB2 instance
 
