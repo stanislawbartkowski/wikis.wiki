@@ -99,7 +99,28 @@ Transforms archived audit log file to *audit.aud* text file.
 
 Transforma archived audit log file into series for CVS files in */tmp/dir* directory.
 
+# Sample audit session
 
+Monitor all successful and failed attempts to attach to DB2 instance.
+
+> db2audit configure scope validate status both<br>
+> db2audit describe
+```
+DB2 AUDIT SETTINGS:
+
+Audit active: "FALSE "
+Log audit events: "FAILURE"
+Log checking events: "FAILURE"
+Log object maintenance events: "FAILURE"
+Log security maintenance events: "FAILURE"
+Log system administrator events: "FAILURE"
+Log validate events: "BOTH"
+Log context events: "NONE"
+Return SQLCA on audit error: "FALSE "
+Audit Data Path: "/home/db2inst1/audit/"
+Audit Archive Path: "/home/db2inst1/archaudit/"
+
+```
 
 
 
