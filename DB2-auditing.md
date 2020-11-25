@@ -504,6 +504,17 @@ After schema and tables are created, extract audit records into CVS text file re
 Load files into appropriate tables<br>
 https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.sec.doc/doc/t0011543.html
 
+<br>
+> db2 "import from /tmp/dir/audit.del of del replace into audit.audit"<br>
+> db2 "import from /tmp/dir/checking.del of del replace into audit.checking"<br>
+> db2 "import from /tmp/dir/validate.del of del replace into audit.validate"<br>
+> db2 "import from /tmp/dir/sysadmin.del of del replace into audit.sysadmin"<br>
+> db2 "import from /tmp/dir/objmaint.del of del replace into audit.objmaint"<br>
+> db2 "import from /tmp/dir/context.del of del replace into audit.context"<br>
+> db2 "import from /tmp/dir/execute.del of del replace into audit.execute"<br>
+> db2 "import from /tmp/dir/secmaint.del of del replace into audit.secmaint"<br>
+
+
 
 
 
