@@ -377,7 +377,34 @@ Verify audit records
 
 > db2audit flush<br>
 > db2audit archive database db2db<br>
+> db2audit extract file audit.txt from files db2audit.db.DB2DB.log.0.20201124205840<br>
+> vi audit.txt<br>
+
 ```
+imestamp=2020-11-24-20.53.26.089493;
+  category=EXECUTE;
+  audit event=STATEMENT;
+  event correlator=29;
+  event status=0;
+  database=DB2DB;
+  userid=db2inst1;
+  authid=DB2INST1;
+  session authid=DB2INST1;
+  application id=192.168.0.242.34992.201124205833;
+  application name=db2bp;
+  package schema=DB2INST1;
+  package name=SQLC2P30;
+  package section=203;
+  local transaction id=0x9308000000000000;
+  global transaction id=0x0000000000000000000000000000000000000000;
+  uow id=22;
+  activity id=1;
+  statement invocation id=0;
+  statement nesting level=0;
+  activity type=WRITE_DML;
+  statement text=insert into persons values(1,'John');
+  statement isolation level=CS;
+
 ```
 ## Monitor all unauthorized access to the tables
 
@@ -443,6 +470,40 @@ timestamp=2020-11-24-22.20.21.019591;
   instance name=db2inst1;
   hostname=adda9f1176f9;
   access control manager=INTERNAL;
-
 ```
+
+# Load audit records into the database
+
+Audit recorded can be loaded into database tables and queried like any other tables.<br>
+
+https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.sec.doc/doc/t0011542.html
+<br>
+Create a separate schema<br>
+> db2 "create schema audit"<br>
+> db2 "SET CURRENT SCHEMA='AUDIT'"<br>
+> db2 -tvf sqllib/misc/db2audit.ddl <br>
+> db2 "list tables for schema audit"<br>
+```
+Table/View                      Schema          Type  Creation time             
+------------------------------- --------------- ----- --------------------------
+AUDIT                           AUDIT           T     2020-11-24-22.39.13.120373
+CHECKING                        AUDIT           T     2020-11-24-22.39.13.766272
+CONTEXT                         AUDIT           T     2020-11-24-22.39.15.704910
+EXECUTE                         AUDIT           T     2020-11-24-22.39.16.090967
+OBJMAINT                        AUDIT           T     2020-11-24-22.39.14.171280
+SECMAINT                        AUDIT           T     2020-11-24-22.39.14.544297
+SYSADMIN                        AUDIT           T     2020-11-24-22.39.14.923562
+VALIDATE                        AUDIT           T     2020-11-24-22.39.15.304340
+```
+
+After schema and tables are created, extract audit records into CVS text file ready to load.
+
+> mkdir /tmp/dir<br>
+> db2audit extract delasc to /tmp/dir from files db2audit.db.DB2DB.log.0.20201124205840<br>
+
+Load files into appropriate tables<br>
+https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.sec.doc/doc/t0011543.html
+
+
+
 
