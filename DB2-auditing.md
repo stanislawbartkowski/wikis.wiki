@@ -514,8 +514,15 @@ https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.
 > db2 "import from /tmp/dir/context.del of del replace into audit.context"<br>
 > db2 "import from /tmp/dir/execute.del of del replace into audit.execute"<br>
 > db2 "import from /tmp/dir/secmaint.del of del replace into audit.secmaint"<br>
+<br>
 
+> db2 "select timestamp,varchar(userid,10),varchar(objname,10) from audit.checking where status <> 0"<br>
+```
+TIMESTAMP                  2          3         
+-------------------------- ---------- ----------
+2020-11-24-22.20.21.019591 test       PERSONS   
 
-
+  1 record(s) selected.
+```
 
 
