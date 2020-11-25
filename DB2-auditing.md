@@ -505,6 +505,7 @@ Load files into appropriate tables<br>
 https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.sec.doc/doc/t0011543.html
 
 <br>
+
 > db2 "import from /tmp/dir/audit.del of del replace into audit.audit"<br>
 > db2 "import from /tmp/dir/checking.del of del replace into audit.checking"<br>
 > db2 "import from /tmp/dir/validate.del of del replace into audit.validate"<br>
