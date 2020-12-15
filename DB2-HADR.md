@@ -25,9 +25,50 @@ Below I'm describing how to build a minimal but powerful HADR cluster starting f
 
 Run *db2sampl* on *db1.sb.com* command to create *SAMPLE* database.
 
+Important: HADR is configured at the database, not instance, level. In a single instance, we can have a database(s) in HADR mode and a database(s) in non-HADR mode.
+
 # Configure SAMPLE on *db1.sb.com* as a primary database
 
-## Enable archive logging for SAMPLE
+## Enable archive logging on SAMPLE
+
+More: https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ha.doc/doc/c0051344.html
+
+As a default, circular logging is enabled. HADR requires archive logging.
+
+> db2 "UPDATE DB CFG FOR sample USING LOGARCHMETH1 LOGRETAIN"<br>
+
+## Configure primary and secondary
+
+HADR requires a separate port to synchronize between hosts. It can be any not occupied port, assume 60000 port.
+
+> db2 "UPDATE DB CFG FOR sample USING HADR_LOCAL_HOST db1.sb.com HADR_LOCAL_SVC 60000"<br>
+> db2 "UPDATE DB CFG FOR sample USING HADR_REMOTE_HOST db2.sb.com HADR_REMOTE_SVC 60000 HADR_REMOTE_INST db2inst1"<br>
+
+Important: at this point, HADR is not activated. Database SAMPLE is still in a standard mode.<br>
+
+## Make an off-line full backup of SAMPLE
+
+Important: database backup should be done **after** enabling archive logging.
+
+> mkdir /tmp/db2backup<br>
+> db2 BACKUP DATABASE sample TO /tmp/db2backup<br>
+```
+Backup successful. The timestamp for this backup image is : 20201216005042
+```
+Copy backup to *db2.sb.com* host<br>
+> scp -r /tmp/db2backup/ db2inst1@db2.sb.com:/tmp<br>
+
+# Configure SAMPLE on *db2.sb.com* as a secondary database
+
+## Create and configure SAMPLE database
+
+>  db2 create database SAMPLE<br>
+
+
+
+
+
+
 
 
 
