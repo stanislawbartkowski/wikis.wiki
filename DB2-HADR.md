@@ -14,7 +14,7 @@ There is also good news, the basic configuration is easy and straightforward and
 
 https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ha.doc/doc/t0011725.html
 
-Below I'm describing how to build a minimal but powerful HADR cluster starting from scratch. Having grasped the basics, it is quite easy to jump into more complex customer use cases.
+Below I'm describing how to build a minimal but powerful HADR cluster starting from scratch. Having grasped the basics, it is pretty easy to jump into more complex customer use cases.
 
 # Prerequsities
 
@@ -22,6 +22,14 @@ Below I'm describing how to build a minimal but powerful HADR cluster starting f
 * Two Linux hosts, free Centos 7/8 and VM machines.<br>
 * Assume hostnames *db1.sb.com* and *db2.sb.com*<br>
 * DB2 is installed on both hosts and *db2inst1* instance is created.<br>
+
+Run *db2sampl* on *db1.sb.com* command to create *SAMPLE* database.
+
+# Configure SAMPLE on *db1.sb.com* as a primary database
+
+## Enable archive logging for SAMPLE
+
+
 
 
 
