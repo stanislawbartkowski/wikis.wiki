@@ -87,6 +87,21 @@ enabled before HADR was started.
 SQL1766W  The command completed successfully. However, LOGINDEXBUILD was not 
 enabled before HADR was started.
 ```
+## Final
+
+That is all. We have DB2 HADR cluster, *db1.sb.com* is standing as primary and *db2.sb.com* as secondary. Every committed transaction on *db1.sb.com* is replayed on *db2.sb.com*.
+
+# Test
+
+Verify that HADR cluster is working.
+
+On *db1.sb.com* create a table and insert several rows.<br>
+> db2 CONNECT TO SAMPLE<br>
+> db2 "CREATE TABLE test (x int, name varchar(100))"<br>
+> db2 "INSERT INTO test values(1,'John')"<br>
+> db2 "INSERT INTO test values(2,'Mary')"<br>
+
+
 
 
 
