@@ -101,8 +101,26 @@ On *db1.sb.com* create a table and insert several rows.<br>
 > db2 "INSERT INTO test values(1,'John')"<br>
 > db2 "INSERT INTO test values(2,'Mary')"<br>
 
+Change the roles and verify *db2.sb.com*<br>
 
+On *db2.sb.com* force takeover.<br>
 
+> db2 "TAKEOVER HADR ON DB sample"
+```
+DB20000I  The TAKEOVER HADR ON DATABASE command completed successfully.
+```
+Now *db2.sb.com* is Primary and *db1.sb.com* is Standby.<br>
+
+> db2 CONNECT TO SAMPLE<br>
+> db2 "SELECT * FROM test"<br>
+```
+           NAME                                                                                                
+----------- ----------------------------------------------------------------------------------------------------
+          1 John                                                                                                
+          2 Mary                                                                                                
+
+  2 record(s) selected.
+```
 
 
 
