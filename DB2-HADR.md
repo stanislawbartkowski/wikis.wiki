@@ -37,7 +37,7 @@ As a default, circular logging is enabled. HADR requires archive logging.
 
 > db2 "UPDATE DB CFG FOR sample USING LOGARCHMETH1 LOGRETAIN"<br>
 
-## Configure primary and secondary
+## Configure local and remote instance
 
 HADR requires a separate port to synchronize between hosts. It can be any not occupied port, assume 60000 port.
 
@@ -60,11 +60,33 @@ Copy backup to *db2.sb.com* host<br>
 
 # Configure SAMPLE on *db2.sb.com* as a secondary database
 
-## Create and configure SAMPLE database
+## Restore SAMPLE from backup
 
->  db2 create database SAMPLE<br>
+>  db2 RESTORE DB sample FROM  /tmp/db2backup taken at 20201216005042
 
+Database *SAMPLE* is now in ROLL-FORWARD PENDING state, keep it unchanged.
 
+## Configure local and remote
+
+The same command as before but with *local* and *remote* role swapped.
+
+> db2 "UPDATE DB CFG FOR sample USING HADR_LOCAL_HOST db2.sb.com HADR_LOCAL_SVC 60000"<br>
+> db2 "UPDATE DB CFG FOR sample USING HADR_REMOTE_HOST db1.sb.com HADR_REMOTE_SVC 60000 HADR_REMOTE_INST db2inst1"<br>
+
+## Enable *db2.sb.com* as Standby
+
+> db2 "START HADR ON DB sample AS STANDBY"
+```
+SQL1766W  The command completed successfully. However, LOGINDEXBUILD was not 
+enabled before HADR was started.
+```
+## Enable *db1.sb.com* as Primary
+
+> db2 "START HADR ON DB sample AS PRIMARY"
+```
+SQL1766W  The command completed successfully. However, LOGINDEXBUILD was not 
+enabled before HADR was started.
+```
 
 
 
