@@ -169,6 +169,8 @@ PEER
 
 ```
 
+Another method<br>
+
 > db2pd -db sample  -hadr<br>
 
 ## Recovery after shutdown
