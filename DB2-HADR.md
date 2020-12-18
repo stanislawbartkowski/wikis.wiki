@@ -55,6 +55,18 @@ Important: database backup should be done **after** enabling archive logging.
 ```
 Backup successful. The timestamp for this backup image is : 20201216005042
 ```
+
+Remark: To make an offline backup, the database should be deactivated.<br>
+Close all connection or break them forcibly.<br>
+> db2 force application all<br>
+> db2 deactivate db sample<br>
+> db2 backup database ....<br>
+> db2 activate db sample<br>
+
+Reconnect client applications.
+
+<br>
+
 Copy backup to *db2.sb.com* host<br>
 > scp -r /tmp/db2backup/ db2inst1@db2.sb.com:/tmp<br>
 
@@ -127,8 +139,11 @@ Now *db2.sb.com* is Primary and *db1.sb.com* is Standby.<br>
 > db2 START HADR ON DB sample AS PRIMARY<br>
 > db2 START HADR ON DB sample AS STANDBY<br>
 
-On Secondary node<br>
+Force failover, on Secondary node<br>
 > db2 TAKEOVER HADR ON DB sample
+
+Remove HADR and put a database to standard mode<br>
+> db2 stop hadr on db sample<br>
 
 Check HADR configuration
 
