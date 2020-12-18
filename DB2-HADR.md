@@ -168,3 +168,4 @@ PEER
 ```
 
 > db2pd -db sample  -hadr<br>
+
