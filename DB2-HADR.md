@@ -42,6 +42,7 @@ As a default, circular logging is enabled. HADR requires archive logging.
 HADR requires a separate port to synchronize between hosts. It can be any not occupied port, assume 60000 port.
 
 > db2 "UPDATE DB CFG FOR sample USING HADR_LOCAL_HOST db1.sb.com HADR_LOCAL_SVC 60000"<br>
+
 > db2 "UPDATE DB CFG FOR sample USING HADR_REMOTE_HOST db2.sb.com HADR_REMOTE_SVC 60000 HADR_REMOTE_INST db2inst1"<br>
 
 Important: at this point, HADR is not activated. Database SAMPLE is still in a standard mode.<br>
@@ -83,6 +84,7 @@ Database *SAMPLE* is now in ROLL-FORWARD PENDING state, keep it unchanged.
 The same command as before but with *local* and *remote* role swapped.
 
 > db2 "UPDATE DB CFG FOR sample USING HADR_LOCAL_HOST db2.sb.com HADR_LOCAL_SVC 60000"<br>
+
 > db2 "UPDATE DB CFG FOR sample USING HADR_REMOTE_HOST db1.sb.com HADR_REMOTE_SVC 60000 HADR_REMOTE_INST db2inst1"<br>
 
 ## Enable *db2.sb.com* as Standby
