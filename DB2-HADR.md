@@ -140,7 +140,9 @@ Now *db2.sb.com* is Primary and *db1.sb.com* is Standby.<br>
   2 record(s) selected.
 ```
 
-# Useful commands
+# Additional remarks
+
+## Useful commands
 
 > db2 START HADR ON DB sample AS PRIMARY<br>
 > db2 START HADR ON DB sample AS STANDBY<br>
@@ -169,3 +171,18 @@ PEER
 
 > db2pd -db sample  -hadr<br>
 
+## Recovery after shutdown
+
+Firstly start Secondary instance<br>
+> db2start
+Important: activate Standby database !<br>
+> db2 activate db sample
+
+Safely start Primary instance<br>
+> db2start<br>
+
+Connect to database<br>
+> db2 connect to sample<br>
+
+Verify HADR state, should be reported as PEER<br>
+> db2 "SELECT HADR_STATE FROM TABLE (mon_get_hadr(NULL))"
