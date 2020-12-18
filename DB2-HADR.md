@@ -122,12 +122,18 @@ Now *db2.sb.com* is Primary and *db1.sb.com* is Standby.<br>
   2 record(s) selected.
 ```
 
+# Usefull commands
 
+> db2 START HADR ON DB sample AS STABDBY
+> db2 START HADR ON DB sample AS STANDBY
 
+On Secondary node<br>
+> db2 TAKEOVER HADR ON db SAMPLE
 
+Check HADR configuration
 
+> db2 GET DB CFG FOR sample | grep -i HADR<br>
 
+HADR healthcheck
 
-
-
-
+> db2 "SELECT HADR_STATE FROM TABLE (mon_get_hadr(NULL))"
