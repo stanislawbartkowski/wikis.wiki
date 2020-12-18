@@ -154,3 +154,11 @@ Check HADR configuration
 HADR healthcheck
 
 > db2 "SELECT HADR_STATE FROM TABLE (mon_get_hadr(NULL))"
+```
+HADR_STATE             
+-----------------------
+PEER                   
+
+  1 record(s) selected.
+
+```
