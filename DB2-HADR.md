@@ -94,6 +94,10 @@ The same command as before but with *local* and *remote* role swapped.
 SQL1766W  The command completed successfully. However, LOGINDEXBUILD was not 
 enabled before HADR was started.
 ```
+
+Make sure that Standby database is activated.<br>
+> db2 ACTIVATE DB sample<br>
+
 ## Enable *db1.sb.com* as Primary
 
 > db2 "START HADR ON DB sample AS PRIMARY"
@@ -162,3 +166,5 @@ PEER
   1 record(s) selected.
 
 ```
+
+> db2pd -db sample  -hadr<br>
