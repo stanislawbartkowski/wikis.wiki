@@ -122,10 +122,10 @@ Now *db2.sb.com* is Primary and *db1.sb.com* is Standby.<br>
   2 record(s) selected.
 ```
 
-# Usefull commands
+# Useful commands
 
-> db2 START HADR ON DB sample AS STABDBY
-> db2 START HADR ON DB sample AS STANDBY
+> db2 START HADR ON DB sample AS PRIMARY<br>
+> db2 START HADR ON DB sample AS STANDBY<br>
 
 On Secondary node<br>
 > db2 TAKEOVER HADR ON db SAMPLE
