@@ -175,7 +175,8 @@ PEER
 
 Firstly start Secondary instance<br>
 > db2start
-Important: activate Standby database !<br>
+
+Important: activate Standby database!<br>
 > db2 activate db sample
 
 Safely start Primary instance<br>
