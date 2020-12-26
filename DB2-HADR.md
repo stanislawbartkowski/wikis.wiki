@@ -220,10 +220,10 @@ Create keystore<br>
 > gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
 
 Self-signed certificate<br>
-> gsk8capicmd_64 -cert -create -db db2 -pw secret -label db2 -dn CN=db1.sb.com,O=myDB1,OU=thinkde,L=H,ST=MZ,C=WAW" -size 2048 -sigalg SHA256_WITH_RSA<br>
+>gsk8capicmd_64 -cert -create -db db2.kdb -pw secret -label db2 -dn "CN=db1.sb.com,O=myDB1,OU=thinkde,L=H,ST=MZ,C=WAW"<br>
 
-Create CSR file to be signed by CA, recommended in a production environment<br>
-> gsk8capicmd_64 -certreq -create -dn "CN=db1.sb.com,O=myDB1,OU=thinkde,L=H,ST=MZ,C=WAW" -db db2 -label db2 -file db2.csr -stashed<br>
+Create CSR file to be signed by CA, recommended in a production environment. You can stay with self-signed certificate in less secure environment.<br>
+> gsk8capicmd_64 -certreq -extract -db db2.kdb -label db2 -file db2.csr -stashed<br>
 
 Send *db2.csr* to CA. Assume that *ca-chain.cert.pem* contains certificate chain and *db1.sb.com.cert.pem* signed certificate.
 
