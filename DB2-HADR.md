@@ -281,10 +281,16 @@ Export server certificate<br>
 
 > gsk8capicmd_64 -cert -extract -db db2.kdb -label db2 -target /tmp/db2.arm -format ascii -fips -stashed<br>
 
-Create client truststore and import server certificate<br>
+Create client truststore and import certificates<br>
 >mkdir /home/db2inst1/client<br>
 >cd /home/db2inst1/client<br>
 >gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
+
+For CA-signed certificate, import certificate chain.<br>
+> gsk8capicmd_64 -cert -add -db db2.kdb  -file /tmp/ca-chain.cert.pem -format ascii -stashed
+
+Import DB2 server certificate<br>
+
 >gsk8capicmd_64 -cert -add -db db2.kdb -label db2 -file /tmp/db2.arm -format ascii -stashed<br>
 
 >ls
