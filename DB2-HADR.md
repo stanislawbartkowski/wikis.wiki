@@ -225,10 +225,10 @@ Self-signed certificate<br>
 Create CSR file to be signed by CA, recommended in a production environment. You can stay with self-signed certificate in less secure environment.<br>
 > gsk8capicmd_64 -certreq -extract -db db2.kdb -label db2 -file db2.csr -stashed<br>
 
-Send *db2.csr* to CA. Assume that *ca-chain.cert.pem* contains certificate chain and *db1.sb.com.cert.pem* signed certificate.
+Send *db2.csr* to CA. Assume that *ca-chain.cert.pem* contains certificate chain and *db1.sb.com.cert.pem* signed certificate. Import certificates back to DB2 keystore.
 
-> gsk8capicmd_64 -cert -add -db db2.kdb -file ../x/ca-chain.cert.pem -stashed
-> gsk8capicmd_64 -cert -receive -db db2.kdb -file ../x/db1.sb.com.cert.pem -stashed
+> gsk8capicmd_64 -cert -add -db db2.kdb -file /tmp/ca-chain.cert.pem -stashed<br>
+> gsk8capicmd_64 -cert -receive -db db2.kdb -file /tmp/db1.sb.com.cert.pem -stashed<br>
 
 Configure DB2 instance to listen on secure port<br>
 
