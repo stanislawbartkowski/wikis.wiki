@@ -349,6 +349,7 @@ The same for standby server<br>
 > gsk8capicmd_64 -cert -add -db db2.kdb -label primary -file /tmp/db2primary.arm -format ascii -stashed<br>
 > db2 update db cfg for sample using HADR_SSL_LABEL primary<br>
 
+Restart both servers.
 
 
 
