@@ -244,7 +244,7 @@ In a production environment, it is recommended to stay with SSL only.
 Restart DB2 instance<br>
 
 > db2stop<br>
-> db2start<>
+> db2start<br>
 
 Check that DB2 is listening on the secure port, it is possible also that server certificate is not presented here.
 
