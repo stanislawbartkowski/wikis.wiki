@@ -345,12 +345,12 @@ Primary server, import standby certificate and use *standby* label<br>
 > gsk8capicmd_64 -cert -add -db db2.kdb -label standby -file /tmp/db2standby.arm -format ascii -stashed<br>
 
 
-Reconfigure HADR<br>
-> db2 update db cfg for sample using HADR_SSL_LABEL standby<br>
+Reconfigure HADR. The *HADR_SSL_LABEL* specifies the certificate used for HADR encryption, can be the same as for client encryption.<br>
+> db2 update db cfg for sample using HADR_SSL_LABEL db2<br>
 
 The same for standby server<br>
 > gsk8capicmd_64 -cert -add -db db2.kdb -label primary -file /tmp/db2primary.arm -format ascii -stashed<br>
-> db2 update db cfg for sample using HADR_SSL_LABEL primary<br>
+> db2 update db cfg for sample using HADR_SSL_LABEL db2<br>
 
 List the content of keystore<br>
 >   gsk8capicmd_64 -cert -list -db db2.kdb -stashed
