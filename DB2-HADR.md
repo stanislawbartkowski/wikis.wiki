@@ -270,6 +270,7 @@ Verify return code: 0 (ok)
 ---
 
 ```
+## DB2 client on SSL
 
 Connect a client using a secure port<pr>
 On server side<br>
@@ -280,10 +281,11 @@ Export server certificate<br>
 
 > gsk8capicmd_64 -cert -extract -db db2.kdb -label db2 -target /tmp/db2.arm -format ascii -fips -stashed<br>
 
-Create client truststore<br>
+Create client truststore and import server certificate<br>
 >mkdir /home/db2inst1/client<br>
 >cd /home/db2inst1/client<br>
-> gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
+>gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
+>gsk8capicmd_64 -cert -add -db db2.kdb -label db2 -file /tmp/db2.arm -format ascii -stashed<br>
 >ls
 ```
 db2.crl
@@ -292,11 +294,11 @@ db2.rdb
 db2.sth
 ```
 
-On the client side, copy */home/db2inst1/client* directory here.<br>
+On the client side, copy */home/db2inst1/client* from server directory.<br>
 Assume that certificate directory on client desktop is also */home/db2inst1/client*<br>
 
-> db2 update dbm cfg using SSL_CLNT_KEYDB  /home/db2inst1/client/db2.kdb<br>
-> db2 update dbm cfg  using  SSL_CLNT_STASH /home/db2inst1/client/db2.sth<br>
+> db2 update dbm cfg using SSL_CLNT_KEYDB /home/db2inst1/client/db2.kdb<br>
+> db2 update dbm cfg using SSL_CLNT_STASH /home/db2inst1/client/db2.sth<br>
 
 Configure SSL DB2 instance node<br>
 
