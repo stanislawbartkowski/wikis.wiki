@@ -302,7 +302,19 @@ Assume that certificate directory on client desktop is also */home/db2inst1/clie
 
 Configure SSL DB2 instance node<br>
 
-> db2 catalog tcpip node db1ssl remote db1.sb.com  server 50010 security SSL<br>
+> db2 catalog tcpip node db1ssl remote db1.sb.com server 50010 security SSL<br>
+> db2 catalog database sample as sampless at node db1ssl<br>
+> db2 connect to samples user db2inst1<br>
+```
+Enter current password for db2inst1: 
+
+ Database Connection Information
+
+ Database server        = DB2/LINUXX8664 11.5.0.0
+ SQL authorization ID   = DB2INST1
+ Local database alias   = SAMPLESS
+
+```
 
 
 
