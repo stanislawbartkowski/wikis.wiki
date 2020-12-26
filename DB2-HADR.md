@@ -247,7 +247,7 @@ Restart DB2 instance<br>
 
 Check that DB2 is listening on the secure port, it is possible also that server certificate is not presented here.
 
- > s_client -connect localhost:50010<br>
+ > openssl s_client -connect localhost:50010<br>
 ```
 CONNECTED(00000003)
 140369608922944:error:1425F102:SSL routines:ssl_choose_client_version:unsupported protocol:ssl/statem/statem_lib.c:1942:
