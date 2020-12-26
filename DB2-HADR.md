@@ -291,6 +291,15 @@ db2.rdb
 db2.sth
 ```
 
+On the client side, copy */home/db2inst1/client* directory here.<br>
+Assume that certificate directory on client desktop is also */home/db2inst1/client*<br>
+
+> db2 update dbm cfg using SSL_CLNT_KEYDB  /home/db2inst1/client/db2.kdb<br>
+> db2 update dbm cfg  using  SSL_CLNT_STASH /home/db2inst1/client/db2.sth<br>
+
+Configure SSL DB2 instance node<br>
+
+> db2 catalog tcpip node db1ssl remote db1.sb.com  server 50010 security SSL<br>
 
 
 
