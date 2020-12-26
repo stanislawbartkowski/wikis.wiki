@@ -275,6 +275,7 @@ Connect a client using a secure port<pr>
 On server side<br>
 
 > cd /home/db2inst1/security<br>
+
 Export server certificate<br>
 
 > gsk8capicmd_64 -cert -extract -db db2.kdb -label db2 -target /tmp/db2.arm -format ascii -fips -stashed<br>
