@@ -342,12 +342,22 @@ Import certificates into appropriate keystore and use different label then *db2*
 Primary server, import standby certificate and use *standby* label<br>
 > gsk8capicmd_64 -cert -add -db db2.kdb -label standby -file /tmp/db2standby.arm -format ascii -stashed<br>
 
+
 Reconfigure HADR<br>
 > db2 update db cfg for sample using HADR_SSL_LABEL standby<br>
 
 The same for standby server<br>
 > gsk8capicmd_64 -cert -add -db db2.kdb -label primary -file /tmp/db2primary.arm -format ascii -stashed<br>
 > db2 update db cfg for sample using HADR_SSL_LABEL primary<br>
+
+List the content of keystore<br>
+>   gsk8capicmd_64 -cert -list -db db2.kdb -stashed
+```
+!	CN=thinkde.sb.com,OU=IntermediateRoom,O=MyHome,ST=Mazovia,C=PL
+!	CN=thinkde.sb.com,OU=MyRoom,O=MyHome,L=Warsaw,ST=Mazovia,C=PL
+!	primary
+-	db2
+```
 
 Restart both servers.
 
