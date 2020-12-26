@@ -200,7 +200,7 @@ https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.
 
 Practical steps are described (for BigSQL): https://github.com/stanislawbartkowski/IBMBigSQLSSL/blob/master/README.md
 
-Below in nutshell.<br>
+Below in a nutshell.<br>
 
 Collect necessary information<br>
 
@@ -212,7 +212,7 @@ Collect necessary information<br>
 | Key and certificate label | db2
 | DB2 secure port | 50010
 
-Prepare keystore<br>
+Create keystore<br>
 
 > mkdir -p /home/db2inst1/security<br>
 > chmod 700 /home/db2inst1/security<br>
@@ -238,7 +238,12 @@ Configure DB2 instance to listen on secure port<br>
 > db2 update dbm cfg using SSL_SVCENAME 50010<br>
 > db2set DB2COMM=SSL,TCPIP<br>
 
-It is recommended to stay with SSL only in a production environment.
+In a production environment, it is recommended to stay with SSL only.
+
+Restart DB2 instance<br>
+
+> db2stop<br>
+> db2start<>
 
 
 
