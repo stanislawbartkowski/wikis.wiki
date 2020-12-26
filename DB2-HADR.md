@@ -281,7 +281,7 @@ Export server certificate<br>
 
 Create client truststore<br>
 >mkdir /home/db2inst1/client<br>
->cd /home/db2inst1/client<br<
+>cd /home/db2inst1/client<br>
 > gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
 >ls
 ```
