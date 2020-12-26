@@ -286,6 +286,7 @@ Create client truststore and import server certificate<br>
 >cd /home/db2inst1/client<br>
 >gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
 >gsk8capicmd_64 -cert -add -db db2.kdb -label db2 -file /tmp/db2.arm -format ascii -stashed<br>
+
 >ls
 ```
 db2.crl
