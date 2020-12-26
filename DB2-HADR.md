@@ -211,6 +211,7 @@ Collect necessary information<br>
 | Fully qualified path of stash file (encrypted password) | /home/db2inst1/security/db2.sth
 | Key and certificate label | db2
 | DB2 secure port | 50010
+| Keystore password | **secret**, use more secure password in production environment
 
 Create keystore<br>
 
@@ -269,6 +270,29 @@ Verify return code: 0 (ok)
 ---
 
 ```
+
+Connect a client using a secure port<pr>
+On server side<br>
+
+> cd /home/db2inst1/security<br>
+Export server certificate<br>
+
+> gsk8capicmd_64 -cert -extract -db db2.kdb -label db2 -target /tmp/db2.arm -format ascii -fips -stashed<br>
+
+Create client truststore<br>
+>mkdir /home/db2inst1/client<br>
+>cd /home/db2inst1/client<br<
+> gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
+>ls
+```
+db2.crl
+db2.kdb
+db2.rdb
+db2.sth
+```
+
+
+
 
 
 
