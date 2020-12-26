@@ -189,3 +189,57 @@ Connect to database<br>
 
 Verify HADR state, should be reported as PEER<br>
 > db2 "SELECT HADR_STATE FROM TABLE (mon_get_hadr(NULL))"
+
+# HADR on TLS
+
+## DB2 on TLS
+
+Before enabling TLS for HADR communication, enable TLS for both DB2 instances participating in HADR cluster.<br>
+
+https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.sec.doc/doc/t0025241.html
+
+Practical steps are described (for BigSQL): https://github.com/stanislawbartkowski/IBMBigSQLSSL/blob/master/README.md
+
+Below in nutshell.<br>
+
+Collect necessary information<br>
+
+| Information | Value |
+| --------- | --------- |
+| Directory for server certificates | /home/db2inst1/security
+| Fully qualified path of keystore | /home/db2inst1/security/db2.kdb
+| Fully qualified path of stash file (encrypted password) | /home/db2inst1/security/db2.sth
+| Key and certificate label | db2
+| DB2 secure port | 50010
+
+Prepare keystore<br>
+
+> mkdir -p /home/db2inst1/security<br>
+> chmod 700 /home/db2inst1/security<br>
+> cd /home/db2inst1/security<br>
+> gsk8capicmd_64 -keydb -create -db db2.kdb -pw "secret" -stash<br>
+
+Self-signed certificate<br>
+> gsk8capicmd_64 -cert -create -db db2 -pw secret -label db2 -dn CN=db1.sb.com,O=myDB1,OU=thinkde,L=H,ST=MZ,C=WAW" -size 2048 -sigalg SHA256_WITH_RSA<br>
+
+Create CSR file to be signed by CA, recommended in a production environment<br>
+> gsk8capicmd_64 -certreq -create -dn "CN=db1.sb.com,O=myDB1,OU=thinkde,L=H,ST=MZ,C=WAW" -db db2 -label db2 -file db2.csr -stashed<br>
+
+Send *db2.csr* to CA. Assume that *ca-chain.cert.pem* contains certificate chain and *db1.sb.com.cert.pem* signed certificate.
+
+> gsk8capicmd_64 -cert -add -db db2.kdb -file ../x/ca-chain.cert.pem -stashed
+> gsk8capicmd_64 -cert -receive -db db2.kdb -file ../x/db1.sb.com.cert.pem -stashed
+
+Configure DB2 instance to listen on secure port<br>
+
+> db2 update dbm cfg using SSL_SVR_KEYDB /home/db2inst1/security/db2.kdb<br>
+> db2 update dbm cfg using SSL_SVR_STASH /home/db2inst1/security/db2.sth<br>
+> db2 update dbm cfg using SSL_SVR_LABEL db2<br>
+> db2 update dbm cfg using SSL_SVCENAME 50010<br>
+> db2set DB2COMM=SSL,TCPIP<br>
+
+It is recommended to stay with SSL only in a production environment.
+
+
+
+
