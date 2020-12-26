@@ -245,6 +245,30 @@ Restart DB2 instance<br>
 > db2stop<br>
 > db2start<>
 
+Check that DB2 is listening on the secure port, it is possible also that server certificate is not presented here.
+
+ > s_client -connect localhost:50010<br>
+```
+CONNECTED(00000003)
+140369608922944:error:1425F102:SSL routines:ssl_choose_client_version:unsupported protocol:ssl/statem/statem_lib.c:1942:
+---
+no peer certificate available
+---
+No client certificate CA names sent
+---
+SSL handshake has read 4326 bytes and written 296 bytes
+Verification: OK
+---
+New, (NONE), Cipher is (NONE)
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+
+```
 
 
 
