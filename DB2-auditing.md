@@ -69,7 +69,7 @@ https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.
 | db2audit start/stop | Starts and stop instance-level auditing. Does not impact database auditing
 | db2audit flush | Make sense if *AUDIT_BUF_SZ* non-zero. Flush audit memory cache
 | db2audit archive | Moves current audit log file to *archive* directory, resets current audit log
-| db2audit configure | Controle over events to be audited | db2audit configure scope validate status both
+| db2audit configure | Control events to be audited | db2audit configure scope validate status both
 | db2audit extract | Transforms archived audit log files to human-readable format. The command input directory is *archaudit*
 | db2audit --help 
 
