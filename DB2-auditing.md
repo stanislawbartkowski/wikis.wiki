@@ -97,7 +97,7 @@ Transforms archived audit log file to *audit.aud* text file.
 
 > db2audit extract delasc to /tmp/dir  from files db2audit.instance.log.0.20201124100008<br>
 
-Transforma archived audit log file into series for CVS files in */tmp/dir* directory.
+Transforms archived audit log file into series for CVS files in */tmp/dir* directory.
 
 > ll /tmp/dir<br>
 ```
