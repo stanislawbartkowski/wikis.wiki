@@ -7,6 +7,17 @@ CentOS hosts and Windows Active Directory is up and running.<br>
 Lessons learned.
  * Active Directory Domain name should match Windows 2016 host name. In my test environment Active Directory Domain name is *verse1.fyre.net* but Windows 2016 hostname is different. So I added *verse1.fyre.net* entry to /etc/hosts file to map *verse1.fyre.net* to a proper IP address.
 * Avoid mixing small and capital letters in the hostname. There could be a problem with implementing passwordless logging into a Linux host. Use small letters only.
+* Make sure that AD hostname is the first name in the corresponding entry in /etc/hosts
+
+For instance:<br>
+Assuming AD hostname: verse1.fyre.net<br>
+Line in /etc/hosts
+{{{
+.....
+9.30.54.109 verse1.fyre.net verse1.fyre.ibm.com verse1
+.....
+}}}
+
 ## Install client software
 * yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y
 ## Check that AD Domain is visible
