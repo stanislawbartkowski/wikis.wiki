@@ -9,8 +9,7 @@ Lessons learned.
 * Avoid mixing small and capital letters in the hostname. There could be a problem with implementing passwordless logging into a Linux host. Use small letters only.
 * Make sure that AD hostname is the first name in the corresponding entry in /etc/hosts
 
-For instance:<br>
-Assuming AD hostname: verse1.fyre.net<br>
+For instance, assuming AD hostname: verse1.fyre.net<br>
 Line in /etc/hosts
 ```
 .....
