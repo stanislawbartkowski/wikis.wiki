@@ -12,11 +12,11 @@ Lessons learned.
 For instance:<br>
 Assuming AD hostname: verse1.fyre.net<br>
 Line in /etc/hosts
-{{{
+```
 .....
 9.30.54.109 verse1.fyre.net verse1.fyre.ibm.com verse1
 .....
-}}}
+```
 
 ## Install client software
 * yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y
