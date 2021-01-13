@@ -16,7 +16,7 @@ In the example above:
 * Admin Kerberos principal: hadoopadmin@FYRE.NET
 <br>
 Important<br>
-If the container administrator is created, make sure the permissions for the container are granted "for this object and all descendants objects)<br>
+If the container administrator is created, make sure the permissions for the container are granted "for this object and all descendants objects"<br>
 
 ![alt](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202019-05-28%2019-05-14.png)<br>
 
@@ -118,7 +118,7 @@ https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.5/bk_security/content/_us
 | KDC host | AD hostname | verse1.fyre.net
 | Realm name | AD/Kerberos realm name | FYRE.NET
 | Secure LDAP URL | AD/LDAP URL | ldaps://verse1.fyre.net
-| AD container | DN of previously created AD container | CN=hadoop,DC=fyre,DC=net
+| AD container | DN of previously created AD container | OU=hadoop,DC=fyre,DC=net
 | KAdmin host | AD hostname | verse1.fyre.net
 | Admin principal | Admin account for AD container |  hadoopadmin@FYRE.NET 
 | Admin password | | 
