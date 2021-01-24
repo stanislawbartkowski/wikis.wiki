@@ -40,5 +40,38 @@ Steps in summary.<br>
 * Share the same copy of /etc/hosts on all nodes.
 * Install *epel*, *ansible* and *git*.<br>
 * Test passwordless connection: *ansible all -m ping*
-* Run: *pip3 install -r requirements.txt*
-* 
+
+> pip3 install -r requirements.txt<br>
+> git clone https://github.com/ceph/ceph-ansible.git<br>
+> cd ceph-ansible<br>
+
+Important: use the latest stable version, do not use current *master*
+
+> git checkout stable-5.0<br>
+
+Discover storage device on osd nodes. In my environment: 
+* enp1s0
+* /dev/vdb
+
+<br>
+
+* Copy and paste *group_vars/all.yml* from web page. Replace *interface* name with the appropriate network name (enp1s0).
+
+> vi group_vars/osds.yml<br>
+```
+copy_admin_key: true
+devices:
+  - /dev/vdb
+```
+
+* Copy and paste the content of *hosts* file from web page.<br>
+<br>
+> cp site.yml.sample site.yml<br>
+
+Run Ansible playbook.<br>
+
+> ansible-playbook -i hosts site.yml <br>
+
+If something fails, just rerun the playbook again.
+
+
