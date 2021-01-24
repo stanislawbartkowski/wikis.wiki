@@ -102,10 +102,13 @@ When completed, log on the any Ceph nodes and run the command. Pay attention tha
 
 ```
 
-# Ceph Dashboard
+# Ceph Dashboard and Grafana
 
 (HTTP on non-secure port)
 
 URL: http://cephmon03.sb.com:8443/<br>
 U/P:  admin/St0ngAdminp@ass<br>
 
+Grafana:<br>
+
+http://cephosd01.sb.com:3000
