@@ -66,12 +66,46 @@ devices:
 
 * Copy and paste the content of *hosts* file from web page.<br>
 <br>
+
 > cp site.yml.sample site.yml<br>
 
-Run Ansible playbook.<br>
+Run Ansible playbook.It takes 0.5 - 1 hours to complete in tiny environment. <br>
 
 > ansible-playbook -i hosts site.yml <br>
 
-If something fails, just rerun the playbook again.
+If something fails, just rerun the playbook again.<br>
 
+# Verify
+
+When completed, log on the any Ceph nodes and run the command. Pay attention that all 3 osds are up.
+
+> ceph -s<br>
+```
+ cluster:
+    id:     41c5e1a7-b1ec-45fd-868c-04a6d95df58d
+    health: HEALTH_OK
+ 
+  services:
+    mon: 3 daemons, quorum cephmon03,cephmon02,cephmon01 (age 86m)
+    mgr: cephmon03(active, since 43m), standbys: cephmon01, cephmon02
+    mds: cephfs:1 {0=cephmon02=up:active} 2 up:standby
+    osd: 3 osds: 3 up (since 47m), 3 in (since 3h)
+    rgw: 3 daemons active (cephmon01.rgw0, cephmon02.rgw0, cephmon03.rgw0)
+ 
+  task status:
+ 
+  data:
+    pools:   7 pools, 169 pgs
+    objects: 215 objects, 12 KiB
+    usage:   3.1 GiB used, 87 GiB / 90 GiB avail
+    pgs:     169 active+clean
+
+```
+
+# Ceph Dashboard
+
+(HTTP on non-secure port)
+
+URL: http://cephmon03.sb.com:8443/<br>
+U/P:  admin/St0ngAdminp@ass<br>
 
