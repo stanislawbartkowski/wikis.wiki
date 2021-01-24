@@ -49,7 +49,7 @@ Important: use the latest stable version, do not use current *master*
 
 > git checkout stable-5.0<br>
 
-Discover storage device on osd nodes. In my environment: 
+Discover network name and storage device on osd nodes. In my environment: 
 * enp1s0
 * /dev/vdb
 
@@ -69,7 +69,7 @@ devices:
 
 > cp site.yml.sample site.yml<br>
 
-Run Ansible playbook.It takes 0.5 - 1 hours to complete in tiny environment. <br>
+Run Ansible playbook.It takes 0.5 - 1 hours to complete in a tiny environment. <br>
 
 > ansible-playbook -i hosts site.yml <br>
 
