@@ -4,13 +4,13 @@ https://ceph.io/
 
 Ceph storage platform requires a bunch of nodes and disk to run but for testing, it is possible to set up a small training cluster using KVM and single machine.<br>
 
-Testing machine: 16GB, 8 cores.<br>
+KVM host machine: 16GB, 8 cores.<br>
 
 # KVM cluster
 
 https://computingforgeeks.com/install-and-configure-ceph-storage-cluster-on-centos-linux/
 
-Every node is installed as minimal CentOS-* and 20 GB local disk.<br>
+Every KVM guest node is installed as minimal CentOS-8 and 20 GB local disk.<br>
 Follow design described there but obviously scale down the size of the nodes. <br>
 
 | Node | RAM | CPU 
