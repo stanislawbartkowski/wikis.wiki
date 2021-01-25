@@ -117,7 +117,22 @@ http://cephosd01.sb.com:3000
 
 https://www.server-world.info/en/note?os=CentOS_8&p=ceph15&f=4
 
+## Client machine
+
 Install packages.<br>
 
 > dnf install centos-release-ceph-octopus<br>
 > dnf install ceph-common<br>
+
+Transfer configuration files from mgr machine (here cephmon01).<br>
+> cd /etc/ceph<br>
+> scp root@cephmon01:/etc/ceph/ceph.conf .<br>
+> scp root@cephmon01:/etc/ceph/ceph.client.admin.keyring .<br>
+
+## Ceph mgr machine
+(If not done yet)<br>
+
+> mkdir -p /var/lib/ceph/mds/ceph-cephmon01<br>
+> ceph-authtool --create-keyring /var/lib/ceph/mds/ceph-cephmon01/keyring --gen-key -n mds.cephmon01<br>
+> chown -R ceph. /var/lib/ceph/mds/ceph-cephmon01<br>
+> ceph auth add mds.cephmon01 osd "allow rwx" mds "allow" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-cephmon01/keyring<br>
