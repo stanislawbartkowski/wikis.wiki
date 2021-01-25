@@ -118,4 +118,6 @@ http://cephosd01.sb.com:3000
 https://www.server-world.info/en/note?os=CentOS_8&p=ceph15&f=4
 
 Install packages.<br>
-> 
+
+> dnf install centos-release-ceph-octopus<br>
+> dnf install ceph-common<br>
