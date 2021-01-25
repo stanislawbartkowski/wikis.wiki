@@ -124,7 +124,10 @@ Install packages.<br>
 > dnf install centos-release-ceph-octopus<br>
 > dnf install ceph-common<br>
 
-Transfer configuration files from mgr machine (here cephmon01).<br>
+Make sure that mgr node (here cephmon01.sb.com) is listening on port 6789.<br>
+> nc -zv  cephmon01.sb.com 6789<br>
+
+Transfer configuration files from mgr machine.<br>
 > cd /etc/ceph<br>
 > scp root@cephmon01:/etc/ceph/ceph.conf .<br>
 > scp root@cephmon01:/etc/ceph/ceph.client.admin.keyring .<br>
