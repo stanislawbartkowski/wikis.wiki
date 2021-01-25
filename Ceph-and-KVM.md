@@ -112,3 +112,10 @@ U/P:  admin/St0ngAdminp@ass<br>
 Grafana:<br>
 
 http://cephosd01.sb.com:3000
+
+# Client 
+
+https://www.server-world.info/en/note?os=CentOS_8&p=ceph15&f=4
+
+Install packages.<br>
+> 
