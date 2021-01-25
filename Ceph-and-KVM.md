@@ -137,3 +137,14 @@ Mount Ceph<br>
 > chmod 600 admin.key<br>
 > mkdir /mnt/ceph<br>
 > mount -t ceph cephmon01.sb.com:6789:/ /mnt/ceph -o name=admin,secretfile=/etc/ceph/admin.key<br>
+> df -h
+```
+devtmpfs              2,8G     0  2,8G   0% /dev
+tmpfs                 2,8G     0  2,8G   0% /dev/shm
+tmpfs                 2,8G  8,6M  2,8G   1% /run
+tmpfs                 2,8G     0  2,8G   0% /sys/fs/cgroup
+/dev/mapper/cl-root    22G  2,2G   20G  10% /
+/dev/vda1             976M  189M  721M  21% /boot
+tmpfs                 161M     0  161M   0% /run/user/0
+192.168.0.227:6789:/   28G     0   28G   0% /mnt/ceph
+```
