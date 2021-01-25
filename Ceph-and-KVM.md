@@ -130,9 +130,10 @@ Transfer configuration files from mgr machine (here cephmon01).<br>
 > scp root@cephmon01:/etc/ceph/ceph.client.admin.keyring .<br>
 
 ## Ceph mgr machine
-(If not done yet)<br>
+Only if not done yet, particularly do not rerun *cepth-authtool  ..  --gen-key* again.<br>
 
 > mkdir -p /var/lib/ceph/mds/ceph-cephmon01<br>
 > ceph-authtool --create-keyring /var/lib/ceph/mds/ceph-cephmon01/keyring --gen-key -n mds.cephmon01<br>
 > chown -R ceph. /var/lib/ceph/mds/ceph-cephmon01<br>
 > ceph auth add mds.cephmon01 osd "allow rwx" mds "allow" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-cephmon01/keyring<br>
+> systemctl enable --now ceph-mds@cephmon01<br>
