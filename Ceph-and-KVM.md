@@ -121,8 +121,14 @@ https://www.server-world.info/en/note?os=CentOS_8&p=ceph15&f=4
 
 Install packages.<br>
 
+CentOS 8<br>
 > dnf install centos-release-ceph-octopus<br>
 > dnf install ceph-common<br>
+
+CentOS 7<br>
+> yum install centos-release-ceph-nautilus.noarch<br>
+> yum install ceph-fuse<br>
+> yum install ceph-common<br>
 
 Make sure that mgr node (here cephmon01.sb.com) is listening on port 6789.<br>
 > nc -zv  cephmon01.sb.com 6789<br>
