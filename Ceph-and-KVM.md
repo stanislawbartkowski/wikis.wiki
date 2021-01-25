@@ -148,3 +148,8 @@ tmpfs                 2,8G     0  2,8G   0% /sys/fs/cgroup
 tmpfs                 161M     0  161M   0% /run/user/0
 192.168.0.227:6789:/   28G     0   28G   0% /mnt/ceph
 ```
+
+Add corresponding entry in */etc/fstab* file:<br>
+```
+cephmon01.sb.com:6789:/ /mnt/ceph		ceph 	name=admin,secretfile=/etc/ceph/admin.key
+```
