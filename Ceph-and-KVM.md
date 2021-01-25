@@ -133,4 +133,4 @@ Mount Ceph<br>
 >  ceph-authtool -p /etc/ceph/ceph.client.admin.keyring > admin.key<br>
 > chmod 600 admin.key<br>
 > mkdir /mnt/ceph<br>
-> mount -t ceph cephmon01.sb.com:6789:/ /mnt -o name=admin,secretfile=/etc/ceph/admin.key<br>
+> mount -t ceph cephmon01.sb.com:6789:/ /mnt/ceph -o name=admin,secretfile=/etc/ceph/admin.key<br>
