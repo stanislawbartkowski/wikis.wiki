@@ -274,8 +274,9 @@ Verify return code: 0 (ok)
 ```
 ## DB2 client on SSL
 
-Connect a client using a secure port<pr>
-On server side<br>
+Connect a client using a secure port.<br>
+
+On server side.<br>
 
 > cd /home/db2inst1/security<br>
 
