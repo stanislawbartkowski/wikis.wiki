@@ -17,7 +17,7 @@ velarize1
 
 > ansible all -m ping<br>
 
-# Usefull command
+# Usefull commands
 
 | Command | Description | Example |
 | ------- | ---------- | -------- |
