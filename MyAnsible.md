@@ -1,2 +1,20 @@
-A bunch of convenient Ansible command and samples.
+A bunch of convenient Ansible commands and samples.
+
+# Installation
+
+> yum install epel<br>
+> yum install ansible<br>
+
+# Hosts configuration
+
+> vi /etc/ansible/hosts<br>
+```
+pimiento[1:4]
+velarize1
+```
+*all* is referencing the following nodes: pimiento1,pimiento2,pimiento3,pimiento4 and velarize1
+# Simple health check
+
+> ansible all -m ping<br>
+
 
