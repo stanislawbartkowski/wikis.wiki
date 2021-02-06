@@ -17,4 +17,6 @@ velarize1
 
 > ansible all -m ping<br>
 
-
+| Command | Description | Example |
+| ------- | ---------- | -------- |
+| ansible all -a \<command\> | Run ad-hoc command | ansible all -a ls
