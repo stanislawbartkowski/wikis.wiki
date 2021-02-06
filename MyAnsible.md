@@ -19,4 +19,4 @@ velarize1
 
 | Command | Description | Example |
 | ------- | ---------- | -------- |
-| ansible all -a \<command\> | Run ad-hoc command | ansible all -a ls
+| ansible all -a \<command\> | Run ad-hoc command | ansible all -a ls<br>ansible all -a "yum install epel-release  -y"
