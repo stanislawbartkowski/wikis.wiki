@@ -12,7 +12,7 @@ A bunch of convenient Ansible commands and samples.
 pimiento[1:4]
 velarize1
 ```
-*all* is referencing the following nodes: pimiento1,pimiento2,pimiento3,pimiento4 and velarize1
+*all* is referencing the following nodes: pimiento1,pimiento2,pimiento3,pimiento4, and velarize1
 # Simple health check
 
 > ansible all -m ping<br>
