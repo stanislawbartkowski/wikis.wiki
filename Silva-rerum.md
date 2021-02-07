@@ -5,3 +5,7 @@ https://www.thegeekdiary.com/how-to-disable-the-default-apache-welcome-page-in-c
 > cd /etc/httpd/conf.d<br>
 > mv welcome.conf welcome.conf.arch<br>
 > systemctl restart httpd
+
+# PostgreSQL, create role and database
+> CREATE ROLE <user> LOGIN PASSWORD '<password>';<br>
+> CREATE DATABASE <database> OWNER <user> ENCODING 'UTF8';
