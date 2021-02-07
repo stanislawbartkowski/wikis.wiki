@@ -45,4 +45,5 @@ velarize1
 
 | Description | Link
 | --- | --- |
-| Disable Transparent Hugepages |
+| Disable Transparent Hugepages | https://github.com/stanislawbartkowski/wikis/blob/master/ansible/transparent.yml
+| DB2 upgrade | https://github.com/stanislawbartkowski/db2upgrade
