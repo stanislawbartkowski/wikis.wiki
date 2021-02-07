@@ -19,3 +19,16 @@ export LANGUAGE=en_US.UTF-8
 export LC_COLLATE=C
 export LC_CTYPE=en_US.UTF-8
 ```
+# PostgreSQL-13
+https://computingforgeeks.com/how-to-install-postgresql-13-on-centos-7/<br>
+
+> yum -y install https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm<br>
+> yum install postgresql13<br>
+
+# PostgreSQL backup, restore
+https://www.postgresql.org/docs/12/backup-dump.html#BACKUP-DUMP-RESTORE
+
+> pg_dump -h broth1 -U </user/> \<dbname\>   \> dump.backup<br>
+> psql --set ON_ERROR_STOP=on \<dbname\> < dump.backup
+
+
