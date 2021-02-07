@@ -21,6 +21,8 @@ velarize1
 
 (pay attention to a comma after hostname)<br>
 
+> ansible-playbok -i "\<host name\>," playbook.yml 
+
 # Simple loop
 
 ```
@@ -32,12 +34,15 @@ velarize1
        - 'echo never > /sys/kernel/mm/transparent_hugepage/defrag'
        - 'echo never > /sys/kernel/mm/transparent_hugepage/enabled'
 ```
-
-> ansible-playbok -i "\<host name\>," playbook.yml 
-
 # Usefull commands
 
 | Command | Description | Example |
 | ------- | ---------- | -------- |
 | ansible all -a \<command\> | Run ad-hoc command | ansible all -a ls<br>ansible all -a "yum install epel-release  -y"<br>ansible all -a "yum install java-1.8.0-openjdk-devel -y"
 | ansible all -m copy -a "src=\<source file\> dest=\<dest file or directory\>" | Copy file to all hosts | ansible all -m copy -a "src=/etc/hosts dest=/etc"
+
+# Playbook
+
+| Description | Link
+| --- | --- |
+| Disable Transparent Hugepages |
