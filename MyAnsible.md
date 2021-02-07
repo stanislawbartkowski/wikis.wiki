@@ -21,6 +21,18 @@ velarize1
 
 (pay attention to a comma after hostname)<br>
 
+# Simple loop
+
+```
+  lineinfile:
+        path: /etc/rc.local
+        state: present
+        line: '{{ item }}'
+      with_items:
+       - 'echo never > /sys/kernel/mm/transparent_hugepage/defrag'
+       - 'echo never > /sys/kernel/mm/transparent_hugepage/enabled'
+```
+
 > ansible-playbok -i "\<host name\>," playbook.yml 
 
 # Usefull commands
