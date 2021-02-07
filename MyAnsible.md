@@ -17,6 +17,12 @@ velarize1
 
 > ansible all -m ping<br>
 
+# Execute playbook on a specified host
+
+(pay attention to a comma after hostname)<br>
+
+> ansible-playbok -i "\<host name\>," playbook.yml 
+
 # Usefull commands
 
 | Command | Description | Example |
