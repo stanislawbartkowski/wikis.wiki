@@ -40,6 +40,7 @@ velarize1
 | ------- | ---------- | -------- |
 | ansible all -a \<command\> | Run ad-hoc command | ansible all -a ls<br>ansible all -a "yum install epel-release  -y"<br>ansible all -a "yum install java-1.8.0-openjdk-devel -y"
 | ansible all -m copy -a "src=\<source file\> dest=\<dest file or directory\>" | Copy file to all hosts | ansible all -m copy -a "src=/etc/hosts dest=/etc"
+| ansible all -m user -a "name=\<user name\>" | Add new user | ansible all -m user -a "name=uhdfs"
 
 # Playbook
 
