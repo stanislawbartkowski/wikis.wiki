@@ -334,7 +334,7 @@ Export and exchange server certificates for both DB2 instances in HADR. Use the 
 Then copy standby server certificate to primary and primary certificate to standby<br>
 
 Standby server, primary is *db1.sb.com*<br>
-> scp scp db2.arm db2inst1@db1.sb.com:/tmp/db2standby.arm
+> scp db2.arm db2inst1@db1.sb.com:/tmp/db2standby.arm
 
 Primary server, standby is *db2.sb.com*<br>
 > scp db2.arm db2inst1@db2:/tmp/db2primary.arm
