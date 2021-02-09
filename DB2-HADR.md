@@ -325,6 +325,28 @@ Enter current password for db2inst1:
  Local database alias   = SAMPLESS
 
 ```
+
+If the connection fails with an error message:
+```
+SQL10013N  The specified library "GSKit Error: 408" could not be loaded.  
+SQLSTATE=42724
+
+```
+Verify that certificate and stash files are accessible by the client.<br>
+
+> ll /home/db2inst1/client/<br>
+```
+-rw-------. 1 db2inst1 db2iadm1    88 12-26 13:53 db2.crl
+-rw-------. 1 db2inst1 db2iadm1 15088 12-26 13:53 db2.kdb
+-rw-------. 1 db2inst1 db2iadm1    88 12-26 13:53 db2.rdb
+-rw-------. 1 db2inst1 db2iadm1   193 12-26 13:53 db2.sth
+```
+
+Give the client read access to *sth* and *kbd* files.<br>
+
+> chmod 644 db2.sth<br>
+> chmod 644 db2.kdb<br>
+
 ## Enable SSL HADR
 
 Export and exchange server certificates for both DB2 instances in HADR. Use the following command to export instance certificate:
