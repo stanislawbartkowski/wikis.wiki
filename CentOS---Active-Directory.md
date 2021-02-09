@@ -65,8 +65,9 @@ fyre.net
 uid=1603200500(administrator@fyre.net) gid=1603200513(domain users@fyre.net) grupy=1603200513(domain users@fyre.net),1603200520(group policy creator owners@fyre.net),1603200519(enterprise admins@fyre.net),1603200572(denied rodc password replication group@fyre.net),1603200518(schema admins@fyre.net),1603200512(domain admins@fyre.net)
 ```
 ## Drop domain name from user name
-It does not make sense to qualify user name with domain name if we are not going to authenticate in several AD domains.<br>
-Modify /etc/sssd/sssd.conf<br>
+It does not make sense to qualify user name with a domain name if we are not going to authenticate in several AD domains.<br>
+
+> vi /etc/sssd/sssd.conf<br>
 ```
 use_fully_qualified_names = False
 fallback_homedir = /home/%u
