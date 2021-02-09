@@ -326,7 +326,7 @@ Enter current password for db2inst1:
 
 ```
 
-If the connection fails with an error message:
+If the connection fails with the error message:
 ```
 SQL10013N  The specified library "GSKit Error: 408" could not be loaded.  
 SQLSTATE=42724
