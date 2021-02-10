@@ -72,5 +72,10 @@ Health-check when completed.<br>
 > ./bigsql-admin -smoke -l<br>
 > ./bigsql-admin -health
 
-If HBase is installed and integrated with IBM BigSQL.<br>
+# HBase
+
+Make sure that HBase component is installed on IBM BigSQL Head Node. If HBase Master or Region Server nodes do not overlap with IBM BigSQL Head Node, install HBase Gateway service.<br>
+
+Smote test if IBM BigSQL integrated with HBase.<br>
+
 > ./bigsql-admin -smoke -b
