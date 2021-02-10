@@ -1,0 +1,72 @@
+IBM BigSQL 7.x is supported only on CDP, HDP is deprecated.<br>
+
+Source of truth: https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.doc/doc/hdp_bigsql_versions.html
+
+Several remarks.<br>
+
+# HDFS superuser
+
+During Head Node installation, the IBM BigSQL installer switches to *hdfs* superuser to create *bigsql* HDFS home directory */user/bigsq*. Unfortunately, it is not working using the default *hdfs* Cloudera superuser, the only solution is to create alternative *superuser* account.<br>
+If Cloudera CDP is already Kerberized, follow the instruction https://github.com/stanislawbartkowski/wikis/wiki/Cloudera-CDP-and-Kerberos#hdfs-superuser<br>
+
+If Cloudera CDP is no Kerberized, the alternative HDFS superuser account should be created at the Linux level.<br>
+
+Assume *uhdfs* superuser group and user.<br>
+
+Create *uhdfs* user on all Linux nodes in the cluster. Important: do not forget to create an account on HDFS Name Node, the HDFS users and groups membership are taken from HDFS Name Node, not the node where the *hdfs* command is executed,
+
+Cloudera Console->Cluster->HDFS->Configuration->Security->Superuser Group<br>
+Enter: *uhdf* and restart all services impacted.
+
+Make sure that the change takes effect.<br>
+
+> id uhdfs<br>
+> hdfs groups uhdfs<br>
+
+Run a simple test to verify (use *su - uhdfs*, not *sudo -u uhdfs*)
+> su - uhdfs sh -c "hdfs dfs -mkdir /test"
+> su - uhdfs sh -c "hdfs dfs -rmdir /test"
+
+# BigSQL yum repository
+
+https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.doc/doc/hdp_valaddinst.html
+
+If the off-line installation is configured, modify IBM BigSQL internal repo definition. During the installation, this repo overwrites */etc/yum.repos.d* IBM BigSQL repository.
+
+> vi /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/repos/IBM-Big_SQL-7_1_0_0.repo<br>
+```
+[IBM-Big_SQL-7_1_0_0]
+name=IBM-Big_SQL-7_1_0_0
+baseurl=http://{ local repo URL }
+enabled=1
+gpgcheck=0
+```
+
+# Set installation parameters
+
+As a minimum:<br>
+
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-config -set "HDFS_USER=uhdfs"
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-config -set "CM_HOST=\<Cloudera Manager hostname\>"
+
+Prepare list of BigSQL hostnames. The Head Node hostname should be the first on the list.<br>
+
+This example specifies *velarize1* as Head Node and three Worker Nodes.<br>
+
+> vi /tmp/bigsqlHostList<br>
+```
+velarize1.fyre.ibm.com
+pimiento2.fyre.ibm.com
+pimiento3.fyre.ibm.com
+pimiento4.fyre.ibm.com
+```
+
+# Run pre-checker and installer
+
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-precheck <br>
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-install<br>
+
+Health-check when completed.<br>
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-admin -smoke<br>
+
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-admin -smoke -l<br>
