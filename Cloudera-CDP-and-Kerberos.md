@@ -62,7 +62,7 @@ Keyring credentials cache is disabled.<br>
 ```
 # Kerberize
 
-Collect all the necessary data.<br>
+Collect necessary data.<br>
 
 | Information | Sample
 | ------ | ------ |
