@@ -67,6 +67,8 @@ pimiento4.fyre.ibm.com
 > /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-install<br>
 
 Health-check when completed.<br>
-> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-admin -smoke<br>
+> cd /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli<br>
+> ./bigsql-admin -smoke<br>
+> ./bigsql-admin -smoke -l<br>
+> ./bigsql-admin -health
 
-> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-admin -smoke -l<br>
