@@ -14,7 +14,30 @@ https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-3.1-and-Active-Direc
 
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.3/security-kerberos-authentication/topics/cm-security-kerberos-enabling-step5-create-hdfs-superuser.html
 
-After Kerberization, it is not possible to run privileged HDFS commands: *sudo -u hdfs  ...*. The solution is to define alternative HDFS superuser group and create equivalent Kerberos account. 
+After Kerberization, it is not possible to run privileged HDFS commands: *sudo -u hdfs  ...*. The solution is to define alternative HDFS superuser group and create equivalent Kerberos account. <br>
+
+Assume *hdfsadmin* group and *udfs* HDFS superuser account.<br>
+
+Cloudera Console->Cluster->HDFS->Configuration->Security->Superuser Group<br>
+Enter: *hdfsadmin* and restart all services impacted.<br>
+
+In Active Directory: create *hdfsadmin* Security Group, *uhdfs* user and add *uhdfs* user to *hdfsadmin* group.<br>
+
+From Linux shell, make sure that the change is applied. If it is not, try to invalidate sssd cache: *sss_cache -U* <br>
+
+> id uhdfs<br>
+```
+uid=1603201939(uhdfs) gid=1603200513(domain users) groups=1603200513(domain users),1603201941(hdfsadmin)
+```
+> hdfs groups uhdfs<br>
+```
+uhdfs : domain users hdfsadmin
+```
+
+Run a simple test.<br>
+> kinit uhdfs<br>
+> hdfs dfs -mkdir /test<br>
+> hdfs dfs -rmdir /test<br>
 
 # /etc/krb5.conf
 
