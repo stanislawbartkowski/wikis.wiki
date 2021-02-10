@@ -11,3 +11,7 @@ Make necessary changes in Active Directory. More information: https://github.com
 https://github.com/stanislawbartkowski/wikis/wiki/HDP-2.6.5-3.1-and-Active-Directory#create-container-and-administrator-account-in-active-directory
 
 # HDFS superuser
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.3/security-kerberos-authentication/topics/cm-security-kerberos-enabling-step5-create-hdfs-superuser.html
+
+After Kerberization, it is not possible to run privileged HDFS commands: *sudo -u hdfs  ...*. The solution is to define alternative HDFS superuser group and create equivalent Kerberos account. 
