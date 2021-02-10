@@ -60,3 +60,17 @@ Keyring credentials cache is disabled.<br>
 # default_ccache_name = KEYRING:persistent:%{uid}
 
 ```
+# Kerberize
+
+Collect all the necessary data.<br>
+
+| Information | Sample
+| ------ | ------ |
+| AD hostname | verse1.fyre.net
+| AD realm | FYRE.NET
+| AD container | OU=hadoop,DC=fyre,DC=net
+| AD account managing the container | hadoopadmin
+| AD account password | secret
+
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.3/security-kerberos-authentication/topics/cm-security-kerberos-enabling-step4-kerberos-wizard.html
