@@ -72,3 +72,5 @@ Health-check when completed.<br>
 > ./bigsql-admin -smoke -l<br>
 > ./bigsql-admin -health
 
+If HBase is installed and integrated with IBM BigSQL.<br>
+> ./bigsql-admin -smoke -b
