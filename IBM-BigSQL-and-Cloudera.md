@@ -86,7 +86,7 @@ After CDP is Kerberized, *hbase* superuser cannot be accessed using *su - hbase*
 
 Cloudera Console->Cluster->HBase->Configuration->Search->hbase.superuser<br>
 
-Enter the name, assume *uhbase*. Restart HBase.<br>
+Enter the name, assume *uhbase*. Only user name, not group name, can be used here. Restart HBase.<br>
 
 In Active Directory/Kerberos create *uhbase* account.<br>
 
