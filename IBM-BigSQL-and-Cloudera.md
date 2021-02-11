@@ -79,3 +79,18 @@ Make sure that HBase component is installed on IBM BigSQL Head Node. If HBase Ma
 Smote test if IBM BigSQL integrated with HBase.<br>
 
 > ./bigsql-admin -smoke -b
+
+https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.doc/doc/trb_hbase_perm_err.html
+
+After CDP is Kerberized, *hbase* superuser cannot be accessed using *su - hbase* command. The only solution is to create alternative HBase superuser to run  *grant* command.<br>
+
+Cloudera Console->Cluster->HBase->Configuration->Search->hbase.superuser<br>
+
+Enter the name, assume *uhbase*. Restart HBase.<br>
+
+In Active Directory/Kerberos create *uhbase* account.<br>
+
+> kinit uhbase@REALM.NAME<br>
+> hbase shell<br>
+> grant 'bigsql', 'RWXCA'<br>
+
