@@ -42,6 +42,7 @@ velarize1
 | ansible all -m copy -a "src=\<source file\> dest=\<dest file or directory\>" | Copy file to all hosts | ansible all -m copy -a "src=/etc/hosts dest=/etc"
 | ansible all -m user -a "name=\<user name\>" | Add new user | ansible all -m user -a "name=uhdfs"
 | ansible all -m user -a "name=\<user name\> state=absent" | Delete user | ansible all -m user -a "name=uhdfs state=absent"
+| ansible all -m yum -a "name=\<package name \>" | Yum install | ansible all -m yum -a "name=git"
 
 # Playbook
 
