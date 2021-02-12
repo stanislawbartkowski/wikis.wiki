@@ -203,43 +203,43 @@ Expected result<br>
 * *user3* - proud *datascience* member, can read data but is not allowed to modify data any way.
 ## Prepare *datalake* directory
 As *hdfs* user:
-> hdfs dfs -mkdir /apps/datalake<br>
-> hdfs dfs -chown user2:datascience /apps/datalake<br>
-> hdfs dfs -chmod 750 /apps/datalake<br>
+> hdfs dfs -mkdir /datalake<br>
+> hdfs dfs -chown user2:datascience /datalake<br>
+> hdfs dfs -chmod 750 /datalake<br>
 ## Data owner, upload data
 As *user2* user:
 > echo "Hello, confidential data" >data.txt<br>
-> hdfs dfs -copyFromLocal data.txt /apps/datalake<br>
-> hdfs dfs -ls /apps/datalake
+> hdfs dfs -copyFromLocal data.txt /datalake<br>
+> hdfs dfs -ls /datalake
 ```
 Found 1 items
--rw-r--r--   3 user2 datascience         25 2019-02-10 20:19 /apps/datalake/data.txt
+-rw-r--r--   3 user2 datascience         25 2019-02-10 20:19 /datalake/data.txt
 ```
 ## Not authorized access
 As malicious *user1* user, try to steal data:
-> hdfs dfs -cat /apps/datalake/data.txt
+> hdfs dfs -cat /datalake/data.txt
 ```
-cat: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalake/data.txt":user2:datascience:drwxr-x---
+cat: Permission denied: user=user1, access=EXECUTE, inode="/datalake/data.txt":user2:datascience:drwxr-x---
 ```
-> hdfs dfs -copyToLocal /apps/datalake/data.txt<br>
+> hdfs dfs -copyToLocal /datalake/data.txt<br>
 ```
-copyToLocal: Permission denied: user=user1, access=EXECUTE, inode="/apps/datalake/data.txt":user2:datascience:drwxr-x---
+copyToLocal: Permission denied: user=user1, access=EXECUTE, inode="/datalake/data.txt":user2:datascience:drwxr-x---
 
 ```
 ## Authorized read-only access
 As a trusted *user3* user:
-> hdfs dfs -cat /apps/datalake/data.txt
+> hdfs dfs -cat /datalake/data.txt
 ```
 Hello, confidential data
 ```
 Try to delete  data
-> hdfs dfs -rm -skipTrash /apps/datalake/data.txt
+> hdfs dfs -rm -skipTrash /datalake/data.txt
 ```
-rm: Permission denied: user=user3, access=EXECUTE, inode="/apps/datalake/data.txt":hdfs:hdfs:drwx------
+rm: Permission denied: user=user3, access=EXECUTE, inode="/datalake/data.txt":hdfs:hdfs:drwx------
 ```
 Try to upload new data
 > echo "Hello, confidential data" >data1.txt<br>
-> hdfs dfs -copyFromLocal data1.txt /apps/datalake
+> hdfs dfs -copyFromLocal data1.txt /datalake
 ```
 copyFromLocal: Permission denied: user=user3, access=WRITE, inode="/apps/datalake/data1.txt._COPYING_":user2:datascience:drwxr-x---
 ```
@@ -254,6 +254,7 @@ Just clone the project.
 > cd JavaHadoopClient/jar<br>
 
 Review *env.rc* source file and adjust it to your environment if necessary. The application should be executed inside Hadoop cluster.
+
 ## Data owner, upload data
 As *user2* user. *upload.sh*, create a text file in confidential */aps/datalake* directory
 > ./upload.sh
