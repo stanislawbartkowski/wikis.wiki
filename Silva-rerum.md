@@ -31,4 +31,8 @@ https://www.postgresql.org/docs/12/backup-dump.html#BACKUP-DUMP-RESTORE
 > pg_dump -h broth1 -U \<user\> \<dbname\>   \> dump.backup<br>
 > psql --set ON_ERROR_STOP=on \<dbname\> < dump.backup
 
+# Ports
 
+* netstat -tulpn (listening ports)
+* netstat -anp
+* ss -tunlp4
