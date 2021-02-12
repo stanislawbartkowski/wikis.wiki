@@ -251,7 +251,8 @@ https://github.com/stanislawbartkowski/JavaHadoopClient<br>
 
 Just clone the project.
 > git clone https://github.com/stanislawbartkowski/JavaHadoopClient.git<br>
-> cd JavaHadoopClient/jar<br>
+> cd JavaHadoopClient<br>
+> mvn package<br>
 
 Review *env.rc* source file and adjust it to your environment if necessary. The application should be executed inside Hadoop cluster.
 
