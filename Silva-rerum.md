@@ -40,4 +40,5 @@ https://www.postgresql.org/docs/12/backup-dump.html#BACKUP-DUMP-RESTORE
 # PostgreSQL ERROR: no more connections allowed
 
 > SELECT name, current_setting(name)  FROM pg_settings  WHERE name = 'max_connections';<br>
+
 > select pg_terminate_backend(pid)  from pg_stat_activity where state = 'idle'  and query_start < current_timestamp - interval '5 minutes';<br>
