@@ -42,3 +42,15 @@ https://www.postgresql.org/docs/12/backup-dump.html#BACKUP-DUMP-RESTORE
 > SELECT name, current_setting(name)  FROM pg_settings  WHERE name = 'max_connections';<br>
 
 > select pg_terminate_backend(pid)  from pg_stat_activity where state = 'idle'  and query_start < current_timestamp - interval '5 minutes';<br>
+# OpenShift, a project is "terminating" but still alive
+
+In this example, the project "rook-ceph" got zombie status.<br>
+
+Go to: Project->rook-ceph->Yaml<br>
+Go to "Message" section at the end.<br>
+```
+    message: >-
+        Some content in the namespace has finalizers remaining:
+        cephblockpool.ceph.rook.io in 1 resource instances,
+        cephfilesystem.ceph.rook.io in 1 resource instances
+```
