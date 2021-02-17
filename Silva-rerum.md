@@ -46,8 +46,8 @@ https://www.postgresql.org/docs/12/backup-dump.html#BACKUP-DUMP-RESTORE
 
 In this example, the project "rook-ceph" got zombie status.<br>
 
-Go to: Project->rook-ceph->Yaml<br>
-Go to "Message" section at the end.<br>
+Go to Project->rook-ceph->Yaml<br>
+Go to "Message" section at the end and there is a reason for slowly dying.<br>
 ```
     message: >-
         Some content in the namespace has finalizers remaining:
