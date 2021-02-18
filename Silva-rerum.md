@@ -56,3 +56,17 @@ Go to "Message" section at the end and there is a reason for slowly dying, the p
 ```
 Next step is to find the dependent objects, they are not listed in the *rook-ceph* project scope.<br>
 Goto Explore->Find->*Ceph* (partial name) -> a number of resources are reported.<br>
+CephBlockPool -> Instances -> *replicapool* -> YAML<br>
+```
+  namespace: rook-ceph
+  finalizers:
+    - cephblockpool.ceph.rook.io
+spec:
+```
+It looks, that *replicapool* cannot be terminated because *finalizer* hook is blocked for some unspecified reason. So the only solution is simply to remove *cephblockpool.ceph.rook.io* and release *replicapool* off the hook.
+```
+namespace: rook-ceph
+  finalizers: []
+spec:
+```
+The same rescue mission for *CephFilesystem*.
