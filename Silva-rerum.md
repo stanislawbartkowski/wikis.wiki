@@ -70,3 +70,60 @@ namespace: rook-ceph
 spec:
 ```
 The same rescue mission for *CephFilesystem*.
+# GitHub Maven
+https://docs.github.com/en/packages/guides/configuring-apache-maven-for-use-with-github-packages<br>
+
+Important: user lower case in artifact name <br>
+
+> vi ~/.m2/settings.xml<br>
+
+```XML
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <activeProfiles>
+    <activeProfile>github</activeProfile>
+  </activeProfiles>
+
+  <profiles>
+    <profile>
+      <id>github</id>
+      <repositories>
+         <repository>
+          <id>central</id>
+          <url>https://repo1.maven.org/maven2</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+        <repository>
+          <id>github</id>
+          <name>GitHub stanislawnartkowski Apache Maven Packages</name>
+          <url>https://maven.pkg.github.com/stanislawbartkowski/RestService/</url>
+                <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+      </repositories>
+    </profile>
+  </profiles>
+
+  <servers>
+    <server>
+      <id>github</id>
+      <username>stanislawbartkowski</username>
+      <password>token</password>
+    </server>
+  </servers>
+</settings>
+```
+pom.xml<br>
+```XML 
+   <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub stanislawnartkowski Apache Maven Packages</name>
+            <url>https://maven.pkg.github.com/stanislawbartkowski/RestService</url>
+        </repository>
+    </distributionManagement>
+```
