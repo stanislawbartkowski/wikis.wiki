@@ -127,3 +127,5 @@ pom.xml<br>
         </repository>
     </distributionManagement>
 ```
+
+> mvn deploy<br>
