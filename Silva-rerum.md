@@ -36,6 +36,7 @@ https://www.postgresql.org/docs/12/backup-dump.html#BACKUP-DUMP-RESTORE
 * netstat -tulpn (listening ports)
 * netstat -anp
 * ss -tunlp4
+* nc -zv db2a3 50000
 
 # PostgreSQL ERROR: no more connections allowed
 
