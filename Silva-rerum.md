@@ -129,3 +129,11 @@ pom.xml<br>
 ```
 
 > mvn deploy<br>
+# firewall 
+## NFS
+> firewall-cmd --permanent --add-service=nfs<br>
+> firewall-cmd --permanent --add-service=rpc-bind<br>
+> firewall-cmd --permanent --add-service=mountd<br>
+## DB2
+> firewall-cmd --permanent --add-port 50000/tcp<br>
+
