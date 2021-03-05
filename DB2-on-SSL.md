@@ -8,9 +8,9 @@ https://github.com/stanislawbartkowski/wikis/wiki/DB2-HADR#db2-client-on-ssl
 
 # Java client
 
-## DB2 server
+## DB2 Instance server
 
-Find the location of certificate keystore and the certificate label.<br>
+Find the location of the certificate Keystore and the certificate label.<br>
 
 > db2 get dbm cfg | grep -i SSL_SVR_KEYDB
 
@@ -93,3 +93,7 @@ public class Main {
 }
 
 ```
+## Connect from DBevaer
+
+Use the following trick: add *:sslConnection=true;* to database name, pay attention to colon and semicolon.
+
