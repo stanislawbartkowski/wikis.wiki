@@ -138,4 +138,7 @@ pom.xml<br>
 ## DB2
 > firewall-cmd --permanent --add-port 50000/tcp<br>
 # OpenSSL
-> openssl s_client -connect hdm2.sb.com:9091
+| Command | Description |
+| ---- | --- |
+|openssl s_client -connect hdm2.sb.com:9091 | Secure connection, check certificate
+|keytool -printcert -v -file DigiCertGlobalRootCA.crt | Display details about certificate
