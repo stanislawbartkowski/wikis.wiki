@@ -97,3 +97,4 @@ public class Main {
 
 Use the following trick: add *:sslConnection=true;* to database name, pay attention to colon and semicolon.
 
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-03-05%2013-51-02.png)
