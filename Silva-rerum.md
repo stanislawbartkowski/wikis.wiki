@@ -137,4 +137,5 @@ pom.xml<br>
 > firewall-cmd --permanent --add-service=mountd<br>
 ## DB2
 > firewall-cmd --permanent --add-port 50000/tcp<br>
-
+# OpenSSL
+> openssl s_client -connect hdm2.sb.com:9091
