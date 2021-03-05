@@ -95,6 +95,6 @@ public class Main {
 ```
 ## Connect from DBevaer
 
-Use the following trick: add *:sslConnection=true;* to database name, pay attention to colon and semicolon.
+Use the following trick: append *:sslConnection=true;* to the database name, pay attention to colon and semicolon.
 
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-03-05%2013-51-02.png)
