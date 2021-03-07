@@ -142,3 +142,28 @@ pom.xml<br>
 | ---- | --- |
 |openssl s_client -connect hdm2.sb.com:9091 | Secure connection, check certificate
 |keytool -printcert -v -file DigiCertGlobalRootCA.crt | Display details about certificate
+# S3
+https://sysadminxpert.com/how-to-mount-s3-bucket-on-linux-instance/
+
+> yum install automake fuse fuse-devel gcc-c++ git libcurl-devel libxml2-devel make openssl-devel<br>
+
+> cd /usr/src<br>
+> git clone https://github.com/s3fs-fuse/s3fs-fuse.git<br>
+> cd s3fs-fuse<br>
+> ./autogen.sh<br>
+> ./configure<br>
+> make<br>
+> make install<br>
+<br>
+File with secrets.
+<br>
+
+> vi /etc/passwd-s3fs<br>
+> chmod 600 /etc/passwd-s3fs<br>
+
+Mount point<br>
+
+> vi /etc/fstab
+```
+s3fs#(bucket name)  /mnt/s3 fuse _netdev,rw,nosuid,nodev,allow_other,nonempty,noauto  0 0
+```
