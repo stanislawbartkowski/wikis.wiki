@@ -142,6 +142,7 @@ pom.xml<br>
 | ---- | --- |
 |openssl s_client -connect hdm2.sb.com:9091 | Secure connection, check certificate
 |keytool -printcert -v -file DigiCertGlobalRootCA.crt | Display details about certificate
+
 # S3
 https://sysadminxpert.com/how-to-mount-s3-bucket-on-linux-instance/
 
@@ -161,7 +162,7 @@ File with secrets.
 > vi /etc/passwd-s3fs<br>
 > chmod 600 /etc/passwd-s3fs<br>
 
-Mount point<br>
+Mount point.<br>
 
 > vi /etc/fstab
 ```
