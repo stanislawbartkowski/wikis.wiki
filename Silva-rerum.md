@@ -206,4 +206,4 @@ It takes up to 15 minutes to get the container ready.
 [102217.123018] start_dashDB_local.sh[61]: *
 
 ```
-Logon to the console using credentials provided.<br>
+Logon to the console using credentials provided, bluadmin/\<password\> <br>
