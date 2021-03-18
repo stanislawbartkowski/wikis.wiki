@@ -176,7 +176,7 @@ https://www.ibm.com/support/knowledgecenter/SSCJDQ/com.ibm.swg.im.dashdb.doc/adm
 
 
 Log on using the key.<br>
-> sudo echo <apikey> | docker login -u iamapikey --password-stdin icr.io<br>
+> sudo echo \<apikey\> | docker login -u iamapikey --password-stdin icr.io<br>
 
 Pull the image as superuser.<br>
 > sudo podman pull icr.io/obs/hdm/db2wh_ee:v11.5.5.0-db2wh-linux<br>
