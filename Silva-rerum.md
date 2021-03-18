@@ -169,6 +169,7 @@ Mount point.<br>
 s3fs#(bucket name)  /mnt/s3 fuse _netdev,rw,nosuid,nodev,allow_other,nonempty,noauto  0 0
 ```
 # DB2 Warehouse on podman
+## Installation
 Obtain API key:<br>
 
 https://www.ibm.com/support/knowledgecenter/SSCJDQ/com.ibm.swg.im.dashdb.doc/admin/get_image.html
@@ -207,3 +208,6 @@ It takes up to 15 minutes to get the container ready.
 
 ```
 Logon to the console using credentials provided, bluadmin/\<password\> <br>
+## CLPPlus
+
+> podman exec -it db2wh clpplus bluadmin/bluadmin@localhost:50000/BLUDB<br>
