@@ -44,6 +44,9 @@ Logon to the console using credentials provided, bluadmin/\<password\> <br>
 
 ## Useful commands
 
-| Command | Description |
-| ---- | ----- |
-| podman exec -it db2wh clpplus bluadmin/bluadmin@localhost:50000/BLUDB | CLPPlus, command line
+### CLPPLus, command line
+
+> podman exec -it db2wh clpplus bluadmin/\<password\>@\<hostname\>:50000/BLUDB <br>
+
+Example.<br>
+> podman exec -it db2wh clpplus bluadmin/bluadmin@localhost:50000/BLUDB 
