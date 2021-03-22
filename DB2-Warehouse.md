@@ -1,4 +1,7 @@
 # DB2 Warehouse on podman
+
+Source of truth: https://www.ibm.com/support/knowledgecenter/SSCJDQ/com.ibm.swg.im.dashdb.kc.doc/welcome.html
+
 ## Installation
 Obtain API key:<br>
 
