@@ -54,3 +54,7 @@ Example.<br>
 ### Change password for *bludadmin* user
 
 >  podman  exec -it db2wh setpass \<password\>
+
+### DB2 Warehouse status
+
+> podman exec -it db2wh status<br>
