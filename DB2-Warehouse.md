@@ -50,3 +50,7 @@ Logon to the console using credentials provided, bluadmin/\<password\> <br>
 
 Example.<br>
 > podman exec -it db2wh clpplus bluadmin/bluadmin@localhost:50000/BLUDB 
+
+### Change password for *bludadmin* user
+
+>  podman  exec -it db2wh setpass \<password\>
