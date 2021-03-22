@@ -41,6 +41,9 @@ It takes up to 15 minutes to get the container ready.
 
 ```
 Logon to the console using credentials provided, bluadmin/\<password\> <br>
-## CLPPlus
 
-> podman exec -it db2wh clpplus bluadmin/bluadmin@localhost:50000/BLUDB<br>
+## Useful commands
+
+| Command | Description |
+| ---- | ----- |
+| podman exec -it db2wh clpplus bluadmin/bluadmin@localhost:50000/BLUDB | CLPPlus, command line
