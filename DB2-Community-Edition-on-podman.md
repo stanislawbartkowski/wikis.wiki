@@ -30,6 +30,10 @@ Prepare database storage.<br>
 
 Wait until *testdb* is created.<br>
 
+> podman logs db2server<br>
+
+Verify.<br>
+
 > podman exec -it -u db2inst1  db2server bash<br>
 > db2 list db directory<br>
 ```
