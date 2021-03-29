@@ -168,3 +168,8 @@ Mount point.<br>
 ```
 s3fs#(bucket name)  /mnt/s3 fuse _netdev,rw,nosuid,nodev,allow_other,nonempty,noauto  0 0
 ```
+# Set current schema in DB2 JDBC URL
+Import: it is case-sensitive. *currentSchema* is correct but if *currentschema* is used, no error is reported but simply ignored while executing!
+```
+jdbc:db2://jobbery-inf:50000/$DBNAME:currentSchema=$SCHEMA;
+```
