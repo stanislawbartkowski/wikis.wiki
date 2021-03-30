@@ -46,6 +46,61 @@ It takes up to 15 minutes to get the container ready.
 ```
 Logon to the console using credentials provided, bluadmin/\<password\> <br>
 
+## Client container
+
+https://www.ibm.com/support/knowledgecenter/SSCJDQ/com.ibm.swg.im.dashdb.doc/admin/deploying_client_container.html
+
+Log on using the key.<br>
+> sudo echo \<apikey\> | docker login -u iamapikey --password-stdin icr.io<br>
+
+Pull the image (as superuser).<br>
+> sudo podman pull icr.io/obs/hdm/db2wh_ce:v11.5.5.0-db2wh_client-linux<br>
+
+Create container (as superuser).<br>
+
+> sudo mkdir -p /var/db2warehouse/clientdir<br>
+> sudo podman run --net=host -dit  -v /var/db2warehouse/clientdir:/mnt/clientdir -v /var/db2warehouse/home/db2inst1:/mnt/blumeta0/home/db2inst1 --name=client icr.io/obs/hdm/db2wh_ce:v11.5.5.0-db2wh_client-linux<br>
+
+To set up a connection to local DB2 Warehouse, identify podman network, here 10.88.0.1 <br>
+
+> ip addr<br>
+```
+6: cni-podman0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default qlen 1000
+    link/ether 0a:80:4b:7d:cc:ef brd ff:ff:ff:ff:ff:ff
+    inet 10.88.0.1/16 brd 10.88.255.255 scope global cni-podman0
+```
+Enter client container.<br>
+
+>  sudo podman exec -it -u db2inst1 client bash<br>
+```
+[Db2wh - Client CLI /]\> 
+
+```
+Catalog DB2 Warehouse database.<br>
+
+> db_catalog --add 10.88.0.1:50000 --alias BLUDB<br>
+> db2 list db directory<br>
+```
+System Database Directory
+
+ Number of entries in the directory = 1
+
+Database 1 entry:
+
+ Database alias                       = BLUDB
+ Database name                        = BLUDB
+ Node name                            = DB2WH_25
+ Database release level               = 15.00
+ Comment                              =
+ Directory entry type                 = Remote
+ Catalog database partition number    = -1
+ Alternate server hostname            =
+ Alternate server port number         =
+
+```
+> db2 connect to BLUDB user db2inst1 using secret<br>
+
+
 ## Useful commands
 
 ### CLPPLus, command line
