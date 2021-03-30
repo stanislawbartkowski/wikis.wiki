@@ -1,6 +1,6 @@
 ## Inspiration
 CentOS - Active Directory integration is quite easy and straightforward although not everything is obvious from the beginning.<br>
-A very good description can be found here https://www.rootusers.com/how-to-join-centos-linux-to-an-active-directory-domain/. During my test, I was using CentOS 7.6, RHEL 7.6 hosts and Windows 2016 Active Directory Domain Controller.<br>
+A very good description can be found here https://www.rootusers.com/how-to-join-centos-linux-to-an-active-directory-domain/. During my test, I was using CentOS 7.6, RHEL 7.6, RHEL 8.2 hosts and Windows 2016 Active Directory Domain Controller.<br>
 The purpose is to have Linux users and groups managed by Active Directory. The user can be created, authenticated and assigned to the group through Active Directory Domain.
 ## Prerequisites
 CentOS hosts and Windows Active Directory is up and running.<br>
