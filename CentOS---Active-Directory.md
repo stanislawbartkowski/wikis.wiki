@@ -18,7 +18,7 @@ Line in /etc/hosts
 ```
 
 ## Install client software
-* yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y
+* yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients -y
 ## Check that AD Domain is visible
 > realm discover verse1.fyre.net
 ```
