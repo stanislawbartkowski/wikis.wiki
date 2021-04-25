@@ -19,7 +19,7 @@ Collect information about storage.
 | ----------- | -------- | ------------- |
 | /mnt/bludata0 | Data container and log directory | /var/db2warehouse
 | /mnt/blumeta0 | Catalog, metadata (can be the same as data) | /var/db2warehouse
-| /mnt/backup | Backup catalog (optional) | /var/db2/warehousebackup
+| /mnt/backup | Backup catalog (optional) | /var/db2warehousebackup
 
 
 Start the container as a superuser.<br>
