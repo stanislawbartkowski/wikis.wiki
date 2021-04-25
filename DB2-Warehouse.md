@@ -14,6 +14,14 @@ Log on using the key.<br>
 Pull the image as superuser.<br>
 > sudo podman pull icr.io/obs/hdm/db2wh_ee:v11.5.5.0-db2wh-linux<br>
 
+Collect information about storage.
+| DB2 Warehouse mount point | Description | Local volume (example)
+| ----------- | -------- | ------------- |
+| /mnt/bludata0 | Data container and log directory | /var/db2warehouse
+| /mnt/blumeta0 | Catalog, metadata (can be the same as data) | /var/db2warehouse
+| /mnt/backup | Backup catalog (optional) | /var/db2/warehousebackup
+
+
 Start the container as a superuser.<br>
 
 > sudo mkdir /var/db2warehouse<br>
