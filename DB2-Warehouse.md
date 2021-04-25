@@ -32,6 +32,9 @@ Start the container as a superuser.<br>
 > sudo podman run --net=host -dit --privileged=true  --name=db2wh -v /var/db2warehouse:/mnt/bludata0 -v /var/db2warehouse:/mnt/blumeta0 icr.io/obs/hdm/db2wh_ee:v11.5.5.0-db2wh-linux<br>
 <br>
 
+> sudo podman run --net=host -dit --privileged=true --name=db2wh -v /var/db2warehouse:/mnt/bludata0 -v /var/db2warehouse:/mnt/blumeta0 -v  /var/db2warehousebackup:/mnt/backup icr.io/obs/hdm/db2wh_ee:v11.5.5.0-db2wh-linux<br>
+
+
 It takes up to 15 minutes to get the container ready.
 > sudo podman logs db2wh<br>
 
