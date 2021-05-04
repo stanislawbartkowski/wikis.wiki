@@ -173,3 +173,5 @@ Import: it is case-sensitive. *currentSchema* is correct but if *currentschema* 
 ```
 jdbc:db2://jobbery-inf:50000/$DBNAME:currentSchema=$SCHEMA;
 ```
+# podman, auth.json
+> cat  /run/user/1001/containers/auth.json <br>
