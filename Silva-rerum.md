@@ -175,3 +175,17 @@ jdbc:db2://jobbery-inf:50000/$DBNAME:currentSchema=$SCHEMA;
 ```
 # podman, auth.json
 > cat  /run/user/1001/containers/auth.json <br>
+# Increase time-out in *oc rsh* command
+The default is 1 minute. To increase to 10 minutes, enter the infrastructure node and change HAProxy settings.
+
+>vi /etc/haproxy/haproxy.cfg<br>
+```
+defaults
+        mode                    HTTP
+...
+       timeout client          10m
+       timeout server          10m
+```
+> systemctl reload haproxy<br>
+
+```
