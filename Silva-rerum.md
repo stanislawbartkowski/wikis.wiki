@@ -202,7 +202,7 @@ https://hub.docker.com/r/jupyter/pyspark-notebook/tags/?page=1&ordering=last_upd
     Or copy and paste one of these URLs:
         http://11aae84621e4:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
      or http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
-[I 10:16:08.341 NotebookApp] 302 GET /?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb (10.0.2.100) 1.720000ms
+I 10:16:08.341 NotebookApp] 302 GET /?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb (10.0.2.100) 1.720000ms
 
 ```
 
