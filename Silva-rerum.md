@@ -193,7 +193,7 @@ defaults
 https://hub.docker.com/r/jupyter/pyspark-notebook/tags/?page=1&ordering=last_updated
 
 > podman pull jupyter/pyspark-notebook:ubuntu-20.04<br>
-> podman run -p 8888:8888 --name jupyter pyspark-notebook<br>
+> podman run -d -p 8888:8888 --name jupyter pyspark-notebook<br>
 
 ```  
     To access the notebook, open this file in a browser:
@@ -209,3 +209,7 @@ I 10:16:08.341 NotebookApp 302 GET /?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e5
 http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-05-30%2012-20-21.png)
+
+> podman start jupyter<br>
+
+> podman stop jupyter<br>
