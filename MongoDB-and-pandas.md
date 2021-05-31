@@ -31,3 +31,26 @@ The prerequisites required depends on the Jupyter image used. If necessary, load
 
 ## Load MongoDB collection
 
+```python
+from pymongo import MongoClient
+import pandas as pd
+
+MONGO_CONNECTION_STRING = "mongodb://admin:secret@adown-inf:27017/querydb?authSource=testdb"
+MONGO_DB = "testdb"
+MONGO_COLLECTION = "orders"
+
+client= MongoClient(MONGO_CONNECTION_STRING)
+db = client.get_database(MONGO_DB)
+coll = db.get_collection(MONGO_COLLECTION)
+#docs = coll.find()
+docs = coll.find_one()
+
+df = pd.DataFrame.from_dict(docs)
+print(df.dtypes)
+print(df.size)
+
+#for doc in df.items(): 
+#    print(doc)
+
+for row in df.iterrows() : print(row)
+```
