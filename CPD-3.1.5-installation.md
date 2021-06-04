@@ -36,3 +36,7 @@ cloudera-manager Cloudera Manager 7.3.1   6
 ```
 
 # Install Cloudera Manager 
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-install-cm-packages2.html
+
+>  yum install cloudera-manager-daemons cloudera-manager-agent cloudera-manager-server<br>
