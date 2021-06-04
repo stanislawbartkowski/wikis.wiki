@@ -61,8 +61,8 @@ postgres=#
 ```
 
 Create database for Cloudera Manager.<br>
-> CREATE ROLE scm LOGIN PASSWORD 'secret';
-> CREATE DATABASE scm OWNER scm ENCODING 'UTF8';
+> CREATE ROLE scm LOGIN PASSWORD 'secret';<br>
+> CREATE DATABASE scm OWNER scm ENCODING 'UTF8';<br>
 
 Verify that you can connect to database *scm* as user *scm* with admin authority.
 > psql -h broth1 -U scm scm
