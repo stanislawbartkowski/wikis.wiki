@@ -217,3 +217,6 @@ http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 > podman start jupyter<br>
 
 > podman stop jupyter<br>
+
+# Docker
+>  docker run --name postgres -e POSTGRES_PASSWORD=secret --restart=always -p 5432:5432 -d postgres
