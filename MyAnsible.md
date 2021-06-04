@@ -48,6 +48,11 @@ velarize1
 | ansible all -m user -a "name=\<user name\> state=absent" | Delete user | ansible all -m user -a "name=uhdfs state=absent"
 | ansible all -m yum -a "name=\<package name \>" | Yum install | ansible all -m yum -a "name=git"
 
+# Useful
+
+> ansible all -a "timedatectl set-timezone Europe/Warsaw"<br>
+> ansible all -m yum -a "name=mlocate"<br>
+
 # Playbook
 
 | Description | Link
