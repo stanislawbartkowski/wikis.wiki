@@ -40,3 +40,38 @@ cloudera-manager Cloudera Manager 7.3.1   6
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-install-cm-packages2.html
 
 >  yum install cloudera-manager-daemons cloudera-manager-agent cloudera-manager-server<br>
+
+# Prepare CPD database
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-configuring-starting-postgresql-server.html
+
+For instance, PostgreSQL a docker container.
+
+>  docker run --name postgres -e POSTGRES_PASSWORD=secret --restart=always -p 5432:5432 -d postgres
+
+As a test, connect to PostgreSQL database from Clouder Manager host.
+
+> psql -h <postgres host> -U postgres<br>
+```
+Password for user postgres: 
+psql (13.3, server 13.1 (Debian 13.1-1.pgdg100+1))
+Type "help" for help.
+
+postgres=# 
+```
+
+Create database for Cloudera Manager.<br>
+> CREATE ROLE scm LOGIN PASSWORD 'secret';
+> CREATE DATABASE scm OWNER scm ENCODING 'UTF8';
+
+Verify that you can connect to database *scm* as user *scm* with admin authority.
+> psql -h broth1 -U scm scm
+```
+Password for user scm: 
+psql (13.3, server 13.1 (Debian 13.1-1.pgdg100+1))
+Type "help" for help.
+
+scm=> 
+```
+> create table x (x int);
+> drop table x;
