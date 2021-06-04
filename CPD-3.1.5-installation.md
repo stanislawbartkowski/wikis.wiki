@@ -73,5 +73,6 @@ Type "help" for help.
 
 scm=> 
 ```
-> create table x (x int);
+> create table x (x int);<br>
+
 > drop table x;
