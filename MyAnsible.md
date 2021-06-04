@@ -2,7 +2,10 @@ A bunch of convenient Ansible commands and samples.
 
 # Installation
 
+(optional)
 > yum install epel-release<br>
+
+
 > yum install ansible<br>
 
 # Hosts configuration
