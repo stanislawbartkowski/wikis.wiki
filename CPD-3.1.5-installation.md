@@ -11,6 +11,12 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc
 * Disable SELinux
 * NTP service running
 
+# Install Java
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-installing-open-jdk-using-cm.html
+
+> yum install java-1.8.0-openjdk-devel
+
 # Yum repository for Cloudera Manager
 
 > https://[username]:[password]@archive.cloudera.com/p/cm7/7.3.1/redhat7/yum/cloudera-manager.repo
