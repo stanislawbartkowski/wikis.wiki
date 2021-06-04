@@ -57,7 +57,7 @@ For instance, PostgreSQL a docker container.
 
 As a test, connect to PostgreSQL database from Clouder Manager host.
 
-> psql -h <postgres host> -U postgres<br>
+> psql -h \<postgres host\> -U postgres<br>
 ```
 Password for user postgres: 
 psql (13.3, server 13.1 (Debian 13.1-1.pgdg100+1))
@@ -71,7 +71,7 @@ Create database for Cloudera Manager.<br>
 > CREATE DATABASE scm OWNER scm ENCODING 'UTF8';<br>
 
 Verify that you can connect to database *scm* as user *scm* with admin authority.
-> psql -h broth1 -U scm scm
+> psql -h \<postgres host\> -U scm scm
 ```
 Password for user scm: 
 psql (13.3, server 13.1 (Debian 13.1-1.pgdg100+1))
