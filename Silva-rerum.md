@@ -19,6 +19,10 @@ export LANGUAGE=en_US.UTF-8
 export LC_COLLATE=C
 export LC_CTYPE=en_US.UTF-8
 ```
+# Timezone CE
+
+> timedatectl set-timezone Europe/Warsaw
+
 # PostgreSQL-13
 https://computingforgeeks.com/how-to-install-postgresql-13-on-centos-7/<br>
 
