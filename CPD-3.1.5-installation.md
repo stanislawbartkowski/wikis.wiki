@@ -29,3 +29,10 @@ enabled=1
 autorefresh=0
 type=rpm-md
 ```
+
+> yum repolist<br>
+```
+cloudera-manager Cloudera Manager 7.3.1   6
+```
+
+# Install Cloudera Manager 
