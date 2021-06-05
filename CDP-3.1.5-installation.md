@@ -107,7 +107,9 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc
 > systemctl start cloudera-scm-server<br>
 > systemctl enable cloudera-scm-server<br>
 <br>
+
 > tail -f /var/log/cloudera-scm-server/cloudera-scm-server.log
+
 
 ```
 ..................
