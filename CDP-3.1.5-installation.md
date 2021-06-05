@@ -187,5 +187,8 @@ Restart the Cloudera Manager Agent on all nodes.
 > ansible all -a "systemctl start cloudera-scm-agent"<br>
 > ansible all -a "systemctl enable cloudera-scm-agent"<br>
 
+# Several tips
 
+* Cannot modify RM UI network listening to. If RM hostname resolves to a private network, cannot access outside the private network.
+* Default credentials for KNOX UI : admin/admin-password
 
