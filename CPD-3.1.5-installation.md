@@ -82,3 +82,18 @@ scm=>
 > create table x (x int);<br>
 
 > drop table x;
+
+# Create and verify Cloudera Manager database access
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-syntax-scm-prepare-database.html
+
+> /opt/cloudera/cm/schema/scm_prepare_database.sh postgresql scm postgres secret -h \<postgres host\> -p 5432<br>
+```
+Enter database password: 
+JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.292.b10-1.el7_9.x86_64
+Verifying that we can write to /etc/cloudera-scm-server
+Creating SCM configuration file in /etc/cloudera-scm-server
+Executing:  /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.292.b10-1.el7_9.x86_64/bin/java -cp /usr/share/java/mysql-connector-java.jar:/usr/share/java/oracle-connector-java.jar:/usr/share/java/postgresql-connector-java.jar:/opt/cloudera/cm/schema/../lib/* com.cloudera.enterprise.dbutil.DbCommandExecutor /etc/cloudera-scm-server/db.properties com.cloudera.cmf.db.
+[                          main] DbCommandExecutor              INFO  Successfully connected to database.
+All done, your SCM database is configured correctly!
+```
