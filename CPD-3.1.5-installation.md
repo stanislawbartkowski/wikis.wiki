@@ -115,7 +115,7 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc
 ```
 # Launch Cloudera Manager
 
-http://\<Cloudera Manager host\>:7180/cmf/login
+http://\<Cloudera Manager host\>:7180
 
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-06-05%2002-10-31.png)
 
