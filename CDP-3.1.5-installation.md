@@ -151,4 +151,31 @@ Install packages required.
 > yum install cloudera-manager-agent cloudera-manager-daemons<br>
 > ansible all -m yum -a "name=cloudera-manager-agent,cloudera-manager-daemons"
 
+Modify the agent configuration file, enter the hostname of Cloudera Manager.
+
+> vi /etc/cloudera-scm-agent/config.ini
+```
+[General]
+# Hostname of the CM server.
+server_host=\<hostname\>
+
+# Port that the CM server is listening on.
+server_port=7182
+
+## It should not normally be necessary to modify these.
+# Port that the CM agent should listen on.
+# listening_port=9000
+
+```
+
+Distribute configuration file across the cluster.
+
+> ansible all -m copy -a "src=/etc/cloudera-scm-agent/config.ini dest=/etc/cloudera-scm-agent/config.ini"
+
+Restart the Cloudera Manager Agent on all nodes.
+
+> ansible all -a "systemctl start cloudera-scm-agent"<br>
+> ansible all -a "systemctl enable cloudera-scm-agent"<br>
+
+
 
