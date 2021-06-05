@@ -113,4 +113,10 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc
 2021-06-05 02:06:53,545 INFO WebServerImpl:com.cloudera.server.cmf.WebServerImpl: Started Jetty server.
 
 ```
+# Launch Cloudera Manager
 
+http://\<Cloudera Manager host/>:7180/cmf/login
+
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-06-05%2002-10-31.png)
+
+Default credentials: admin/admin
