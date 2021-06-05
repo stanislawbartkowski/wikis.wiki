@@ -125,4 +125,8 @@ Important: the first login will take some time because Cloudera Manager database
 
 # Install CDP cluster
 
-Follow wizard
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-setup-cluster-using-wizard.html
+
+Follow the GUI Wizard. The confusing part is setting up the parcel repository. Remove all of them leaving the one only and include your Cloudera credentials.
+
+![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-06-05%2010-55-23.png)
