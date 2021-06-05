@@ -135,3 +135,20 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc
 Follow the GUI Wizard. The confusing part is setting up the parcel repository. Remove all of them leaving the one only and include your Cloudera credentials.
 
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-06-05%2010-55-23.png)
+
+# Install Cloudera Manager Agents manually
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.6/installation/topics/cdpdc-manually-install-cm-agent-packages.html
+
+Cloudera Manager Agents can be installed manually particularly if Installation Wizard is blocked on "Agent installation" page. The Agent should be installed on every host in the cluster.
+
+Copy  */etc/yum.repos.d/cloudera-manager.repo* to all nodes.
+
+> ansible all -m copy -a "src=/etc/yum.repos.d/cloudera-manager.repo dest=/etc/yum.repos.d/cloudera-manager.repo"
+
+Install packages required.
+
+> yum install cloudera-manager-agent cloudera-manager-daemons<br>
+> ansible all -m yum -a "name=cloudera-manager-agent,cloudera-manager-daemons"
+
+
