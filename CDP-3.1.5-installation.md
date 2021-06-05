@@ -1,8 +1,8 @@
-# Steps to install CPD 3.1.5
+# Steps to install CDP 3.1.5
 
 # Prerequisities
 
-CPD repositories are protected. Before starting the installation, prepare you authorized credentials: user/password
+CDP repositories are protected. Before starting the installation, prepare you authorized credentials: user/password
 
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-before-you-install.html
 
@@ -120,3 +120,5 @@ http://\<Cloudera Manager host\>:7180
 ![](https://github.com/stanislawbartkowski/wikis/blob/master/img/Zrzut%20ekranu%20z%202021-06-05%2002-10-31.png)
 
 Default credentials: admin/admin
+
+Important: the first login will take some time because Cloudera Manager database schema is created.
