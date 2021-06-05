@@ -122,3 +122,7 @@ http://\<Cloudera Manager host\>:7180
 Default credentials: admin/admin
 
 Important: the first login will take some time because Cloudera Manager database schema is created.
+
+# Install CDP cluster
+
+Follow wizard
