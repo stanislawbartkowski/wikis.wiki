@@ -2,7 +2,7 @@
 
 # Prerequisities
 
-CDP repositories are protected. Before starting the installation, prepare you authorized credentials: user/password
+CDP repositories are protected. Before starting the installation, prepare your authorized credentials: user/password
 
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-before-you-install.html
 
@@ -190,5 +190,5 @@ Restart the Cloudera Manager Agent on all nodes.
 # Several tips
 
 * Cannot modify RM UI network listening to. If RM hostname resolves to a private network, cannot access outside the private network.
-* Default credentials for KNOX UI : admin/admin-password
+* To enter Knox Admin UI you need to provide the local Linux user credentials where Knox Gateway is deployed.
 
