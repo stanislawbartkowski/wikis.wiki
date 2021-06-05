@@ -97,3 +97,20 @@ Executing:  /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.292.b10-1.el7_9.x86_64/bin/jav
 [                          main] DbCommandExecutor              INFO  Successfully connected to database.
 All done, your SCM database is configured correctly!
 ```
+# Start Cloudera Manager
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-install-runtime-other-software.html
+
+> systemctl start cloudera-scm-server<br>
+> systemctl enable cloudera-scm-server<br>
+<br>
+> tail -f /var/log/cloudera-scm-server/cloudera-scm-server.log
+
+```
+..................
+2021-06-05 02:06:53,544 INFO WebServerImpl:org.eclipse.jetty.server.AbstractConnector: Started ServerConnector@1cff36ae{HTTP/1.1,[http/1.1]}{0.0.0.0:7180}
+2021-06-05 02:06:53,545 INFO WebServerImpl:org.eclipse.jetty.server.Server: Started @102983ms
+2021-06-05 02:06:53,545 INFO WebServerImpl:com.cloudera.server.cmf.WebServerImpl: Started Jetty server.
+
+```
+
