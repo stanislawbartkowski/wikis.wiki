@@ -86,6 +86,16 @@ scm=>
 
 > drop table x;
 
+# Other databases
+
+> CREATE ROLE rman  LOGIN PASSWORD 'secret';<br>
+> CREATE DATABASE rman OWNER rman ENCODING 'UTF8';<br>
+
+
+> CREATE ROLE hive  LOGIN PASSWORD 'secret';<br>
+> CREATE DATABASE metastore OWNER  hive  ENCODING 'UTF8';<br>
+
+
 # Create and verify Cloudera Manager database access
 
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-syntax-scm-prepare-database.html
