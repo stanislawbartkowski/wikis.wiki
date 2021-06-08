@@ -24,7 +24,7 @@ Make sure that the change takes effect.<br>
 > hdfs groups uhdfs<br>
 
 Run a simple test to verify (use *su - uhdfs*, not *sudo -u uhdfs*)
-> su - uhdfs sh -c "hdfs dfs -mkdir /test"
+> su - uhdfs sh -c "hdfs dfs -mkdir /test"<br>
 > su - uhdfs sh -c "hdfs dfs -rmdir /test"
 
 # BigSQL yum repository
