@@ -31,6 +31,14 @@ Run a simple test to verify (use *su - uhdfs*, not *sudo -u uhdfs*)
 * HDFS Gateway role is installed on IBM BigSQL Head node
 * Passwordless connection exists between Head node and all IBM BigSQL Worker nodes.
 
+Install Cloudera Manager Python client.
+
+https://www.ibm.com/docs/en/db2-big-sql/7.1?topic=sql-installing-cloudera-manager-python-client
+
+> curl https://bootstrap.pypa.io/pip/3.4/get-pip.py -o get-pip.py<br>
+> python get-pip.py<br>
+> python /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/python/setup_cloudera_api.py<br>
+
 # BigSQL yum repository
 
 Execute it on the future BigSQL Head node.<br>
