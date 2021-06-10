@@ -240,4 +240,5 @@ Columns<br>
 | Good | 100% | > 800 MB | < 20 ms
 | (notebook, P50,SSD) | 95-100% | 707630 (700 MB)<br>803840 (800MB)<br>979970.50 (970MB)  | 228ms<br>242ms<br>236ms
 | (notebook, HDDisk) | 95-100% | 120090 (120 MB)<br>123760 (123MB)<br>121985 (121MB) | 458ms<br>453ms |
-| (notebook, USDB disk) | 100% | 4559 (45MB)<br>30830 (20MB)<br>42951 (42MB) | 509ms<br>573ms<br>615ms
+| (notebook, USDB disk) | 100% | 4559 (45MB)<br>30830 (20MB)<br>42951 (42MB) | 509ms<br>573ms<br>615ms |
+( (notebook, SDD, thinkde) | 95-100% | 390975 (390MB)<br>401805 (401MB)<br>394446 (394MB) | 133.05<br>135.62<br>128.24
