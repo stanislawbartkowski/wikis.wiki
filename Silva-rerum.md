@@ -220,3 +220,23 @@ http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 
 # Docker PostgreSQL
 >  docker run --name postgres -e POSTGRES_PASSWORD=secret --restart=always -p 5432:5432 -d postgres
+
+# Disp performance
+
+The first terminal:<br>
+> dd if=/dev/zero of=testfile bs=1G count=10 oflag=direct,dsync<br>
+
+The second terminal:<br>
+
+> iostat -xyz 1<br>
+
+Columns<br>
+* util : 100%
+* wkB/s: good - at least 800MB/s
+* w_wait: write latency  - at least <20ms
+
+| Machine descr | util% | wkB/s | w_wait (latency)
+| ---- | ---- | ---- | ---- |
+| Good | 100% | > 800 MB | < 20 ms
+| (notebook, P50,SSD) | 95-100% | 707630 (700 MB)<br>803840 (800MB)<br>979970.50 (970MB)  | 228ms<br>242ms<236ms
+
