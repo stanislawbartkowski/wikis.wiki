@@ -63,7 +63,7 @@ pimiento4.fyre.ibm.com
 
 # Run pre-checker and installer
 
-> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-precheck <br>
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-precheck  -hostList /tmp/bigsqlHostList <br>
 > /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-install<br>
 
 Health-check when completed.<br>
