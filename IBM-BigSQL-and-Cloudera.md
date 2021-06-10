@@ -30,6 +30,7 @@ Run a simple test to verify (use *su - uhdfs*, not *sudo -u uhdfs*)
 # BigSQL yum repository
 
 Execute it on the future BigSQL Head node.<br>
+Make sure that HDFS Gateway role is installed on BigSQL Head node.
 
 https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.doc/doc/hdp_valaddinst.html
 
