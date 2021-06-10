@@ -46,7 +46,7 @@ gpgcheck=0
 
 As a minimum:<br>
 
-> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-config -set "HDFS_USER=uhdfs"
+> /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-config -set "HDFS_USER=uhdfs"<br>
 > /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/bigsql-config -set "CM_HOST=\<Cloudera Manager hostname\>"
 
 Prepare list of BigSQL hostnames. The Head Node hostname should be the first on the list.<br>
