@@ -27,10 +27,13 @@ Run a simple test to verify (use *su - uhdfs*, not *sudo -u uhdfs*)
 > su - uhdfs sh -c "hdfs dfs -mkdir /test"<br>
 > su - uhdfs sh -c "hdfs dfs -rmdir /test"
 
+# Prerequisites
+* HDFS Gateway role is installed on IBM BigSQL Head node
+* Passwordless connection exists between Head node and all IBM BigSQL Worker nodes.
+
 # BigSQL yum repository
 
 Execute it on the future BigSQL Head node.<br>
-Make sure that HDFS Gateway role is installed on BigSQL Head node.
 
 https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.doc/doc/hdp_valaddinst.html
 
