@@ -242,3 +242,4 @@ Columns<br>
 | (notebook, HDDisk) | 95-100% | 120090 (120 MB)<br>123760 (123MB)<br>121985 (121MB) | 458ms<br>453ms |
 | (notebook, USDB disk) | 100% | 4559 (45MB)<br>30830 (20MB)<br>42951 (42MB) | 509ms<br>573ms<br>615ms |
 ( (notebook, SDD, thinkde) | 95-100% | 390975 (390MB)<br>401805 (401MB)<br>394446 (394MB) | 133.05<br>135.62<br>128.24
+| (ZLinux, VM) | 82% | 751460 (751MB)<br>774187 (774 MB) | 235.77ms<br>240.12ms<br>237mw
