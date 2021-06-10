@@ -29,6 +29,8 @@ Run a simple test to verify (use *su - uhdfs*, not *sudo -u uhdfs*)
 
 # BigSQL yum repository
 
+Execute it on the future BigSQL Head node.<br>
+
 https://www.ibm.com/support/knowledgecenter/SSCRJT_7.1.0/com.ibm.swg.im.bigsql.doc/doc/hdp_valaddinst.html
 
 If the off-line installation is configured, modify IBM BigSQL internal repo definition. During the installation, this repo overwrites */etc/yum.repos.d* IBM BigSQL repository.
