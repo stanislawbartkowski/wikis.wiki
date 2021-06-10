@@ -238,5 +238,5 @@ Columns<br>
 | Machine descr | util% | wkB/s | w_wait (latency)
 | ---- | ---- | ---- | ---- |
 | Good | 100% | > 800 MB | < 20 ms
-| (notebook, P50,SSD) | 95-100% | 707630 (700 MB)<br>803840 (800MB)<br>979970.50 (970MB)  | 228ms<br>242ms<236ms
+| (notebook, P50,SSD) | 95-100% | 707630 (700 MB)<br>803840 (800MB)<br>979970.50 (970MB)  | 228ms<br>242ms<br>236ms
 
