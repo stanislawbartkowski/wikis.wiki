@@ -246,7 +246,8 @@ Columns<br>
 
 # HAProxy to give access to WebHDFS listening on a private network
 
-Hadoop cluster (Cloudera) is installed on private network (10.x.x.x). NameNode (and WebHDFS) is listening on this private network and the client application cannot access it. One method to sort this problem is Knox Gateway and it is recommended method because it gives more control over who and how the client can access Hadoop services.<br>
+Hadoop cluster (Cloudera) is installed on private network (10.x.x.x). NameNode (and WebHDFS) is listening on this private network and the client application cannot access it. One method to sort this problem is Knox Gateway and it is a recommended method because it gives more control over who and how the client can access Hadoop services.<br>
+
 The quick method is to use HAProxy Load Balancer on the edge node.<br>
 
 Install HAProxy
@@ -254,7 +255,7 @@ Install HAProxy
 > yum enable haproxy<br>
 > yum start haproxy<br>
 
-Collect necessary information.<br>
+Collect necessary informations<br>
 * NameNode private IP address: 10.11.17.12
 * WebHDFS port number: 9870
 * Public address of edge HAProxy node: 9.30.181.152
