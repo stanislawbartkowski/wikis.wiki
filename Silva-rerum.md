@@ -296,7 +296,7 @@ backend webhdfs-tcp
 ```
 > systemctl reload haproxy<br>
 
-Test again using public address.<br>
+Test again using a public address.<br>
 
 > nc -zv 9.30.181.152 9870<br>
 > curl -i -k --negotiate -u : -X GET http://9.30.181.152:9870/webhdfs/v1/tmp/?op=LISTSTATUS<br>
