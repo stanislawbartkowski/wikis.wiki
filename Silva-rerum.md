@@ -221,7 +221,7 @@ http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 # Docker PostgreSQL
 >  docker run --name postgres -e POSTGRES_PASSWORD=secret --restart=always -p 5432:5432 -d postgres
 
-# Disp performance
+# Disk performance
 
 The first terminal:<br>
 > dd if=/dev/zero of=testfile bs=1G count=10 oflag=direct,dsync<br>
@@ -243,3 +243,60 @@ Columns<br>
 | (notebook, USDB disk) | 100% | 4559 (45MB)<br>30830 (20MB)<br>42951 (42MB) | 509ms<br>573ms<br>615ms |
 ( (notebook, SDD, thinkde) | 95-100% | 390975 (390MB)<br>401805 (401MB)<br>394446 (394MB) | 133.05<br>135.62<br>128.24
 | (ZLinux, VM) | 82% | 751460 (751MB)<br>774187 (774 MB) | 235.77ms<br>240.12ms<br>237ms
+
+# HAProxy to give access to WebHDFS listening on a private network
+
+Hadoop cluster (Cloudera) is installed on private network (10.x.x.x). NameNode (and WebHDFS) is listening on this private network and the client application cannot access it. One method to sort this problem is Knox Gateway and it is recommended method because it gives more control over who and how the client can access Hadoop services.<br>
+The quick method is to use HAProxy Load Balancer on the edge node.<br>
+
+Install HAProxy
+> yum install haproxy<br>
+> yum enable haproxy<br>
+> yum start haproxy<br>
+
+Collect necessary information.<br>
+* NameNode private IP address: 10.11.17.12
+* WebHDFS port number: 9870
+* Public address of edge HAProxy node: 9.30.181.152
+
+Verify that WebHDFS is responding from the edge node.<br>
+
+> nc -zv 10.11.17.12 9870<br>
+> curl -i -k --negotiate -u : -X GET http://10.11.17.12:9870/webhdfs/v1/tmp/?op=LISTSTATUS
+```
+...
+{"FileStatuses":{"FileStatus":[
+{"accessTime":0,"blockSize":0,"childrenNum":0,"fileId":16387,"group":"supergroup","length":0,"modificationTime":1623492327183,"owner":"hdfs","pathSuffix":".cloudera_health_monitoring_canary_files","permission":"0","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16560,"group":"supergroup","length":0,"modificationTime":1622918018491,"owner":"yarn","pathSuffix":"hadoop-yarn","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"aclBit":true,"blockSize":0,"childrenNum":3,"fileId":16451,"group":"supergroup","length":0,"modificationTime":1623341949547,"owner":"hive","pathSuffix":"hive","permission":"773","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
+{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16539,"group":"hadoop","length":0,"modificationTime":1623343994607,"owner":"mapred","pathSuffix":"logs","permission":"1777","replication":0,"storagePolicy":0,"type":"DIRECTORY"}
+]}}
+
+```
+
+Reconfigure HAProxy.
+> vi /etc/haproxy/haproxy.cfg <br>
+```
+..........
+#-----------------------------------------------
+# access to webhdfs on private network
+#-----------------------------------------------
+
+frontend webhdfs-tcp
+        bind 9.30.181.152:9870
+        default_backend webhdfs-tcp
+        mode tcp
+        option tcplog
+
+backend webhdfs-tcp
+        balance source
+        mode tcp
+        server inimical1.fyre.ibm.com 10.11.17.12:9870 check
+
+```
+> systemctl reload haproxy<br>
+
+Test again using public address.<br>
+
+> nc -zv 9.30.181.152 9870<br>
+> curl -i -k --negotiate -u : -X GET http://9.30.181.152:9870/webhdfs/v1/tmp/?op=LISTSTATUS<br>
