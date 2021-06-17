@@ -244,8 +244,9 @@ Columns<br>
 ( (notebook, SDD, thinkde) | 95-100% | 390975 (390MB)<br>401805 (401MB)<br>394446 (394MB) | 133.05<br>135.62<br>128.24
 | (ZLinux, VM) | 82% | 751460 (751MB)<br>774187 (774 MB) | 235.77ms<br>240.12ms<br>237ms
 | OpenShift, ephemeral | 44-51% | 870430.30(870 MB)<br>887725.30(887MB)<br>1178368.70(1178MB) | 42.08ms<br>39.78ms<br>37.47ms
-| OpenShift, rook-ceph-block +| 99.70%<br>94.20%<br>69.70% | 188380.00(188MB)<br>184448.00(184MB)<br>168584.00(168 MB) | 933.08<br>597.15<br>722.00
-
+| OpenShift, rook-ceph-block +| 99.70%<br>94.20%<br>69.70%<br>89.10 | 188380.00(188MB)<br>184448.00(184MB)<br>168584.00(168 MB) | 
+933.08<br>597.15<br>722.00
+| OpenShift, rook-cephfs | 90.24%<br>88.86%<br>89.10% | 44639.00 (44MB)<br>210544.00(210MB)<br>43259.80(43MB) | 8.09ms<br>14.03ms<br>9.55ms
 # HAProxy to give access to WebHDFS listening on a private network
 
 Hadoop cluster (Cloudera) is installed on private network (10.x.x.x). NameNode (and WebHDFS) is listening on this private network and the client application cannot access it. One method to sort this problem is Knox Gateway and it is a recommended method because it gives more control over who and how the client can access Hadoop services.<br>
