@@ -303,3 +303,37 @@ Test again using a public address.<br>
 
 > nc -zv 9.30.181.152 9870<br>
 > curl -i -k --negotiate -u : -X GET http://9.30.181.152:9870/webhdfs/v1/tmp/?op=LISTSTATUS<br>
+
+# Minio client
+
+https://github.com/minio/mc<br>
+https://docs.min.io/docs/minio-client-complete-guide.html
+
+Install the minion client on RedHat/CentOS<br>
+
+> wget https://dl.min.io/client/mc/release/linux-amd64/mc<br>
+> chmod +x mc<br>
+> mc --help<br>
+
+Prepare access information.
+| Information | Sample value
+| ---- | ----- |
+| S3 like endpoint | sbstoraga.obj.fyre.ibm.com
+| Access Key | KEY24mABCwio
+| Secret | 67wAGqFfQS5axyi
+
+Create alias
+> mc alias set mymc http://sbstoraga.obj.fyre.ibm.com KEY24mABCwio 67wAGqFfQS5axyi<br>
+
+List aliases
+> mc alias list<br>
+
+Create directory
+> mc mb mymc/hello<br>
+
+List directories
+> mc ls mymc
+```
+[2021-06-17 15:18:28 CEST]     0B hello/
+
+```
