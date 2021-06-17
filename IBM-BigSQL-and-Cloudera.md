@@ -119,8 +119,8 @@ On BigSQL Head node.<br>
 
 > cd /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/<br>
 
-Review configuration, you can stay with default values.<br>
-> config/ucconfig.ini<br>
+Review configuration parameteres, you can stay with default values.<br>
+> vi config/ucconfig.ini<br>
 
 Install.<br>
 >./uc-install 
