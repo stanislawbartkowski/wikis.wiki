@@ -244,6 +244,7 @@ Columns<br>
 ( (notebook, SDD, thinkde) | 95-100% | 390975 (390MB)<br>401805 (401MB)<br>394446 (394MB) | 133.05<br>135.62<br>128.24
 | (ZLinux, VM) | 82% | 751460 (751MB)<br>774187 (774 MB) | 235.77ms<br>240.12ms<br>237ms
 | OpenShift, ephemeral | 44-51% | 870430.30(870 MB)<br>887725.30(887MB)<br>1178368.70(1178MB) | 42.08ms<br>39.78ms<br>37.47ms
+| OpenShift, rook-ceph-block | 64-99% | 168584.00(168MB)<br>184448.00(184MB)<br>245644.00(245 MB) | 896ms<br>597.15ms<br>933.08ms
 
 # HAProxy to give access to WebHDFS listening on a private network
 
