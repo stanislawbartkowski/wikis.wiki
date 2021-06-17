@@ -108,3 +108,19 @@ In Active Directory/Kerberos create *uhbase* account.<br>
 > hbase shell<br>
 > grant 'bigsql', 'RWXCA'<br>
 
+# IBM BigSQL console
+
+https://www.ibm.com/docs/en/db2-big-sql/7.1?topic=installing-optional-db2-big-sql-console
+
+Do not install BigSQL Console from Cloudera Manager although the option is available. 
+
+Command-line installation is simple and straightforward.<br>
+On BigSQL Head node.<br>
+
+> cd /usr/ibmpacks/IBM-Big_SQL/7.1.0.0/bigsql-cli/<br>
+
+Review configuration, you can stay with default values.<br>
+> config/ucconfig.ini<br>
+
+Install.<br>
+>./uc-install 
