@@ -246,7 +246,7 @@ Columns<br>
 | OpenShift, ephemeral | 44-51% | 870430.30(870 MB)<br>887725.30(887MB)<br>1178368.70(1178MB) | 42.08ms<br>39.78ms<br>37.47ms
 | OpenShift, rook-ceph-block +| 99.70%<br>94.20%<br>69.70%<br>89.10 | 188380.00(188MB)<br>184448.00(184MB)<br>168584.00(168 MB) | 933.08<br>597.15<br>722.00
 | OpenShift, rook-cephfs + | 90.24%<br>88.86%<br>89.10% | 44639.00 (44MB)<br>210544.00(210MB)<br>43259.80(43MB) | 8.09ms<br>14.03ms<br>9.55ms
-| OpenShift, nfs + | 2.10%<br>1.24%<br>1.94% | 177.00 (0.177MB)|210.30(0.210MB)<br>213.60 | 1.81ms<br>0.93ms<br>0.53ms<br>
+| OpenShift, nfs + | 2.10%<br>1.24%<br>1.94% | 177.00 (0.177MB)<br>210.30(0.210MB)<br>213.60(0.213MB) | 1.81ms<br>0.93ms<br>0.53ms<br>
 
 # HAProxy to give access to WebHDFS listening on a private network
 
