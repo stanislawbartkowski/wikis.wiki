@@ -235,7 +235,7 @@ Columns<br>
 * wkB/s: good - at least 800MB/s
 * w_wait: write latency  - at least <20ms
 
-| Machine descr | util% | wkB/s | w_wait (latency)
+| Machine descr | util% | wkB/s | w_await (latency)
 | ---- | ---- | ---- | ---- |
 | Good | 100% | > 800 MB | < 20 ms
 | (notebook, P50,SSD) | 95-100% | 707630 (700 MB)<br>803840 (800MB)<br>979970.50 (970MB)  | 228ms<br>242ms<br>236ms
@@ -243,6 +243,7 @@ Columns<br>
 | (notebook, USDB disk) | 100% | 4559 (45MB)<br>30830 (20MB)<br>42951 (42MB) | 509ms<br>573ms<br>615ms |
 ( (notebook, SDD, thinkde) | 95-100% | 390975 (390MB)<br>401805 (401MB)<br>394446 (394MB) | 133.05<br>135.62<br>128.24
 | (ZLinux, VM) | 82% | 751460 (751MB)<br>774187 (774 MB) | 235.77ms<br>240.12ms<br>237ms
+| OpenShift, ephemeral | 44-51% | 870430.30(870 MB)<br>887725.30(887MB)<br>1178368.70(1178MB) | 42.08ms<br>39.78ms<br>37.47ms
 
 # HAProxy to give access to WebHDFS listening on a private network
 
