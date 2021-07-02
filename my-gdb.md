@@ -1,0 +1,12 @@
+| Command | Description | Example
+| ------ | ------ | ------ |
+| gdb - pid | Attach to running exec | pid - 28456
+| dir <\directory\> | Add directory to source path | dir /usr/src/proc
+| show directories | List current source directories |
+| bt | Show current running stack |
+| b | Set breakpoint at current location |
+| b \<source\>:\<line number\> | Set breakpoint at current position in the source file | b load.cpp:28
+| s | Step into |
+| n | Next instruction without stepping into |
+| finish | Return from current function
+| list | Current source file
