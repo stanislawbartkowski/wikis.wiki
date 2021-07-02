@@ -1,7 +1,7 @@
 | Command | Description | Example
 | ------ | ------ | ------ |
 | gdb - pid | Attach to running exec | pid - 28456
-| dir <\directory\> | Add directory to source path | dir /usr/src/proc
+| dir <directory\> | Add directory to source path | dir /usr/src/proc
 | show directories | List current source directories |
 | bt | Show current running stack |
 | b | Set breakpoint at current location |
