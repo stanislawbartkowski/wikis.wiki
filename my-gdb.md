@@ -10,3 +10,4 @@
 | n | Next instruction without stepping into |
 | finish | Return from current function
 | list | Current source file
+| p \<variable\> | Print the content of the variable | print i
