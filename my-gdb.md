@@ -10,4 +10,5 @@
 | n | Next instruction without stepping into |
 | finish | Return from current function
 | list | Current source file
-| p \<variable\> | Print the content of the variable | print i
+| p \<variable\> | Print the content of the variable | print I
+| f | Current position in the code
