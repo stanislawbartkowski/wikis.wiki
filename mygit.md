@@ -12,6 +12,5 @@
 | ---- | ---- | ----- |
 | git branch | Current branch |
 | git branch -a | All branches |
-| git branch /branch name/ | Make /branch name/ current
-| git -b branch /branch name/ | Create a new branch locally
+| git checkout /branch/ | git checkout 299
 | git branch -D /branch name/ | Delete local branch
