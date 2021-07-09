@@ -12,5 +12,5 @@
 | ---- | ---- | ----- |
 | git branch | Current branch |
 | git branch -a | All branches |
-| git checkout /branch/ | git checkout 299
+| git checkout /branch/ | Switch to another branch | git checkout 299
 | git branch -D /branch name/ | Delete local branch
