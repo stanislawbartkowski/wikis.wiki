@@ -124,3 +124,23 @@ Review configuration parameteres, you can stay with default values.<br>
 
 Install.<br>
 >./uc-install 
+
+# Configuration
+
+## The memory allocated to BigSQL
+
+https://www.ibm.com/docs/en/db2-big-sql/7.1?topic=server-configuring-db2-big-sql
+
+The default is 25%. It can be not enough for more resource-demanding queries or a limited environment.
+
+> bigsql-config -set "BIGSQL_MEM_PERCENT=50"
+
+After increasing it, the memory allocated for YARN workload should be reduced accordingly.
+
+## Hive Metastore
+
+Verify the memory allocated to Hive Metastore. If it is too small, the Hive Metastore will fail and BigSQL will not be able to operate.<br>
+<br>
+Go to Home > Hive > Configuration > Hive Metastore > Resource Management -> hive_metastore_java_heapsize
+<br>
+Increase to at least 0.5 GB if less.
