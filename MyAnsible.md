@@ -47,7 +47,7 @@ velarize1
 | ansible all -m user -a "name=\<user name\>" | Add new user | ansible all -m user -a "name=uhdfs"
 | ansible all -m user -a "name=\<user name\> state=absent" | Delete user | ansible all -m user -a "name=uhdfs state=absent"
 | ansible all -m yum -a "name=\<package name \>" | Yum install | ansible all -m yum -a "name=git"
-
+| ansible all -m yum -a "name='*' state=latest" | yum -y update
 # Useful
 
 > ansible all -a "timedatectl set-timezone Europe/Warsaw"<br>
