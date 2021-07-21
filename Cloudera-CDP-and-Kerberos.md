@@ -16,7 +16,7 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.3/security-kerberos-authent
 
 After Kerberization, it is not possible to run privileged HDFS commands: *sudo -u hdfs  ...*. The solution is to define alternative HDFS superuser group and create equivalent Kerberos account. <br>
 
-Assume *hdfsadmin* group and *udfs* HDFS superuser account.<br>
+Assume *hdfsadmin* group and *udfs* a new HDFS superuser account.<br>
 
 Cloudera Console->Cluster->HDFS->Configuration->Security->Superuser Group<br>
 Enter: *hdfsadmin* and restart all services impacted.<br>
