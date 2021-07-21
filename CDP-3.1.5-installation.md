@@ -15,16 +15,64 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc
 
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-installing-open-jdk-using-cm.html
 
-> yum install java-1.8.0-openjdk-devel
+> yum install java-1.8.0-openjdk-devel<br>
+> yum install java-1.11.0-openjdk-devel<br>
 
 Ansible command
 > ansible all -m yum -a "name=java-1.8.0-openjdk-devel"
+
+# Repository
+
+Use public repository or private repository.
+
+https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-setting-up-web-server.html
+
+The repository directory structure should look like:<br>
+```
+./cm7
+./cm7/7.2.4
+./cm7/7.2.4/redhat7
+./cm7/7.2.4/redhat7/yum
+./cm7/7.2.4/redhat7/yum/repodata
+./cm7/7.2.4/redhat7/yum/repodata/72bf7c59d10240ee6faf8046ed7a51551063ad152e51191e8b438b5d3e5b17de-other.sqlite.bz2
+./cm7/7.2.4/redhat7/yum/repodata/repomd.xml.asc
+./cm7/7.2.4/redhat7/yum/repodata/46bf3ce3bc78a99301e4c3ff618df1f98a56685970aead80fed58822f03f80d1-filelists.sqlite.bz2
+./cm7/7.2.4/redhat7/yum/repodata/7965d336ea8a9b7e7fced02e016739e6e5455ee6ea44add30e78674a63513eef-other.xml.gz
+./cm7/7.2.4/redhat7/yum/repodata/837d4cdd49971be5cc95d2fc56080cd3ea5d98f0df2257e2efa6309772eeeeea-filelists.xml.gz
+./cm7/7.2.4/redhat7/yum/repodata/99f5ce18c47a77fcc0b6f1ac424c56c92fe3ecea930b5a1bb410de4a35fa33c0-primary.xml.gz
+./cm7/7.2.4/redhat7/yum/repodata/repomd.xml.key
+./cm7/7.2.4/redhat7/yum/repodata/cdb631a1f9badc65d5e67c1a6b05a666ebd9ed787cdf904ad91bb0f05c16f83b-primary.sqlite.bz2
+./cm7/7.2.4/redhat7/yum/repodata/repomd.xml
+./cm7/7.2.4/redhat7/yum/cloudera-manager.repo
+./cm7/7.2.4/redhat7/yum/RPM-GPG-KEY-cloudera
+./cm7/7.2.4/redhat7/yum/cloudera-manager-installer.bin
+./cm7/7.2.4/redhat7/yum/RPMS
+./cm7/7.2.4/redhat7/yum/RPMS/x86_64
+./cm7/7.2.4/redhat7/yum/RPMS/x86_64/cloudera-manager-agent-7.2.4-7594142.el7.x86_64.rpm
+./cm7/7.2.4/redhat7/yum/RPMS/x86_64/cloudera-manager-server-db-2-7.2.4-7594142.el7.x86_64.rpm
+./cm7/7.2.4/redhat7/yum/RPMS/x86_64/cloudera-manager-daemons-7.2.4-7594142.el7.x86_64.rpm
+./cm7/7.2.4/redhat7/yum/RPMS/x86_64/cloudera-manager-server-7.2.4-7594142.el7.x86_64.rpm
+./cm7/7.2.4/redhat7/yum/RPMS/x86_64/openjdk8-8.0+232_9-cloudera.x86_64.rpm
+./cm7/7.2.4/redhat7/yum/RPMS/x86_64/enterprise-debuginfo-7.2.4-7594142.el7.x86_64.rpm
+./cm7/7.2.4/redhat7/yum/RPMS/noarch
+./cm7/7.2.4/redhat7/yum/allkeys.asc
+./cm7/7.2.4/redhat7/yum/SRPMS
+./cdh7
+./cdh7/7.1.5.0
+./cdh7/7.1.5.0/parcels
+./cdh7/7.1.5.0/parcels/CDH-7.1.5-1.cdh7.1.5.p0.7431829-el7.parcel
+./cdh7/7.1.5.0/parcels/manifest.json
+./cdh7/7.1.5.0/parcels/CDH-7.1.5-1.cdh7.1.5.p0.7431829-el7.parcel.sha1
+./cdh7/7.1.5.0/parcels/CDH-7.1.5-1.cdh7.1.5.p0.7431829-el7.parcel.sha256
+
+```
+
 
 # Yum repository for Cloudera Manager
 
 > https://[username]:[password]@archive.cloudera.com/p/cm7/7.3.1/redhat7/yum/cloudera-manager.repo
 
-Add credentials to downloaded *cloudera-manager.repo*
+The public repository is behind the paywall, add credentials to downloaded *cloudera-manager.repo*
 
 ```
 [cloudera-manager]
@@ -71,6 +119,7 @@ postgres=#
 
 Create database for Cloudera Manager.<br>
 > CREATE ROLE scm LOGIN PASSWORD 'secret';<br>
+> ALTER ROLE scm  WITH LOGIN;<br>
 > CREATE DATABASE scm OWNER scm ENCODING 'UTF8';<br>
 
 Verify that you can connect to database *scm* as user *scm* with admin authority.
@@ -100,7 +149,7 @@ scm=>
 
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc-syntax-scm-prepare-database.html
 
-> /opt/cloudera/cm/schema/scm_prepare_database.sh postgresql scm postgres secret -h \<postgres host\> -p 5432<br>
+> /opt/cloudera/cm/schema/scm_prepare_database.sh postgresql scm scm secret -h \<postgres host\> <br>
 ```
 Enter database password: 
 JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.292.b10-1.el7_9.x86_64
