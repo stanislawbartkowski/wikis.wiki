@@ -199,7 +199,7 @@ Follow the GUI Wizard. The confusing part is setting up the parcel repository. R
 
 https://docs.cloudera.com/cdp-private-cloud-base/7.1.6/installation/topics/cdpdc-manually-install-cm-agent-packages.html
 
-Cloudera Manager Agents can be installed manually particularly if Installation Wizard is blocked on "Agent installation" page. The Agent should be installed on every host in the cluster.
+Cloudera Manager Agents can be installed manually particularly if Installation Wizard is blocked on "Install Agents" page. The Agent should be installed on every host in the cluster.
 
 Copy  */etc/yum.repos.d/cloudera-manager.repo* to all nodes.
 
