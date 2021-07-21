@@ -52,6 +52,7 @@ velarize1
 
 > ansible all -a "timedatectl set-timezone Europe/Warsaw"<br>
 > ansible all -m yum -a "name=mlocate"<br>
+> ansible all -m yum -a "name=java-11-openjdk-devel"<br>
 
 # Playbook
 
