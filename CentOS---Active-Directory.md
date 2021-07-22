@@ -20,6 +20,8 @@ Line in /etc/hosts
 ## Install client software
 
 > yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients -y<br>
+
+
 > ansible all -m yum -a "name=sssd,realmd,oddjob,oddjob-mkhomedir,adcli,samba-common,samba-common-tools,krb5-workstation,openldap-clients"<br>
 
 ## Check that AD Domain is visible
