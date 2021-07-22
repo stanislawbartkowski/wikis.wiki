@@ -142,8 +142,8 @@ scm=>
 
 
 > CREATE ROLE hive  LOGIN PASSWORD 'secret';<br>
+> ALTER ROLE hive  WITH LOGIN;<br>
 > CREATE DATABASE metastore OWNER  hive  ENCODING 'UTF8';<br>
-
 
 # Create and verify Cloudera Manager database access
 
