@@ -43,14 +43,19 @@ Run a simple test.<br>
 
 If *krb5.conf* is not managed by Cloudera, make sure that */etc/krb5.conf* are properly configured.
 
-Realm section contains hostnames or IP addresses for KDC and ADMIN servers. <br>
+The realm section contains hostnames or IP addresses for KDC and ADMIN servers. Important: make sure that this section is not empty. <br>
 
+INCORRECT
 ```
 FYRE.NET = {
+ }
 
+```
+CORRECT:
+```
+FYRE.NET = {
         kdc = verse1.fyre.ibm.com
         admin_server = verse1.fyre.ibm.com
-
  }
 
 ```
