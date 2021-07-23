@@ -10,6 +10,7 @@ https://docs.cloudera.com/cdp-private-cloud-base/7.1.5/installation/topics/cdpdc
 * Disable firewall
 * Disable SELinux
 * NTP service running
+* Reduce swappiness
 
 # Install Java
 
