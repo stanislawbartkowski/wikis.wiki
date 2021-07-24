@@ -242,4 +242,5 @@ Restart the Cloudera Manager Agent on all nodes.
 * Cannot modify RM UI network listening to. If RM hostname resolves to a private network, cannot access outside the private network.
 * To enter Knox Admin UI you need to provide the local Linux user credentials where Knox Gateway is deployed.
 * To install Hive. Install: TEZ, Hive Metastore (not Hive2), Hive on Tez
-* Set up Kerbers and Ranger at the very beginning of the installation.
+* Set up Kerberos and Ranger at the very beginning of the installation.
+* Increase memory for HBase Master - default is 50M which cause OutOfMemory failure.
