@@ -240,7 +240,7 @@ Restart the Cloudera Manager Agent on all nodes.
 # Several tips
 
 * Cannot modify RM UI network listening to. If RM hostname resolves to a private network, cannot access outside the private network.
-* To enter Knox Admin UI you need to provide the local Linux user credentials where Knox Gateway is deployed.
+* To enter Knox Admin UI use local Linux user credentials where Knox Gateway is deployed.
 * To install Hive. Install: TEZ, Hive Metastore (not Hive2), Hive on Tez
 * Set up Kerberos and Ranger at the very beginning of the installation.
 * Increase memory for HBase Master - default is 50M which cause OutOfMemory failure.
@@ -248,3 +248,4 @@ Restart the Cloudera Manager Agent on all nodes.
 * After increasing the number of Zookeeper servers, the Kafka broker will not start. The solution is to remove *meta.properties* server.
 
 >  mv /var/local/kafka/data/meta.properties /var/local/kafka/data/meta.properties.old
+* To enter Atlas Admin UI use local Linux user credentials where Atlas Admin UI is deployed.
