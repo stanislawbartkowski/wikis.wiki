@@ -341,3 +341,12 @@ List directories
 [2021-06-17 15:18:28 CEST]     0B hello/
 
 ```
+## ssh, KERBEROS, KRB5CCNAME
+
+ssh ignores *default_ccache_name* in */etc/krb5.conf* and sets KRB5CCNAME to *PERSISTENT KEYRING*. A workaround is to unset *KRB5CCNAME*.
+
+> vi /etc/profile
+```
+unset KRB5CCNAME
+
+```
