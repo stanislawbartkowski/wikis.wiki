@@ -245,3 +245,6 @@ Restart the Cloudera Manager Agent on all nodes.
 * Set up Kerberos and Ranger at the very beginning of the installation.
 * Increase memory for HBase Master - default is 50M which cause OutOfMemory failure.
 * Increase memory for YARN, *Java Heap Size of ResourceManager in Bytes* and *Java Heap Size of NodeManager in Bytes* - default is 50MB. (Look for *mx* in Yarn Configuration panel)
+* After increasing the number of Zookeeper servers, the Kafka broker will not start. The solution is to remove *meta.properties* server.
+
+>  mv /var/local/kafka/data/meta.properties /var/local/kafka/data/meta.properties.old
