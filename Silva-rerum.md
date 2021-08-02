@@ -350,3 +350,6 @@ ssh ignores *default_ccache_name* in */etc/krb5.conf* and sets KRB5CCNAME to *PE
 unset KRB5CCNAME
 
 ```
+### Kerberos ticket on AD
+
+> ktpass /princ dsxhi@FYRE.NET /pass secret  /ptype KRB5_NT_PRINCIPAL /out dsxhi.keytab
