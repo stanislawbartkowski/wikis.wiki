@@ -249,4 +249,4 @@ Restart the Cloudera Manager Agent on all nodes.
 
 >  mv /var/local/kafka/data/meta.properties /var/local/kafka/data/meta.properties.old
 * To enter Atlas Admin UI use local Linux user credentials where Atlas Admin UI is deployed.
-* Yarn Queue Manager UI. Yarn COnfiguration -> Queue Manager Service. Restart service. The UI is available "Clusters".
+* Yarn Queue Manager UI. Yarn Configuration -> Queue Manager Service. Restart service. The UI is available "Clusters".
