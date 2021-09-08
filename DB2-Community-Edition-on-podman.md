@@ -55,7 +55,7 @@ Database 1 entry:
 
 ```
 
-If there is a problem with connection on port 50000, verify the port DB2 is listening on. <br>
+If there is a problem with the connection on port 50000, verify the port DB2 is listening to. <br>
 
 > podman exec -it -u db2inst1  db2server bash<br>
 > cat /etc/services
