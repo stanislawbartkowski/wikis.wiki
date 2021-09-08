@@ -3,7 +3,7 @@ https://www.ibm.com/support/producthub/db2/docs/content/SSEPGG_11.5.0/com.ibm.db
 Run as root.<br>
 > podman pull ibmcom/db2<br>
 
-Prepare configuration file.<br>
+Prepare configuration file. Modify values if needed.<br>
 > vi .env_list<br>
 ```
 LICENSE=accept
@@ -54,3 +54,22 @@ Database 1 entry:
  Alternate server port number         =
 
 ```
+
+If there is a problem with connection on port 50000, verify the port DB2 is listening on. <br>
+
+> podman exec -it -u db2inst1  db2server bash<br>
+> cat /etc/services
+```
+......
+db2c_db2inst1      50000/tcp
+db2c_db2inst1_ssl  50001/tcp
+db2j_db2inst1      55000/tcp
+DB2_db2inst1       60000/tcp
+DB2_db2inst1_1     60001/tcp
+DB2_db2inst1_2     60002/tcp
+DB2_db2inst1_3     60003/tcp
+DB2_db2inst1_4     60004/tcp
+DB2_db2inst1_END   60005/tcp
+
+```
+Here the DB2 non-secure port is 50000.
