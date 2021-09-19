@@ -353,3 +353,9 @@ unset KRB5CCNAME
 ### Kerberos ticket on AD
 
 > ktpass /princ dsxhi@FYRE.NET /pass secret  /ptype KRB5_NT_PRINCIPAL /out dsxhi.keytab
+
+### Quarkus
+
+Create Quarkus project
+
+> mvn  io.quarkus.platform:quarkus-maven-plugin:2.2.2.Final:create  -DprojectGroupId=com.redhat.training  -DprojectArtifactId=multiplier  -DplatformGroupId=com.redhat.quarkus  -DplatformVersion=2.2.2.Final  -DclassName="com.redhat.training.MultiplierResource" -Dpath="/multiplier" -Dextensions="rest-client"
