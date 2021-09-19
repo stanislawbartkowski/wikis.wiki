@@ -363,3 +363,7 @@ Create Quarkus project<br>
 Add OpenShift extension<br>
 
 >  mvn quarkus:add-extension -Dextension=openshift
+
+Deploy to OpenShift (ignore cert validation)<br>
+
+>  mvn package -Dquarkus.kubernetes.deploy=true -Dquarkus.s2i.base-jvm-image=registry.access.redhat.com/ubi8/openjdk-11 -Dquarkus.openshift.expose=true -Dquarkus.kubernetes-client.trust-certs=true
