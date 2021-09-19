@@ -356,6 +356,10 @@ unset KRB5CCNAME
 
 ### Quarkus
 
-Create Quarkus project
+Create Quarkus project<br>
 
 > mvn  io.quarkus.platform:quarkus-maven-plugin:2.2.2.Final:create  -DprojectGroupId=com.redhat.training  -DprojectArtifactId=multiplier  -DplatformGroupId=com.redhat.quarkus  -DplatformVersion=2.2.2.Final  -DclassName="com.redhat.training.MultiplierResource" -Dpath="/multiplier" -Dextensions="rest-client"
+
+Add OpenShift extension<br>
+
+>  mvn quarkus:add-extension -Dextension=openshift
