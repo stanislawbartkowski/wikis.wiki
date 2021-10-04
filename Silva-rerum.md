@@ -367,3 +367,8 @@ Add OpenShift extension<br>
 Deploy to OpenShift (ignore cert validation, skip tests)<br>
 
 >  mvn package -Dquarkus.kubernetes.deploy=true -Dquarkus.s2i.base-jvm-image=registry.access.redhat.com/ubi8/openjdk-11 -Dquarkus.openshift.expose=true -Dquarkus.kubernetes-client.trust-certs=true -Dmaven.test.skip=true
+
+# KVM resize
+
+> qemu-img info kvmmachine.img <br>
+> qemu-img resize kvmmachine.img +10GB<br>
