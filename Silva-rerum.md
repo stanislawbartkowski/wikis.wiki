@@ -371,4 +371,4 @@ Deploy to OpenShift (ignore cert validation, skip tests)<br>
 # KVM resize
 
 > qemu-img info kvmmachine.img <br>
-> qemu-img resize kvmmachine.img +10GB<br>
+> qemu-img resize kvmmachine.img +10G<br>
