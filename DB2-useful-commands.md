@@ -4,5 +4,5 @@
 
 # Change transaction log size
 
-> db2 update db cfg for </database/> using logsecond 124<br>
-> db2 update db cfg for </database/> using logprimary 125<br>
+> db2 update db cfg for <database> using logsecond 124<br>
+> db2 update db cfg for <database> using logprimary 125<br>
