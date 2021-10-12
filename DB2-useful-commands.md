@@ -10,3 +10,7 @@
 # Stop DB2 forcing off
 
 > db2stop force<br>
+
+# Workload management
+
+> SELECT * FROM SYSCAT.SERVICECLASSES<br.
