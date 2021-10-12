@@ -17,3 +17,7 @@
 > SELECT * FROM SYSCAT.THRESHOLDS<br>
 > SELECT * FROM  SYSCAT.WORKLOADS<br>
 >SELECT * FROM TABLE(MON_GET_QUEUE_STATS('','','',-1))<br>
+
+# All queries currently running 
+
+> SELECT application_handle,CHAR(activity_state, 10) AS activity_state,CHAR(REGEXP_REPLACE(REGEXP_REPLACE(stmt_text,'\n|\r|\t',' ',1,0,'c'),' +',' ',1,0,'c'),150) AS stmt_text,query_cost_estimate FROM sysibmadm.mon_current_sql ORDER BY query_cost_estimate DESC
