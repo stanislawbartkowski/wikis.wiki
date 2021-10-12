@@ -11,6 +11,6 @@
 
 > db2stop force<br>
 
-# Workload management
+# Workload Management
 
 > SELECT * FROM SYSCAT.SERVICECLASSES<br.
