@@ -6,3 +6,7 @@
 
 > db2 update db cfg for <database> using logsecond 124<br>
 > db2 update db cfg for <database> using logprimary 125<br>
+
+# Stop DB2 forcing off
+
+> db2stop force<br>
