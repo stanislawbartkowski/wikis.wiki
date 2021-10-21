@@ -372,3 +372,15 @@ Deploy to OpenShift (ignore cert validation, skip tests)<br>
 
 > qemu-img info kvmmachine.img <br>
 > qemu-img resize kvmmachine.img +10G<br>
+
+# X11 forwarding request failed on channel 0
+
+https://www.cyberciti.biz/faq/how-to-fix-x11-forwarding-request-failed-on-channel-0/
+
+>  sudo vi /etc/ssh/sshd_config<br>
+```
+X11Forwarding yes
+X11UseLocalhost no
+```
+
+>  sudo yum install xauth<br>
