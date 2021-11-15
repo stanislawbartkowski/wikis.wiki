@@ -384,3 +384,56 @@ X11UseLocalhost no
 ```
 
 >  sudo yum install xauth<br>
+
+# Enable NFS
+
+https://computingforgeeks.com/install-and-configure-nfs-server-on-centos-rhel/
+
+Install software<br>
+
+> sudo yum -y install nfs-utils<br>
+> systemctl enable --now nfs-server rpcbind<br>
+
+Test services<br>
+
+> systemctl status nfs-server<br>
+> systemctl status rpcbind<br>
+
+Define exported file systems
+
+> vi /etc/exports<br>
+```
+/mnt/usb           *(rw,no_root_squash)
+/mnt/usb1           *(rw,no_root_squash)
+```
+
+Export file systems<br>
+> exportfs -a
+
+Test locally<br>
+
+> showmount -e localhost<br>
+```
+Export list for localhost:
+/mnt/usb1 *
+/mnt/usb  *
+```
+
+Open ports
+
+> firewall-cmd --add-service=nfs --permanent<br>
+> firewall-cmd --add-service={nfs3,mountd,rpc-bind} --permanent <br>
+> firewall-cmd --reload <br>
+
+Test on the remote client machine
+
+> showmount -e nfsserverhost<br>
+```
+Export list for localhost:
+/mnt/usb1 *
+/mnt/usb  *
+```
+
+Define mount points on the client machine.<br>
+
+
