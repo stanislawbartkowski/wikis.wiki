@@ -436,4 +436,12 @@ Export list for localhost:
 
 Define mount points on the client machine.<br>
 
+> sudo vi /etc/fstab<br>
+```
+nfsserverhost:/mnt/usb /mnt/usb nfs rw,sync,hard,intr,noauto        0       0
+nfsserverhost:/mnt/usb1 /mnt/usb1 nfs rw,sync,hard,intr,noauto      0       0
+```
 
+Mount and enjoy<br>
+
+> sudo mount /mnt/usb<br>
