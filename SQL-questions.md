@@ -52,7 +52,7 @@ GROUP BY DAY(CREATED_AT)) AS S,
 WHERE S.DAY = A.DAY
 ```
 
-Solution2 (simple), just divided number of 'post_submit' by 'post_enter'
+Solution2 (simple), simply divide number of 'post_submit' by 'post_enter'
 
 ```SQL
 SELECT DAY(CREATED_AT) AS DAY,SUM(CASE WHEN ACTION='post_submit' THEN 1 ELSE 0 END) * 100 / SUM(CASE WHEN ACTION='post_enter' THEN 1 ELSE 0 END)  AS ALL FROM TESTS.EVENTS WHERE CREATED_AT BETWEEN '2020-01-01' AND '2020-01-31' GROUP BY DAY(CREATED_AT)
