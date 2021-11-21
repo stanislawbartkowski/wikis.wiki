@@ -39,8 +39,9 @@ INSERT INTO TESTS.EVENTS VALUES(3,NULL,'2020-01-03','post_enter',NULL,NULL);
 INSERT INTO TESTS.EVENTS VALUES(4,NULL,'2020-01-03','post_submit',NULL,NULL),(4,NULL,'2020-01-03','post_enter',NULL,NULL);
 ```
 
-Solution 1 (complicated)
-```
+Solution 1 (complicated). Identity ID successful (post_enter->post_commit) using INTERSECT and join with all entered.
+
+```SQL
 SELECT A.DAY,SUCCESS * 100.0 /FLOAT(ALL) FROM 
 (SELECT DAY(CREATED_AT) AS DAY,COUNT(ID) AS SUCCESS FROM (
 SELECT ID,CREATED_AT FROM TESTS.EVENTS WHERE CREATED_AT BETWEEN '2020-01-01' AND '2020-01-31' AND ACTION = 'post_enter'
@@ -51,7 +52,8 @@ GROUP BY DAY(CREATED_AT)) AS S,
 WHERE S.DAY = A.DAY
 ```
 
-Solution2 (simple)
-```
+Solution2 (simple), just divided number of 'post_submit' by 'post_enter'
+
+```SQL
 SELECT DAY(CREATED_AT) AS DAY,SUM(CASE WHEN ACTION='post_submit' THEN 1 ELSE 0 END) * 100 / SUM(CASE WHEN ACTION='post_enter' THEN 1 ELSE 0 END)  AS ALL FROM TESTS.EVENTS WHERE CREATED_AT BETWEEN '2020-01-01' AND '2020-01-31' GROUP BY DAY(CREATED_AT)
 ```
