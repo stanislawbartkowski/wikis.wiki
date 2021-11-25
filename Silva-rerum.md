@@ -248,7 +248,7 @@ Columns<br>
 | OpenShift, rook-cephfs + | 90.24%<br>88.86%<br>89.10% | 44639.00 (44MB)<br>210544.00(210MB)<br>43259.80(43MB) | 8.09ms<br>14.03ms<br>9.55ms
 | OpenShift, nfs + | 2.10%<br>1.24%<br>1.94% | 177.00 (0.177MB)<br>210.30(0.210MB)<br>213.60(0.213MB) | 1.81ms<br>0.93ms<br>0.53ms<br>
 | Z Linux (mainframe) | 54%<br>20%<br>15% | 2097148.00 (2GB)<br>1376253.00(1.3 GB)<br>1816576.00(1.8G) | 31.56ms<br>34.44ms<br>32.67ms<br>
-| Z Linux (mainframe), disk attached | 54%<br>20%<br>15% | 2097148.00 (2GB)<br>1376253.00(1.3 GB)<br>1816576.00(1.8G) | 31.56ms<br>34.44ms<br>32.67ms<br> | 35%<br>5%<br>37% | 1938884.00 (1.9GB)<br>158265.00(158MB)<br> 2097149.50(2GB) | 22.28ms<br>14.31ms<br>12.39<br>
+| Z Linux (mainframe), disk attached | 1998850.00(1.9B)<br>98301.50(98MB)<br>1938884.00(1.9GB)  | 4.94ms<br>12.39ms<br>14.31ms  | 36%<br>8%<br>35%
 
 # HAProxy to give access to WebHDFS listening on a private network
 
