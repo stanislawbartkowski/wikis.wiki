@@ -119,7 +119,7 @@ SELECT SEX, T.ID, SUM(T.QUANTITY * P.PRICE) AS VALUE FROM TRANSACTIONS T ,USERS 
 ) GROUP BY SEX
 ```
 
-# Q4 
+# Q5 
 
 The table contains the numbers. Subtract the greatest number from the second greatest number.
 
@@ -136,7 +136,7 @@ with PT as (select * from (select X,row_number() over (order by x desc) as N fro
 LT as (select * from (select X,row_number() over (order by x desc) as N from numbers) as T where n = 1)
 select LT.X - PT.X from LT,PT;
 ```
-# Q5
+# Q6
 
 https://app.codility.com/programmers/trainings/6/sql_events_delta/
 
