@@ -118,3 +118,21 @@ SELECT SEX, ROUND(AVG(VALUE),2) FROM (
 SELECT SEX, T.ID, SUM(T.QUANTITY * P.PRICE) AS VALUE FROM TRANSACTIONS T ,USERS U ,PRODUCTS P WHERE U.ID = T.USER_ID AND T.PRODUCT_ID = P.ID GROUP BY SEX,T.ID
 ) GROUP BY SEX
 ```
+
+# Q4 
+
+The table contains the numbers. Subtract the greatest number from the second greatest number.
+
+```SQL
+create table numbers (X INT);
+```
+```SQL
+insert into numbers values(1),(2),(3),(10),(7);
+```
+
+Solution. Create a CTE table containing only the greatest (LT), another CTE table with the second greatest number (PT), join and subtract.
+```SQL
+with PT as (select * from (select X,row_number() over (order by x desc) as N from numbers) as T where n = 2),
+LT as (select * from (select X,row_number() over (order by x desc) as N from numbers) as T where n = 1)
+select LT.X - PT.X from LT,PT;
+```
