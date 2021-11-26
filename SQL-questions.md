@@ -200,17 +200,19 @@ with T as (
 # Q8
 
 Table 'transactions' has the following structure:
-
+```SQL
 create table transactions (
         sent_from varchar not null,
         receiver varchar not null,
         date date not null,
         usd_value integer not null);
-Write a query that returns a list of receivers that have received at least 1024 USD in at most 3 transactions. There can be more than 3 transters to that account, as long as some 3 or fewer transactions usd_value total to at least 1024 USD. The table should be ordered by name (in ascending order).
+```
+Write a query that returns a list of receivers that have received at least 1024 USD in at most 3 transactions. There can be more than 3 transfers to that account, as long as some 3 or fewer transactions usd_value total to at least 1024 USD. The table should be ordered by name (in ascending order).
 
 Example, given data:
-sent_from   | receiver     | date       | usd_value 
-------------+--------------+------------+--------
+
+| sent_from   | receiver     | date       | usd_value |
+| ------------| --------------| ------------|-------- |
 Jonas       | Willhelm     | 2000-01-01 | 200
 Jonas       | Timpson      | 2002-09-27 | 1024
 Jonas       | Bjorn        | 2001-03-16 | 512
@@ -220,20 +222,17 @@ Brown       | Bjorn        | 2013_03_20 | 500
 Bjorn       | Willhelm     | 2007-06-02 | 400
 Bjorn       | Willhelm     | 2001-03-16 | 400
 Bjorn       | Willhelm     | 2001-03-16 | 200
-the query should return the following rowset:
 
+<br>
+The query should return the following rowset:<br>
+
+```
   account_name
  --------------
   Bjorn
   Timpson
-
-```SQL
-create table transactions (
-        sent_from varchar not null,
-        receiver varchar not null,
-        date date not null,
-        usd_value integer not null);
 ```
+
 ```SQL
 nsert into transactions values('Jonas','Willhelm','2000-01-01',200),('Jonas','Timpson','2002-09-27',1024),('Jonas','Bjorn','2001-03-16',512),('Willhelm','Bjorn','2010-12-17',100),('Willhelm ','Bjorn','2004-03-22',10);
 insert into transactions values('Brown','Bjorn','2013_03_20',500),('Bjorn','Willhelm','2007-06-02',400),('Bjorn','Willhelm','2001-03-16',400),('Bjorn','Willhelm','2001-03-16',200);        
