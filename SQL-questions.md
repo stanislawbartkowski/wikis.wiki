@@ -136,6 +136,10 @@ with PT as (select * from (select X,row_number() over (order by x desc) as N fro
 LT as (select * from (select X,row_number() over (order by x desc) as N from numbers) as T where n = 1)
 select LT.X - PT.X from LT,PT;
 ```
+Another solution. Use nth_value.
+```SQL
+select (m-p) from (select x as m,nth_value (x,2) over (order by x desc rows between current row and 1 following ) as p from numbers order by x desc limit 1) T
+```
 # Q6
 
 https://app.codility.com/programmers/trainings/6/sql_events_delta/
