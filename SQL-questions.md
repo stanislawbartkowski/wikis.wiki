@@ -197,3 +197,51 @@ with T as (
   select team_id,team_name,case when num_points is null then 0 else num_points end as num_points from (select TE.team_id,team_name,sum(num_points) as num_points from T right join teams as TE on T.team_id = TE.team_id group by TE.team_id,team_name) S order by num_points desc,team_id
 
 ```
+# Q8
+
+Table 'transactions' has the following structure:
+
+create table transactions (
+        sent_from varchar not null,
+        receiver varchar not null,
+        date date not null,
+        usd_value integer not null);
+Write a query that returns a list of receivers that have received at least 1024 USD in at most 3 transactions. There can be more than 3 transters to that account, as long as some 3 or fewer transactions usd_value total to at least 1024 USD. The table should be ordered by name (in ascending order).
+
+Example, given data:
+sent_from   | receiver     | date       | usd_value 
+------------+--------------+------------+--------
+Jonas       | Willhelm     | 2000-01-01 | 200
+Jonas       | Timpson      | 2002-09-27 | 1024
+Jonas       | Bjorn        | 2001-03-16 | 512
+Willhelm    | Bjorn        | 2010-12-17 | 100
+Willhelm    | Bjorn        | 2004-03-22 | 10
+Brown       | Bjorn        | 2013_03_20 | 500
+Bjorn       | Willhelm     | 2007-06-02 | 400
+Bjorn       | Willhelm     | 2001-03-16 | 400
+Bjorn       | Willhelm     | 2001-03-16 | 200
+the query should return the following rowset:
+
+  account_name
+ --------------
+  Bjorn
+  Timpson
+
+```SQL
+create table transactions (
+        sent_from varchar not null,
+        receiver varchar not null,
+        date date not null,
+        usd_value integer not null);
+```
+```SQL
+nsert into transactions values('Jonas','Willhelm','2000-01-01',200),('Jonas','Timpson','2002-09-27',1024),('Jonas','Bjorn','2001-03-16',512),('Willhelm','Bjorn','2010-12-17',100),('Willhelm ','Bjorn','2004-03-22',10);
+insert into transactions values('Brown','Bjorn','2013_03_20',500),('Bjorn','Willhelm','2007-06-02',400),('Bjorn','Willhelm','2001-03-16',400),('Bjorn','Willhelm','2001-03-16',200);        
+```
+Solution.
+```SQL
+with T as (
+select receiver,usd_value,row_number() over (partition by receiver order by usd_value desc) as N from transactions
+)  select receiver,sum(usd_value) from T where N <= 3 group by 1 having sum(usd_value) >= 1024 order by receiver;
+```
+
