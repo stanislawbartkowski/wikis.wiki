@@ -158,3 +158,38 @@ select event_type,value, N from (select event_type,value,time,row_number() over 
 ST as (select event_type,value, N from (select event_type,value,time,row_number() over (partition by event_type order by time desc) as N from events) as GT where N = 2)
 select LT.event_type,LT.value - ST.value from LT,ST where LT.event_type = ST.event_type;
 ```
+# Q7
+
+https://app.codility.com/programmers/trainings/6/sql_world_cup/
+```SQL
+create table teams (
+      team_id integer not null,
+      team_name varchar(30) not null,
+      unique(team_id)
+  );
+
+  create table matches (
+      match_id integer not null,
+      host_team integer not null,
+      guest_team integer not null,
+      host_goals integer not null,
+      guest_goals integer not null,
+      unique(match_id)
+  );
+```
+```SQL
+insert into matches values(1,30,20,1,0),(2,10,20, 1, 2),(3,20,50, 2, 2),(4,10,30,1,0),(5,30,50,0,1);
+  
+insert into teams values(10,'Give'),(20,'Never'),(30,'You'),(40,'Up'),( 50,' Gonna');
+```
+
+Solution: union (all), first table contains the evaluation of host_team, second the guest_team, right outer join with teams to include team without any match, group by and sum, order by num_points desc and team_id (asc)
+```SQL
+with T as (
+  select host_team as team_id,case when host_goals > guest_goals then 3 when host_goals = guest_goals then 1 else 0 end as num_points from matches
+  union all
+  select guest_team as team_id,case when host_goals > guest_goals then 0 when host_goals = guest_goals then 1 else 3 end as num_points from matches
+  ) 
+  select team_id,team_name,case when num_points is null then 0 else num_points end as num_points from (select TE.team_id,team_name,sum(num_points) as num_points from T right join teams as TE on T.team_id = TE.team_id group by TE.team_id,team_name) S order by num_points desc,team_id
+
+```
