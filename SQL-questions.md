@@ -273,6 +273,6 @@ Solution
 
 ```SQL
 with T as (
-select S.student_id,S.scores,C.class,rank() over (partition by class order by scores desc) as n from scores S,classes C where S.student_id = C.student_id order by C.class,S.scores desc
+select S.student_id,S.scores,C.class,rank() over (partition by class order by scores desc,S.student_id) as n from scores S,classes C where S.student_id = C.student_id order by C.class,S.scores desc
 ) select class,name,scores from T,names N where N <=2 and T.student_id = N.student_id
 ```
