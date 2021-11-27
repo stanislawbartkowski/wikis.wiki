@@ -276,3 +276,14 @@ with T as (
 select S.student_id,S.scores,C.class,row_number() over (partition by class order by scores desc,S.student_id) as n from scores S,classes C where S.student_id = C.student_id order by C.class,S.scores desc
 ) select class,name,scores from T,names N where N <=2 and T.student_id = N.student_id
 ```
+
+# Q10
+https://towardsdatascience.com/top-sql-interview-test-questions-techniques-part-1-971bdccc745c
+
+Task: Display the rows which contain 3 or more consecutive days of more than 100 cases in those days.
+<br>
+```SQL
+create table cases (id int primary key,date date,new int);
+```
+```
+```
