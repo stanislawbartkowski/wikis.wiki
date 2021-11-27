@@ -243,4 +243,36 @@ with T as (
 select receiver,usd_value,row_number() over (partition by receiver order by usd_value desc) as N from transactions
 )  select receiver,sum(usd_value) from T where N <= 3 group by 1 having sum(usd_value) >= 1024 order by receiver;
 ```
+# Q9
 
+https://towardsdatascience.com/top-sql-interview-test-questions-techniques-part-1-971bdccc745c
+<br>
+Task: Extract the names and classes for the top 2 test scores for each class in the school, ordered by class and then by score. If there are any tie breakers, use the lower student_id to break the tie.
+
+```SQL
+create table scores (student_id int primary key, scores int not null);
+create table classes(student_id int not null, class character(1));
+create table names(student_id int primary key, name varchar(100));
+```
+
+```SQL
+insert into scores values(1,90),(2,83),(3,79),(4,97),(5,90),(6,92),(7,94);
+insert into classes values(1,'A'),(2,'B'),(3,'A'),(4,'B'),(5,'D'),(6,'B'),(7,'A');
+insert into names values(1,'James'),(2,'Michael'),(3,'Valarie'),(4,'Jessie'),(5,'Douglas'),(6,'Shin'),(7,'Joanne');
+```
+
+Expected result:<br>
+| class | name   | score |
+| ------- | --------| -------|
+| A     | Joanne | 94    |
+| A     | James  | 90    |
+| B     | Jessie | 97    |
+| B     | Shin   | 92    |
+
+Solution
+
+```SQL
+with T as (
+select S.student_id,S.scores,C.class,rank() over (partition by class order by scores desc) as n from scores S,classes C where S.student_id = C.student_id order by C.class,S.scores desc
+) select class,name,scores from T,names N where N <=2 and T.student_id = N.student_id
+```
