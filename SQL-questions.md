@@ -285,5 +285,32 @@ Task: Display the rows which contain 3 or more consecutive days of more than 100
 ```SQL
 create table cases (id int primary key,date date,new int);
 ```
+```SQL
+insert into cases values(1,'2021-01-01',20),(2,'2021-01-02',149),(3,'2021-01-03',150),(4,'2021-01-04',99),(5,'2021-01-05',145),(6,'2021-01-06',200),(7,'2021-01-07',199),(8,'2021-01-08',188),(9,'2021-01-09',88);
 ```
+Expected result:<br>
+
+| id   |    date    |    new    |
+|------|------------|-----------|
+| 5    | 2021-01-05 | 145       |
+| 6    | 2021-01-06 | 200       |
+| 7    | 2021-01-07 | 199       |
+| 8    | 2021-01-08 | 188       |
+
+Solution 1. Semi cross-join. Distinct necessary <br>
+```SQL
+with OH as 
+(select * from cases where new >= 100)
+select distinct F.* from OH as F,OH as S,OH as T where F.id+1 = S.id and F.id+2=T.id or F.id = S.id-1 and F.id = T.id+1 or F.id =S.id+1 and F.id = T.id + 2
+order by F.id
+```
+Solution 2. Use windows functions LAG and LEAD. Distinct not necessary.
+```SQL
+with CTE as
+(select *,
+   LAG(new,+1) over (order by id) as B1,
+   LAG(new,+2) over (order by id) as B2,
+   LEAD(new,+1) over (order by id) as A1,
+   LEAD(new,+2) over (order by id) as A2 from cases)
+select CTE.id,CTE.date,CTE.new from CTE where new >= 100 and ((B2 >= 100 and B1>=100) or (B1 >= 100 and A1 >= 100) or (A1 >= 100 and A2 >= 100));
 ```
