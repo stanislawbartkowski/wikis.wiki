@@ -457,3 +457,8 @@ nfsserverhost:/mnt/usb1 /mnt/usb1 nfs rw,sync,hard,intr,noauto      0       0
 Mount and enjoy<br>
 
 > sudo mount /mnt/usb<br>
+
+# Curl as telnet
+
+> curl -v telnet://api.kist.cp.fyre.ibm.com:5432<br>
+> curl -v telnet://api.kist.cp.fyre.ibm.com:22<br>
