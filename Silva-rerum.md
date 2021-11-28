@@ -462,3 +462,18 @@ Mount and enjoy<br>
 
 > curl -v telnet://api.kist.cp.fyre.ibm.com:5432<br>
 > curl -v telnet://api.kist.cp.fyre.ibm.com:22<br>
+
+# Jupyter SQL
+
+https://towardsdatascience.com/heres-how-to-run-sql-in-jupyter-notebooks-f26eb90f3259
+
+> !pip install ipython-sql<br>
+> %load_ext sql<br>
+> %sql  postgresql://queryuser:secret@api.kist.cp.fyre.ibm.com/querydb<br>
+```
+%% sql
+
+select * from test
+```
+
+
