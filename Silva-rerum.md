@@ -487,3 +487,20 @@ As root:<br>
 > firewall-cmd --permanent --add-port=18080/tcp<br>
 > systemctl reload firewalls<br>
 
+Create a service<br>
+> vi /etc/systemd/system/jspwiki-container.service
+```
+[Unit]
+Description=My Wiki
+
+[Service]
+User=mywiki
+Restart=always
+ExecStart=/usr/bin/podman start -a jspwiki
+ExecStop=/usr/bin/podman stop -t 2 jspwiki
+
+[Install]
+WantedBy=multi-user.target
+```
+
+> systemctl enable jspwiki-container<br>
