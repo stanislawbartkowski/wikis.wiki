@@ -475,5 +475,14 @@ https://towardsdatascience.com/heres-how-to-run-sql-in-jupyter-notebooks-f26eb90
 
 select * from test
 ```
+# JSPWiki
+> mkdir /home/mywiki/jspwiki<br>
+> find jspwiki -type d -exec chmod 777 {} \;<br>
+> find jspwiki -type f -exec chmod 666 {} \;<br>
+<br>
+> podman run -d -p 18080:8080 --env="UMASK=0000"--env="jspwiki_baseURL=http://localhost/" --restart always --name jspwiki --volume="/home/mywiki/jspwiki:/var/jspwiki/pages:Z" metskem/docker-jspwiki
 
+As root:<br>
+> firewall-cmd --permanent --add-port=18080/tcp<br>
+> systemctl reload firewalls<br>
 
