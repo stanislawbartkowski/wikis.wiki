@@ -504,3 +504,10 @@ WantedBy=multi-user.target
 ```
 
 > systemctl enable jspwiki-container<br>
+
+# Oracle
+
+Create new user<br>
+<br>
+> create user perf identified by secret;<br>
+> GRANT ALL PRIVILEGES TO perf;<br>
