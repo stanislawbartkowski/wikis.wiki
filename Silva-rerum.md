@@ -225,7 +225,7 @@ http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 
 Create a permanent directory/storage.
 > mkdir pgdata<br>
-> podman run -d  --name postgres -e POSTGRES_PASSWORD=secret  -v $PWD/postdata:/var/lib/postgresql/data:Z -p 5432:5432  postgres<br>
+> podman run -d  --name postgres -e POSTGRES_PASSWORD=secret  -v $PWD/pgdata:/var/lib/postgresql/data:Z -p 5432:5432  postgres<br>
 
 Open port.<br>
 > firewall-cmd  --permanent --add-port=postgres/tcp<br>
