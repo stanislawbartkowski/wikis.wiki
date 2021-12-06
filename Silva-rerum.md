@@ -511,3 +511,17 @@ Create new user<br>
 <br>
 > create user perf identified by secret;<br>
 > GRANT ALL PRIVILEGES TO perf;<br>
+
+# Java, standard logging
+
+> -Djava.util.logging.config.file=src/main/resources/logging.properties
+```
+handlers= java.util.logging.ConsoleHandler
+.level= INFO
+java.util.logging.ConsoleHandler.level = INFO
+java.util.logging.ConsoleHandler.formatter = java.util.logging.SimpleFormatter
+com.logging.level = WARNING
+java.util.logging.SimpleFormatter.format=%1$s %4$s: %5$s %6$s
+
+# "%1$tc %2$s%n%4$s: %5$s%6$s%n"
+```
