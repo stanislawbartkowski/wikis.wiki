@@ -24,3 +24,9 @@
 
 # Current connections and activities
 > select APPLICATION_HANDLE,VARCHAR(ACTIVITY_STATE,10), ROWS_RETURNED,ROWS_READ, MEMBER, EXT_TABLE_READ_VOLUME,EXT_TABLE_RECV_VOLUME,EXT_TABLE_RECVS_TOTAL,EXT_TABLE_RECV_WAIT_TIME,FCM_TQ_RECV_WAIT_TIME,FCM_RECV_WAIT_TIME,VARCHAR(STMT_TEXT,50) AS STMT_TEXT FROM TABLE(MON_GET_ACTIVITY(NULL, -2))<br>
+
+# Tablespaces and containers
+
+> db2 list tablespaces<br>
+> db2 list tablespace containers for 2<br>
+> db2 list tablespaces show detail<br>
