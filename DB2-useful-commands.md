@@ -28,5 +28,5 @@
 # Tablespaces and containers
 
 > db2 list tablespaces<br>
-> db2 list tablespace containers for 2<br>
+> db2 list tablespace containers for 2  (container id)<br>
 > db2 list tablespaces show detail<br>
