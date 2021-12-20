@@ -55,7 +55,7 @@ dataDir=/var/lib/zookeeper
 
 server.1=zoo1.sb.com:2888:3888
 server.2=zoo2.sb.com:2888:3888
-server.3=zoo3.sb.com:2888:388
+server.3=zoo3.sb.com:2888:3888
 ```
 
 
