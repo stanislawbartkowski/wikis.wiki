@@ -42,7 +42,7 @@ exec ./zkServer.sh $@
 ```
 ## Configure cluster
 
-On every host in the cluster create the corresponding *myid* tag file as "1", "2" and "3".<br>
+On every host in the cluster create the corresponding *myid* tag file as "1", "2" and "3". Directory for *myid* file is defined by *dataDir* configuration parameter in *zoo.cfg* file.<br>
 
 > mkdir /var/lib/zookeeper<br>
 > echo "1" > /var/lib/zookeeper/myid<br>
@@ -51,6 +51,8 @@ On every host in the cluster create the corresponding *myid* tag file as "1", "2
 > cp cp zoo_sample.cfg zoo.cfg<br>
 > vi zoo.cfg
 ```
+dataDir=/var/lib/zookeeper
+
 server.1=zoo1.sb.com:2888:3888
 server.2=zoo2.sb.com:2888:3888
 server.3=zoo3.sb.com:2888:388
