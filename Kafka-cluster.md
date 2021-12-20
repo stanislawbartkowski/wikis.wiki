@@ -6,6 +6,13 @@ Short description on how to set up minimalistic Kafka cluster
 
 At least three nodes to install HA Zookeeper cluster.
 
+> cat /etc/hosts<br>
+```
+192.168.0.13	zoo1.sb.com	zoo1
+192.168.0.76	zoo2.sb.com	zoo2
+192.168.0.111	zoo3.sb.com	zoo3
+```
+
 https://zookeeper.apache.org/releases.html#download
 
 Unpack in */opt* directory<br>
@@ -21,6 +28,14 @@ Unpack in */opt* directory<br>
 * lib
 * conf
 * logs
+```
+
+Create shortcut in */usr/local/bin* 
+
+> cat zkServer<br>
+```
+cd /opt/apache-zookeeper-3.7.0-bin/bin
+exec ./zkServer.sh $@
 ```
 
 
