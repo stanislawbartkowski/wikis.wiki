@@ -74,7 +74,36 @@ Client port found: 2181. Client address: localhost. Client SSL: false.
 Mode: leader
 
 ```
+# Kafka cluster
 
+## Kafka hosts
+
+At least three hosts.
+
+> cat /etc/hosts
+```
+
+192.168.122.73	kafka1.sb.com	kafka1
+192.168.122.246	kafka2.sb.com	kafka2
+192.168.122.176	kafka3.sb.com	kafka3
+```
+
+## Download and install
+
+https://kafka.apache.org/downloads
+
+Untar in */opt* directory
+
+> ls /opt/kafka_2.13-3.0.0/ <br>
+```
+* NOTICE
+* LICENSE
+* licenses
+* config
+* bin
+* site-docs
+* libs
+```
 
 
 
