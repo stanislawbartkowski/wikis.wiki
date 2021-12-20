@@ -104,6 +104,13 @@ Untar in */opt* directory
 * site-docs
 * libs
 ```
+## Create starter
 
+> cd /usr/local/bin<br>
+> cat kafkaStart<br>
+```
+cd /opt/kafka_2.13-3.0.0/
+exec bin/kafka-server-start.sh config/server.properties
+```
 
 
