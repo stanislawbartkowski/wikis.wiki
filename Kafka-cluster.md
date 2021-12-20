@@ -57,6 +57,23 @@ server.1=zoo1.sb.com:2888:3888
 server.2=zoo2.sb.com:2888:3888
 server.3=zoo3.sb.com:2888:3888
 ```
+# Start
+On all three nodes run.<br>
+> zkServer start<br>
+
+After several seconds verify.<br>
+> zkServer status<br>
+
+On server should report *leader* mode and two other *follower* modes.
+```
+zkServer status
+/usr/bin/java
+ZooKeeper JMX enabled by default
+Using config: /opt/apache-zookeeper-3.7.0-bin/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+
+```
 
 
 
