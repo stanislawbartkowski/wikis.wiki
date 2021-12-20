@@ -113,9 +113,10 @@ cd /opt/kafka_2.13-3.0.0/
 exec bin/kafka-server-start.sh config/server.properties
 ```
 ## Configure
+
 > cd /opt/kafka_2.13-3.0.0/config
 
-Configure. Parameter *zookeeper.connect* specifies Zookeeper cluster. Parameter *broker.id* should be different for every host in the cluster. For instance: 0,1 and 2.
+Parameter *zookeeper.connect* specifies Zookeeper cluster. Parameter *broker.id* should be different for every host in the cluster. For instance: 0,1 and 2.
 
 > vi server.properties<br>
 ```
