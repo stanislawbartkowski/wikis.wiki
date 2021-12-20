@@ -42,6 +42,11 @@ exec ./zkServer.sh $@
 ```
 ## Configure cluster
 
+On every host in the cluster create the corresponding *myid* tag file as "1", "2" and "3".<br>
+
+> mkdir /var/lib/zookeeper<br>
+> echo "1" > /var/lib/zookeeper/myid<br>
+
 > cd /opt/apache-zookeeper-3.7.0-bin/conf<br>
 > cp cp zoo_sample.cfg zoo.cfg<br>
 > vi zoo.cfg
