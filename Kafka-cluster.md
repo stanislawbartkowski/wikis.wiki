@@ -181,4 +181,4 @@ Delete the topic<br>
 
 Create a topic with a replication factor<br>
 
-> kafka-topics --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092 --create --partitions 1 --topic quickstart-events<br>
+> kafka-topics --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092 --create --partitions 1 --topic quickstart-events --replication-factor 3 <br>
