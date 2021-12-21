@@ -162,3 +162,13 @@ first message
 second message
 third message
 ```
+
+## Useful commands
+
+Detailed information about the topic.
+
+> kafka-topics --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092 --describe --topic quickstart-events
+```
+Topic: quickstart-events	TopicId: Ru_ak3wiSseoWMCHs7RVug	PartitionCount: 1	ReplicationFactor: 1	Configs: segment.bytes=1073741824
+	Topic: quickstart-events	Partition: 0	Leader: 2	Replicas: 2	Isr: 2
+```
