@@ -18,3 +18,12 @@ REPOSITORY                                         TAG         IMAGE ID      CRE
 container-registry.oracle.com/database/enterprise  latest      7ac2cb474399  2 months ago  8.19 GB
 ```
 
+# External volume
+
+> mkdir /var/oracle
+
+> chmod 777 /var/oracle
+
+# Create a container
+
+
