@@ -24,6 +24,14 @@ container-registry.oracle.com/database/enterprise  latest      7ac2cb474399  2 m
 
 > chmod 777 /var/oracle
 
+# Firewall
+
+Open a port if necessary
+
+> firewall-cmd --permanent --add-port 1521/tcp<br>
+
+> systemctl reload firewalld<br>
+
 # Create a container
 
 > podman run --name oracle -p 1521:1521 -d -e ORACLE_PWD=secret -v  /var/oracle:/opt/oracle/oradata:Z  container-registry.oracle.com/database/enterprise:latest
