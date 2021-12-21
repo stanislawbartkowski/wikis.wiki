@@ -128,3 +128,37 @@ broker.id=0
 
 > kafkaStart
 
+## Basic test
+
+Create topic<br>
+
+> kafka-topics --create --partitions 1 --replication-factor 1 --topic quickstart-events --bootstrap-server 
+kafka1:9092,kafka2:9092,kafka3:9092
+```
+Created topic quickstart-events.
+```
+
+List topics.<br>
+
+> kafka-topics --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092 --list
+```
+quickstart-events
+```
+
+Publish messages to topic<br>
+
+> kafka-console-producer --bootstrap-server  kafka1:9092,kafka2:9092,kafka3:9092  --topic quickstart-events<br>
+```
+>first message
+>second message
+>third message
+```
+
+Read messages for topic<br>
+
+> kafka-console-consumer  --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092  --topic quickstart-events --from-beginning
+```
+first message
+second message
+third message
+```
