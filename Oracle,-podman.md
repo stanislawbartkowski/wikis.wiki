@@ -54,3 +54,35 @@ ALTER PLUGGABLE DATABASE ORCLPDB1 SAVE STATE
 Completed: ALTER PLUGGABLE DATABASE ORCLPDB1 SAVE STATE
 
 ```
+# Check
+
+> podman exec -it oracle bash<br>
+```
+sqlplus / as sysdba
+
+SQL> show user
+USER is "SYS"
+SQL> 
+
+```
+# Test external access
+
+Oracle hostname *thinkde*, password *secret*.
+
+> sqlplus system@//thinkde:1521/ORCLPDB1
+```
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 21 18:23:58 2021
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Enter password: 
+Last Successful login time: Tue Dec 21 2021 18:18:18 +01:00
+
+Connected to:
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> 
+```
+
