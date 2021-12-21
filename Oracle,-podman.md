@@ -86,7 +86,7 @@ Version 21.3.0.0.0
 SQL> 
 ```
 
-Create a user and password
+Create an user and password
 > create user testdb identified by secret;<br>
 > GRANT ALL PRIVILEGES TO testdb;<br>
 
