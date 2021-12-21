@@ -90,3 +90,19 @@ Create an user and password
 > create user testdb identified by secret;<br>
 > GRANT ALL PRIVILEGES TO testdb;<br>
 
+Test access by additional user<br>
+
+> sqlplus testdb/secret@//thinkde:1521/ORCLPDB1
+```
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 21 18:28:32 2021
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> 
+```
