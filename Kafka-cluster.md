@@ -172,3 +172,4 @@ Detailed information about the topic.
 Topic: quickstart-events	TopicId: Ru_ak3wiSseoWMCHs7RVug	PartitionCount: 1	ReplicationFactor: 1	Configs: segment.bytes=1073741824
 	Topic: quickstart-events	Partition: 0	Leader: 2	Replicas: 2	Isr: 2
 ```
+(There is a single replica of the topic on the Kafka broker 2)
