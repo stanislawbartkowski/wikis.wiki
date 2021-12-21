@@ -173,3 +173,12 @@ Topic: quickstart-events	TopicId: Ru_ak3wiSseoWMCHs7RVug	PartitionCount: 1	Repli
 	Topic: quickstart-events	Partition: 0	Leader: 2	Replicas: 2	Isr: 2
 ```
 (There is a single replica of the topic on the Kafka broker 2)
+
+Delete the topic<br>
+
+>  kafka-topics --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092  --delete --topic quickstart-events
+
+
+Create a topic with a replication factor<br>
+
+> kafka-topics --create --partitions 1 --topic quickstart-events --bootstrap-server<br>
