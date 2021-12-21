@@ -26,4 +26,12 @@ container-registry.oracle.com/database/enterprise  latest      7ac2cb474399  2 m
 
 # Create a container
 
+> podman run --name oracle -p 1521:1521 -d -e ORACLE_PWD=secret -v  /var/oracle:/opt/oracle/oradata:Z  container-registry.oracle.com/database/enterprise:latest
 
+It takes up to 10 minutes to create a container and database.
+
+Follow the progress:<br>
+
+> podman logs oracle<br>
+```
+```
