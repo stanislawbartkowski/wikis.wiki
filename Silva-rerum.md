@@ -196,7 +196,7 @@ defaults
 
 https://hub.docker.com/r/jupyter/pyspark-notebook/tags/?page=1&ordering=last_updated
 
-> podman pull jupyter/pyspark-notebook:ubuntu-20.04<br>
+> podman pull jupyter/pyspark-notebook<br>
 > podman run -d -p 8888:8888 --name jupyter pyspark-notebook<br>
 
 ```  
