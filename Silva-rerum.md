@@ -218,6 +218,12 @@ http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 
 > podman stop jupyter<br>
 
+# Jupyter github
+
+https://github.com/jupyterlab/jupyterlab-git
+<br>
+>pip install --upgrade jupyterlab jupyterlab-git
+
 # Docker PostgreSQL
 >  docker run --name postgres -e POSTGRES_PASSWORD=secret --restart=always -p 5432:5432 -d postgres
 
