@@ -14,3 +14,4 @@ This page contains details about DB2 monitoring tool, sample and an explanation
 | RAM | 32 GB
 | Storage | SSD disk
 | Workload | (homegrown DB2 XML performance tool, intensive JMeter workload updating XML column)
+
