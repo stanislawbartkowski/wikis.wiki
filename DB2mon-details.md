@@ -220,3 +220,15 @@ Disk read and write I/O times <br>
 | AVG_WRITE_TIME | The average write time of all types of data | |  2.06
 | DIRECT_WRITE_REQS | The number of direct-write requests | | 0
 | AVG_DRCT_WRITE_TIME | The average time od direct write request | | 0
+
+## Round-trip time for messages between the members and CFs (PureScale)
+
+For reports that show high percentage CF wait time (PCT_CF), the following report shows performance data on messages exchanged between the Db2 member and the CFs.<br>
+
+Round-trip CF command execution counts and average response times<br>
+
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
+| CF_CMD_NAME | Command name | 
+| TOTAL_CF_REQUESTS | 
+| AVG_CF_REQUEST_TIME_MICRO
