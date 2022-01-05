@@ -19,6 +19,11 @@ This page contains details about DB2 monitoring tool, sample and an explanation
 
 https://www.ibm.com/support/pages/performance-monitor-data-collection-and-reports-using-db2mon
 
+Common concepts 
+| Concept | Description | Link
+| ---- | ---- | -----
+| Activity | Every DML,DDL,CALL,LOAD. Only execution of the access plan | https://www.ibm.com/docs/en/db2/11.5?topic=identification-activities
+
 ## Find the database throughput section near the beginning to identify work done by the system
 
 Throughput metrics at database level
@@ -26,3 +31,5 @@ Throughput metrics at database level
 | Metric | Meaning | Sample value | Env1 | Comment
 | ----- | ------- | ---------- | ------ | -------
 | TS_DELTA | db2mon time parameter | 35 | 121
+| ACT_PER_S | Number of completed activities per second | 22629.7 | 641.7
+| CMT_PER_S | Number of commits per second | 2361.1 | 641.4 | 
