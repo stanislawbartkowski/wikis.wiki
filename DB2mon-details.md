@@ -25,3 +25,4 @@ Throughput metrics at database level
 
 | Metric | Meaning | Sample value | Env1 | Comment
 | ----- | ------- | ---------- | ------ | -------
+| TS_DELTA | db2mon time parameter | 35 | 121
