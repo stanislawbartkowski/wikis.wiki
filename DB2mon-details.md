@@ -33,10 +33,10 @@ Common concepts
 
 ## Find the database throughput section near the beginning to identify work done by the system
 
-Throughput metrics at database level
+Throughput metrics at the database level
 
-| Metric | Meaning | Sample value | Env1 | Comment
-| ----- | ------- | ---------- | ------ | -------
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
 | TS_DELTA | db2mon time parameter | 35 | 121
 | ACT_PER_S | Number of completed activities per second | 22629.7 | 641.7
 | CMT_PER_S | Number of commits per second | 2361.1 | 641.4 | 
@@ -137,13 +137,13 @@ Wait time breakdown for top SQL statements by execution time
 | PCT_LG_DSK | The percentage of time spent on  waiting for log records to be flushed to disk | 0.00 | 0.00
 | PCT_LG_BUF | The percentage of time spent on waiting for space into the log buffer | 0.00 | 0.00
 | PCT_LOCK | The percentage of total time spent on waiting on locks | 2.37 | 0.00 
-| PCT_GL_LK | The percentage of time spent on global lock waits, the lock being on a remote member | 0.36 | 6.84
+| PCT_GL_LK | The percentage of time spent on global lock waits, the lock is on a remote member | 0.36 | 6.84
 | PCT_LTCH | The percentage of time spent on latches | 2.34  | 0.00
 | PCT_RCLM | (PureScale) The percentage of time spent on waiting on page locks, where the lock request caused a page to be reclaimed | 0.00 | 0.00
 | PCT_CF | (PureScale) The percentage of time spent on communicating with the cluster caching facility. | 47.55 | 0.00
 | PCT_PFTCH | The percentage of time spent on waiting for an I/O server(prefetcher) to finish loading pages into the buffer pool. | 0.00 | 0.00
 | PCT_DIAG | The percentage of time spent on waiting on a write to the db2diag logfile. | 0.00 | 0.00
-| PCT_POOL_R | The percentage of time spent on reading data and index pages from the table space containers (physical) for all types of tablespaces | 1.40 | 29.47
+| PCT_POOL_R | The percentage of time spent on reading data and index pages from the tablespace containers (physical) for all types of tablespaces | 1.40 | 29.47
 | PCT_DIR_R |The percentage of time spent required to perform the direct reads, outside buffer pool | 0.00 | 0.00
 | PCT_DIR_W | The percentage of time required to perform the direct writes, outside buffer pool | | 0.00
 | PCT_FCM | The percentage of time spent on waiting to receive data through FCM or blocking on an FCM send operation | | 0.00
@@ -160,8 +160,20 @@ IO statistics per stmt - top statements by execution time
 | AVG_I_LRD | The average number of index pages that have been requested from the buffer pool (logical) for regular and large tablespaces. | 607.4 | 3.0
 | AVG_I_PRD | The average number of index pages read in from the tablespace containers (physical) for regular and large tablespaces. | 0.1 | 0.0
 | AVG_TD_PRD | The average number of data pages read in from the tablespace containers (physical) for temporary tablespaces | 0.0 | 0.0
-| AVG_TI_PRD | The average number of index pages read in from the tablespace containers (physical) for temporary table spaces | 0.0 | 0.0
-| AVG_COL_LRD | The average number of column-organized pages read in from the table space containers (physical) for regular and large table spaces | 0.0 | 0.0
+| AVG_TI_PRD | The average number of index pages read in from the tablespace containers (physical) for temporary tablespaces | 0.0 | 0.0
+| AVG_COL_LRD | The average number of column-organized pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
 | AVG_COL_PRD | The average number of column-organized pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
 | AVG_DIR_R_RQS | The average number of requests to perform a direct read of one or more sectors of data | 0.0 | 0.0
-| AVG_DIR_W_RQS | The average  number of requests to perform a direct write of one or more sectors of data | 0.0 | 0.0
+| AVG_DIR_W_RQS | The average  number of requests to perform a direct-write of one or more sectors of data | 0.0 | 0.0
+
+## Examining Log Disk Performance
+
+Database log write times 
+
+A high percentage of log disk wait time (PCT_LG_DSK in db2mon output) is common for transactional applications.
+
+| Metric | Meaning | Sample value | Env1 | Comment
+| ----- | ------- | ---------- | ------ | -------
+| NUM_LOG_WRITE_IO | The number of I/O requests issued by the logger for writing logdata to the disk | 57237 | 8756
+| LOG_WRITE_IO_PER_S | The number of I/O log requests per second | 1788.6562 | 1788.6562
+| LOG_WRITE_MB_PER_S | The size of writing log data to disk in MB |  | 5.2809
