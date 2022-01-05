@@ -174,8 +174,9 @@ A high percentage of log disk wait time (PCT_LG_DSK in db2mon output) is common 
 
 <br>
 In this example, log write time per I/O is 0.4 milliseconds and the percentage of log disk wait time is low. "Good" values will vary from system to system, but higher Log Wait percentage and write times above 4 milliseconds may suggest changes in storage configuration (cache, RAID, number of LUNs per filesystem, etc).<br>
+<br>
 
-ENV1/LOG_WRITE_TIME_PER_IO_MS : log write is slow, bottleneck
+ENV1/LOG_WRITE_TIME_PER_IO_MS : log write is vary slow, a bottleneck
 
 | Metric | Meaning | Sample value | Env1 
 | ----- | ------- | ---------- | ------ 
@@ -185,3 +186,26 @@ ENV1/LOG_WRITE_TIME_PER_IO_MS : log write is slow, bottleneck
 | LOG_WRITE_TIME | The total elapsed time spent by the logger writing log data to the disk | 25306 | 110772
 | LOG_WRITE_TIME_PER_IO_MS | The time elapsed by the logger writing log data per a single I/O request | 12.6509 | 0.4421
 | NUM_LOG_BUFFER_FULL | Number of times full log buffer caused agents to wait monitor element | 0 | 0
+
+##  Buffer pool read time
+<br>
+BPL#READS: Bufferpool read statistics (overall) 
+<br>
+
+High percentage bufferpool read time (PCT_POOL_R) is a common bottleneck, especially when the database is warming up (e.g. shortly after database activation or when a new application starts making connections). Average pool read times (AVG_READ_TIME) are reported at bufferpool and tablespace levels. Similarly, a high percentage for direct I/O time (for Large Objects) can be tracked in AVG_DRCT_READ_TIME and AVG_DRCT_WRITE_TIME.<br>
+
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
+| BP_NAME | BP16
+| POOL_DATA_L_READS | The number of data pages that have been requested from the buffer pool (logical) for regular and large table spaces | 3037899 | 359590 
+| POOL_DATA_P_READS | Indicates the number of data pages read in from the tablespace containers (physical) for regular and large table spaces | 44159 | 3218
+| POOL_INDEX_L_READS | Indicates the number of index pages that have been requested from the buffer pool (logical) for regular and large tablespaces. | 45043859 | 232830
+| POOL_INDEX_P_READS | Indicates the number of index pages read in from the tablespace containers (physical) for regular and large table spaces | 27427 |  0
+| POOL_COL_L_READS | Indicates the number of column-organized pages requested from the buffer pool (logical) for regular and large tablespaces | 0 | 0
+| POOL_COL_P_READS |  Indicates the number of column-organized pages read in from the table space containers (physical) for regular and large table spaces | 0 | 0
+| POOL_READ_TIME | Indicates the total amount of time spent reading in data and index pages from the table space containers (physical) for all types of table spaces | 19619 | 18273
+| AVG_READ_TIME | Average pool read time per a single pool read request | 5.67 | 0.27
+
+<br>
+Disk read and write I/O times <br>
+
