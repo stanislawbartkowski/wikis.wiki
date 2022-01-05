@@ -130,6 +130,7 @@ Comparing the database-level wait time table with the information on the busiest
 <br>
 Wait time breakdown for top SQL statements by execution time
 <br>
+
 | Metric | Meaning | Sample value | Env1 | Comment
 | ----- | ------- | ---------- | ------ | -------
 | PCT_WAIT | The percentage of total CPU time spent on waiting (as above)  | 53.67  | 36.31
