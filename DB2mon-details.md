@@ -107,3 +107,10 @@ In this example, each member spends 70% of each request waiting (PCT_RQST_WAIT).
 | PCT_FCM |  The percentage of time spent on waiting to receive data through FCM or blocking on an FCM send operation | | 0.0
 | PCT_TCPIP | The percentage of time spent on blocking on a TCP/IP send to the client or waiting for an incoming client request overTCP/IP excluding idle time | | 5.93
 
+## Identify the busiest statements
+
+<br>
+Comparing the database-level wait time table with the information on the busiest statements can identify whether high wait times are caused by just a few statements or a system-wide issue affecting most/all statements. System-wide issues may be improved by configuration changes or changes in hardware. Statement performance may be improved by altering SQL, adding or removing indexes, refreshing statistics (e.g. RUNSTATS), etc.<br>
+
+| Metric | Meaning | Sample value | Env1 | Comment
+| ----- | ------- | ---------- | ------ | -------
