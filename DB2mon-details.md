@@ -232,3 +232,18 @@ Round-trip CF command execution counts and average response times<br>
 | CF_CMD_NAME | Command name | 
 | TOTAL_CF_REQUESTS | 
 | AVG_CF_REQUEST_TIME_MICRO
+
+##  Reclaims of Index and Data pages (Pure Scale)
+<br>
+If reclaim wait time (PCT_RCLM) is above zero, the following data shows which table has the most reclaims, and whether the table or an index is being reclaimed:
+<br>
+Page reclaim metrics for index and data pages 
+<br>
+
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
+| TABSCHEMA |
+| TABNAME |
+| OBJTYPE |
+| PAGE_RECLAIMS | The number of times a page related to the object was reclaimed by another member in the Db2pureScale
+|  RECLAIM_WAIT_TIME | The amount of time spent waiting on page locks,where the lock request caused a page to be reclaimed.
