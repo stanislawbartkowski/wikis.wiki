@@ -50,6 +50,7 @@ Throughput metrics at database level
 ## Analysis of processing time for the database
 
 Time breakdown at database level (wait + processing)
+
 <br>
 Most time is spent executing sections (PCT_SECTION includes processing and wait times for SQL), with a chunk that is also spent in commit processing – which is considered normal.<br>
 
@@ -57,7 +58,7 @@ Most time is spent executing sections (PCT_SECTION includes processing and wait 
 | ----- | ------- | ---------- | ------ | -------
 | TOTAL_RQST_TM | The total amount of time spent working on requests. | 1035374 | 2209856
 | PCT_COMPILE | Percentage of request time spent on explicit compile | 0.04 | 0.05 | Spotting high compile times (over 15%) on a transactional system can be a sign of an application that is not following the best practice of using parameter markers and is instead using literals.
-| PCT_SECTION | Percentage of request time spent on executing section | 78.59 | 2.21
+| PCT_SECTION | Percentage of request time spent on executing section | 78.59 | 2.21 
 | PCT_SORT | Percentage of request time spent on executing sorting inside section | 0.74 | 0.0
 | PCT_COL | Percentage of request time spent on accessing column data in columnar tables | 0.0 | 0.0
 | PCT_COL_SYNOP | Percentage of request time spent accessing column synopsis tables | 0.0 | 0.0
