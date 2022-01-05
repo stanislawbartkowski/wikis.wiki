@@ -34,3 +34,7 @@ Throughput metrics at database level
 | ACT_PER_S | Number of completed activities per second | 22629.7 | 641.7
 | CMT_PER_S | Number of commits per second | 2361.1 | 641.4 | 
 | RB_PER_S | Rollback per second | 0.0 | 0.0
+| DDLCK_PER_S | Deadlock per second | 0.0 | 0.0
+| SEL_P_S | Selects per second | 13089.6 | 0.0
+| UID_P_S | Update/Insert/Delete statements per second | 641.6 | 641.6
+| ROWS_INS_P_S | Rows inserted per second | 4364.0 | 6.6
