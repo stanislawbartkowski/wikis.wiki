@@ -26,6 +26,10 @@ Common concepts
 | The package cache | An area of memory that DB2 uses to store access plans | https://datageek.blog/en/2016/09/20/db2-memory-area-in-depth-the-package-cache/
 | "Compile" | Explicit compiles are compilations directly initiated by a user request such as a bind, rebind, prepare or execute immediate | https://www.ibm.com/docs/en/db2/9.7?topic=elements-total-compile-time-total-compile-time
 | "Section" | A section is the DB2 UDB executable version of a SQL statement | https://www.progress.com/tutorials/odbc/db2-udb
+| Latches | The internal DB2 locks used to serialize access to shared data structures | https://www.ibm.com/support/pages/identifying-bufferpool-latch-contention
+| CF | Cluster caching facility PureScale concept | https://www.ibm.com/docs/en/db2/11.5?topic=ct-db2-purescale-feature-cluster-caching-facility-cf-configuration
+| Prefetch | Prefetch is a mechanism for reading a set of pages into the buffer pool with only one asynchronous I/O operation.| https://www.ibm.com/docs/en/db2-for-zos/12?topic=explain-prefetch-access-paths-prefetchd-s-l-u
+| FCM | Fast Communication Manager | https://www.ibm.com/docs/en/db2/11.5?topic=allocation-fcm-buffer-pool-memory-requirements
 
 ## Find the database throughput section near the beginning to identify work done by the system
 
@@ -78,6 +82,9 @@ PCT_COMPILE: Spotting high compile times (over 15%) on a transactional system ca
 ## Analysis of time spent waiting by the database. This report is often the most important top-level information on performance health
 
 Wait times at database level
+<br>
+
+In this example, each member spends 70% of each request waiting (PCT_RQST_WAIT). The majority of this wait time is spent performing CF communication (PCT_CF), followed by log writes (PCT_LG_DST) and lock wait (PCT_LOCK).<br>
 
 
 | Metric | Meaning | Sample value | Env1 | Comment
@@ -86,4 +93,17 @@ Wait times at database level
 | TOTAL_WAIT_TM | The total amount of time spent on waiting | 732450 | 2176203
 | PCT_RQST_WAIT | The percentage of total time spent on waiting | 70.74 | 98.47
 | PCT_LOCK | The percentage of total time spent on waiting on locks | 1.31 | 0.00
-| 
+| PCT_GLB_LOCK | The percentage of time spent on global lock waits, the lock being on a remote member | 0.57 | 0.0
+| PCT_LTCH | The percentage of time spent on latches | 0.89 | 0.11
+| PCT_LG_DSK | The percentage of time spent on  waiting for log records to be flushed to disk | 4.28 | 91.52 | High time spent on commits
+| PCT_LG_BUF | The percentage of time spent spent on s waiting for space int he log buffer | | 0.00
+| PCT_RCLM | (PureScale) The percentage of time spent on waiting on page locks, where the lock request caused a page to be reclaimed | | 0.0
+| PCT_CF | (PureScale) The percentage of time spent on communicating with the cluster caching facility. | 56.26 | 0.0
+| PCT_PFTCH | The percentage of time spent on waiting for an I/O server(prefetcher) to finish loading pages into the buffer pool. | | 0.0
+| PCT_DIAG | The percentage of time spent on waiting on a write to the db2diag logfile. | | 0.0
+| PCT_POOL_R | he percentage of time spent on reading data and index pages from the table space containers (physical) for all types of table spaces | | 0.82
+| PCT_DIR_R | The percentage of time spent on required to perform the direct reads, outside buffer pool | | 0.6
+| PCT_DIR_W  | The percentage of time required to perform the direct writes, outside buffer pool | | 0.00
+| PCT_FCM |  The percentage of time spent on waiting to receive data through FCM or blocking on an FCM send operation | | 0.0
+| PCT_TCPIP | The percentage of time spent on blocking on a TCP/IP send to the client or waiting for an incoming client request overTCP/IP excluding idle time | | 5.93
+
