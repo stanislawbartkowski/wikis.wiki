@@ -172,8 +172,16 @@ Database log write times
 
 A high percentage of log disk wait time (PCT_LG_DSK in db2mon output) is common for transactional applications.
 
-| Metric | Meaning | Sample value | Env1 | Comment
-| ----- | ------- | ---------- | ------ | -------
+<br>
+In this example, log write time per I/O is 0.4 milliseconds and the percentage of log disk wait time is low. "Good" values will vary from system to system, but higher Log Wait percentage and write times above 4 milliseconds may suggest changes in storage configuration (cache, RAID, number of LUNs per filesystem, etc).<br>
+
+ENV1/LOG_WRITE_TIME_PER_IO_MS : log write is slow, bottleneck
+
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
 | NUM_LOG_WRITE_IO | The number of I/O requests issued by the logger for writing logdata to the disk | 57237 | 8756
 | LOG_WRITE_IO_PER_S | The number of I/O log requests per second | 1788.6562 | 1788.6562
-| LOG_WRITE_MB_PER_S | The size of writing log data to disk in MB |  | 5.2809
+| LOG_WRITE_MB_PER_S | The size of writing log data to disk in MB | 7.0000 | 5.2809 
+| LOG_WRITE_TIME | The total elapsed time spent by the logger writing log data to the disk | 25306 | 110772
+| LOG_WRITE_TIME_PER_IO_MS | The time elapsed by the logger writing log data per a single I/O request | 12.6509 | 0.4421
+| NUM_LOG_BUFFER_FULL | Number of times full log buffer caused agents to wait monitor element | 0 | 0
