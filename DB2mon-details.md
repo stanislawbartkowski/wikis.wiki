@@ -80,3 +80,10 @@ PCT_COMPILE: Spotting high compile times (over 15%) on a transactional system ca
 Wait times at database level
 
 
+| Metric | Meaning | Sample value | Env1 | Comment
+| ----- | ------- | ---------- | ------ | -------
+| TOTAL_RQST_TM | The total amount of time spent working on requests (The same as above) | 1035374 | 2209856
+| TOTAL_WAIT_TM | The total amount of time spent on waiting | 732450 | 2176203
+| PCT_RQST_WAIT | The percentage of total time spent on waiting | 70.74 | 98.47
+| PCT_LOCK | The percentage of total time spent on waiting on locks | 1.31 | 0.00
+| 
