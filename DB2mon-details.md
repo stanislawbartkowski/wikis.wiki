@@ -209,3 +209,14 @@ High percentage bufferpool read time (PCT_POOL_R) is a common bottleneck, especi
 <br>
 Disk read and write I/O times <br>
 
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
+| TBSP_NAME | Tablespace name | TBS_OM
+| NUM_READS | Number of all read from tablespace: data, index and columnar | 29235 | 3217
+| AVG_READ_TIME | The average read time for all requests | 0.27 | 5.68
+| DIRECT_READ_REQS | The number of requests to perform a direct read of one or more sectors of data | 0 | 0
+| AVG_DRCT_READ_TIME | The average direct read time | 0 | 0 
+| NUM_WRITES | The number of all types of buffer pool data/index/columnar page was physically written to disk | | 77301
+| AVG_WRITE_TIME | The average write time of all types of data | |  2.06
+| DIRECT_WRITE_REQS | The number of direct-write requests | | 0
+| AVG_DRCT_WRITE_TIME | The average time od direct write request | | 0
