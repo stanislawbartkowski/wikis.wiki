@@ -109,8 +109,21 @@ In this example, each member spends 70% of each request waiting (PCT_RQST_WAIT).
 
 ## Identify the busiest statements
 
+
+Top SQL statements by execution time
+
 <br>
 Comparing the database-level wait time table with the information on the busiest statements can identify whether high wait times are caused by just a few statements or a system-wide issue affecting most/all statements. System-wide issues may be improved by configuration changes or changes in hardware. Statement performance may be improved by altering SQL, adding or removing indexes, refreshing statistics (e.g. RUNSTATS), etc.<br>
 
 | Metric | Meaning | Sample value | Env1 | Comment
 | ----- | ------- | ---------- | ------ | -------
+| NUM_EXEC | Number of execution | 61729 | 19399
+| COORD_STMT_EXEC_TIME | Execution time for statement by coordinator agent monitor element | 301979 | 15940
+| AVG_COORD_EXEC_TIME | Average coordinator execution time per single statement execution | 4.89 | 33.03
+| PCT_COORD_STMT_EXEC_TIME | Percentage of coordinator statement time per this statement | 15.09 | 
+| TOTAL_CPU_TIME | Total CPU time spent on statement | 29928189 | 10449038
+| AVG_CPU_TIME | Average CPU time spend on a single execution of the statement | 484  | 538
+| PCT_WAIT_TIME | The percentage of total CPU time spent on waiting | 53.67 | 36.31
+| AVG_SECT_TIME | The average section time spent in statement | 4.89 | 0.82
+| AVG_COL_TIME | The average elapsed time spent accessing columnar data in a query on column-organized tables. | 0.00 | 0.00
+
