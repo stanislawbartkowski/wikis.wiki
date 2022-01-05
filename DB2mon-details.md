@@ -117,7 +117,7 @@ Comparing the database-level wait time table with the information on the busiest
 
 | Metric | Meaning | Sample value | Env1 | Comment
 | ----- | ------- | ---------- | ------ | -------
-| NUM_EXEC | Number of execution | 61729 | 19399
+| NUM_EXEC | Number of executions | 61729 | 19399
 | COORD_STMT_EXEC_TIME | Execution time for statement by coordinator agent monitor element | 301979 | 15940
 | AVG_COORD_EXEC_TIME | Average coordinator execution time per single statement execution | 4.89 | 33.03
 | PCT_COORD_STMT_EXEC_TIME | Percentage of coordinator statement time per this statement | 15.09 | 
@@ -148,3 +148,20 @@ Wait time breakdown for top SQL statements by execution time
 | PCT_DIR_W | The percentage of time required to perform the direct writes, outside buffer pool | | 0.00
 | PCT_FCM | The percentage of time spent on waiting to receive data through FCM or blocking on an FCM send operation | | 0.00
 
+<br>
+IO statistics per stmt - top statements by execution time
+<br>
+
+| Metric | Meaning | Sample value | Env1 | Comment
+| ----- | ------- | ---------- | ------ | -------
+| NUM_EXEC | Number of executions (the same as above)| 61729 | 19339
+| AVG_D_LRD |The average number of data pages that have been requested from the buffer pool (logical) for regular and large tablespaces | 0.0 | 5.1
+| AVG_D_PRD | The average number of data pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
+| AVG_I_LRD | The average number of index pages that have been requested from the buffer pool (logical) for regular and large tablespaces. | 607.4 | 3.0
+| AVG_I_PRD | The average number of index pages read in from the tablespace containers (physical) for regular and large tablespaces. | 0.1 | 0.0
+| AVG_TD_PRD | The average number of data pages read in from the tablespace containers (physical) for temporary tablespaces | 0.0 | 0.0
+| AVG_TI_PRD | The average number of index pages read in from the tablespace containers (physical) for temporary table spaces | 0.0 | 0.0
+| AVG_COL_LRD | The average number of column-organized pages read in from the table space containers (physical) for regular and large table spaces | 0.0 | 0.0
+| AVG_COL_PRD | The average number of column-organized pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
+| AVG_DIR_R_RQS | The average number of requests to perform a direct read of one or more sectors of data | 0.0 | 0.0
+| AVG_DIR_W_RQS | The average  number of requests to perform a direct write of one or more sectors of data | 0.0 | 0.0
