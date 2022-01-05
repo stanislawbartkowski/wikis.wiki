@@ -43,4 +43,4 @@ Throughput metrics at database level
 | ROWS_RET_P_S | Rows returned per second | | 0.0
 | ROWS_MOD_P_S | Rows modified per second | | 648.0
 | PKG_CACHE_INS_P_S | The total number of times that a requested section was not available for use and had to be loaded into the package cache / per second | | 0.2
-| P_RD_PER_S | 
+| P_RD_PER_S | Number of physical reads from containers to buffer pools per second |  | 26.5
