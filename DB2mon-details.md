@@ -297,15 +297,16 @@ Example for doc sample
 ```
 MEMBER LATCH_NAME                                                   TOT_EXT_LATCH_WAIT_TIME_MS TOT_EXT_LATCH_WAITS  TIME_PER_LATCH_WAIT_MS
 ------ ------------------------------------------------------------ -------------------------- -------------------- ----------------------
-     0 SQLO_LT_SQLB_BPD__bpdLatch_SX                                                      2588                  453                   5.71
-     0 SQLO_LT_SQLP_DBCB__sqlp_dbcb_sem                                                    343                   28                  12.25
-     0 SQLO_LT_SQLD_PAGE_CACHE__pageCacheLatch                                              20                  537                   0.03
-     0 SQLO_LT_sqlo_waitpost__cs                                                             6                    5                   1.20
-     0 SQLO_LT_SQLP_LHSH__xhshlatch                                                          1                    1                   1.00
-     0 SQLO_LT_sqlo_WaitPostThreshold__cs                                                    1                    1                   1.00
-     0 SQLO_LT_sqmPartitionedRequestMetrics__metricsSyncPoint                                1                    1                   1.00
-     0 SQLO_LT_NO_IDENTITY                                                                   0                    8                   0.00
-     0 SQLO_LT_SMemPool__MemLatchType__latch                                                 0                    1                   0.00
-     0 SQLO_LT_sqmObjMetricsTable__m_objMetricsLatch                                         0                    4                   0.00
-     0 SQLO_LT_sqlra_workspace_sibling__workspace_sibling_latch                              0                    2                   0.00
-```
+ 0 SQLO_LT_SQLB_BPD_bpdLatch_SX                                                       7182                 4454                   1.61  
+ 3 SQLO_LT_SQLB_BPD_bpdLatch_SX                                                       4085                 1965                   2.07  
+ 2 SQLO_LT_SQLB_BPD_bpdLatch_SX                                                       3086                 2088                   1.47  
+ 1 SQLO_LT_SQLB_BPD_bpdLatch_SX                                                       1764                 1724                   1.02  
+ 0 SQLO_LT_SQLB_BPD_WARLatch                                                          1272                 1783                   0.71  
+ 2 SQLO_LT_SQLB_BPD_WARLatch                                                          1168                 2637                   0.44  
+ 3 SQLO_LT_SQLB_BPD_WARLatch                                                           706                 2110                   0.33  
+ 1 SQLO_LT_SQLB_BPD_WARLatch                                                           509                 1870                   0.27  
+ 0 SQLO_LT_SQLP_LHSH_hshlatch                                                          263                  758                   0.34  
+ 3 SQLO_LT_SQLI_INX_PAGE_CACHE_ipcLatch                                                240                   36                   6.66  
+ 2 SQLO_LT_SQLI_INX_PAGE_CACHE_ipcLatch                                                221                   45                   4.91  
+ 1 SQLO_LT_SQLI_INX_PAGE_CACHE_ipcLatch                                                193                   21                   9.19  
+ 0 SQLO_LT_SQLI_INX_PAGE_CACHE_ipcLatch                                                175                   25                   7.00```
