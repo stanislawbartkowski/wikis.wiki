@@ -262,3 +262,31 @@ Page reclaim metrics for SMP pages
 | OBJTYPE
 | SMP_PAGE_RECLAIMS |  The number of times a page related to a space map pagewas reclaimed by another member in the Db2pureScale® instancebefore its planned release
 | SMP_PAGE_RECLAIM_WAIT_TIME | The amount of time spent waiting on page locks,where the lock request caused a page to be reclaimed. 
+
+## Latch wait time
+<br>
+A high percentage (more than 15-20%) of latch wait time (PCT_LTCH) can result from various causes. The following example shows latch waits by type.
+<br>
+Latch wait metrics
+
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
+| LATCH_NAME | SQLO_LT_SQLB_BPD__bpdLatch_SX
+| TOT_EXT_LATCH_WAIT_TIME_MS | The amount of time, in milliseconds, spent in extended latch waits | 7182 | 2588
+| TOT_EXT_LATCH_WAITS | The number of extended latch waits | 4454 | 453
+| TIME_PER_LATCH_WAIT_MS | The average amount of time spent on single wait | 1.61 | 5.71
+
+Example for ENV1
+MEMBER LATCH_NAME                                                   TOT_EXT_LATCH_WAIT_TIME_MS TOT_EXT_LATCH_WAITS  TIME_PER_LATCH_WAIT_MS
+------ ------------------------------------------------------------ -------------------------- -------------------- ----------------------
+     0 SQLO_LT_SQLB_BPD__bpdLatch_SX                                                      2588                  453                   5.71
+     0 SQLO_LT_SQLP_DBCB__sqlp_dbcb_sem                                                    343                   28                  12.25
+     0 SQLO_LT_SQLD_PAGE_CACHE__pageCacheLatch                                              20                  537                   0.03
+     0 SQLO_LT_sqlo_waitpost__cs                                                             6                    5                   1.20
+     0 SQLO_LT_SQLP_LHSH__xhshlatch                                                          1                    1                   1.00
+     0 SQLO_LT_sqlo_WaitPostThreshold__cs                                                    1                    1                   1.00
+     0 SQLO_LT_sqmPartitionedRequestMetrics__metricsSyncPoint                                1                    1                   1.00
+     0 SQLO_LT_NO_IDENTITY                                                                   0                    8                   0.00
+     0 SQLO_LT_SMemPool__MemLatchType__latch                                                 0                    1                   0.00
+     0 SQLO_LT_sqmObjMetricsTable__m_objMetricsLatch                                         0                    4                   0.00
+     0 SQLO_LT_sqlra_workspace_sibling__workspace_sibling_latch                              0                    2                   0.00
