@@ -269,6 +269,7 @@ The following example shows reclaims of SMP pages, which are often due to heavy 
 <br>
 Page reclaim metrics for SMP pages 
 <br>
+
 | Metric | Meaning | Sample value | Env1 
 | ----- | ------- | ---------- | ------ 
 | TABSCHEMA
