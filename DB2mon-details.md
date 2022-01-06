@@ -58,7 +58,7 @@ Throughput metrics at database level
 | RB_PER_S | Rollback per second | 0.0 | 0.0 | 1.1
 | DDLCK_PER_S | Deadlock per second | 0.0 | 0.0 | 0.0
 | SEL_P_S | Selects per second | 13089.6 | 0.0 | 5.0
-| UID_P_S | Update/Insert/Delete statements per second | 641.6 | 641.6 | 1.9
+| UID_P_S | Update/Insert/Delete statements per second | 9540.0 | 641.6 | 1.9
 | ROWS_INS_P_S | Rows inserted per second | 4364.0 | | 0.6 
 | ROWS_UPD_P_S | Rows updated per second | |  641.4 | 0.1 (403.1 members)
 | ROWS_RET_P_S | Rows returned per second | | 0.0 | 13436.9
