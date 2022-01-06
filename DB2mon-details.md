@@ -243,17 +243,17 @@ High pool read times is a common issue. High pool read times are reported in the
 <br>
 
 
-| Metric | Meaning | Sample value | Env1 
-| ----- | ------- | ---------- | ------ 
-| TBSP_NAME | Tablespace name | TBS_OM
-| NUM_READS | Number of all read from tablespace: data, index and columnar | 29235 | 3217
-| AVG_READ_TIME | The average read time for all requests | 0.27 | 5.68
-| DIRECT_READ_REQS | The number of requests to perform a direct read of one or more sectors of data | 0 | 0
-| AVG_DRCT_READ_TIME | The average direct read time | 0 | 0 
-| NUM_WRITES | The number of all types of buffer pool data/index/columnar page was physically written to disk | | 77301
-| AVG_WRITE_TIME | The average write time of all types of data | |  2.06
-| DIRECT_WRITE_REQS | The number of direct-write requests | | 0
-| AVG_DRCT_WRITE_TIME | The average time od direct write request | | 0
+| Metric | Meaning | Sample value | Env1 | Env2
+| ----- | ------- | ---------- | ------ | ----
+| TBSP_NAME | Tablespace name | TBS_OM | ----
+| NUM_READS | Number of all read from tablespace: data, index and columnar | 29235 | 3217 | 329906
+| AVG_READ_TIME | The average read time for all requests | 0.27 | 5.68 | 0.86
+| DIRECT_READ_REQS | The number of requests to perform a direct read of one or more sectors of data | 0 | 0 |0
+| AVG_DRCT_READ_TIME | The average direct read time | 0 | 0  | 0 
+| NUM_WRITES | The number of all types of buffer pool data/index/columnar page was physically written to disk | | 77301 | 74
+| AVG_WRITE_TIME | The average write time of all types of data | |  2.06 | 0.1
+| DIRECT_WRITE_REQS | The number of direct-write requests | | 0 | 0
+| AVG_DRCT_WRITE_TIME | The average time od direct write request | | 0 | 0
 
 ## Round-trip time for messages between the members and CFs (PureScale)
 
