@@ -277,6 +277,7 @@ Latch wait metrics
 | TIME_PER_LATCH_WAIT_MS | The average amount of time spent on single wait | 1.61 | 5.71
 
 Example for ENV1
+```
 MEMBER LATCH_NAME                                                   TOT_EXT_LATCH_WAIT_TIME_MS TOT_EXT_LATCH_WAITS  TIME_PER_LATCH_WAIT_MS
 ------ ------------------------------------------------------------ -------------------------- -------------------- ----------------------
      0 SQLO_LT_SQLB_BPD__bpdLatch_SX                                                      2588                  453                   5.71
@@ -290,3 +291,4 @@ MEMBER LATCH_NAME                                                   TOT_EXT_LATC
      0 SQLO_LT_SMemPool__MemLatchType__latch                                                 0                    1                   0.00
      0 SQLO_LT_sqmObjMetricsTable__m_objMetricsLatch                                         0                    4                   0.00
      0 SQLO_LT_sqlra_workspace_sibling__workspace_sibling_latch                              0                    2                   0.00
+```
