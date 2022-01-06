@@ -178,19 +178,19 @@ I/O information can indicate whether a statement is using an index. AVG_I_LRD st
 
 <br>
 
-| Metric | Meaning | Sample value | Env1 
-| ----- | ------- | ---------- | ------ 
-| NUM_EXEC | Number of executions (the same as above)| 61729 | 19339
-| AVG_D_LRD |The average number of data pages that have been requested from the buffer pool (logical) for regular and large tablespaces | 0.0 | 5.1
-| AVG_D_PRD | The average number of data pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
-| AVG_I_LRD | The average number of index pages that have been requested from the buffer pool (logical) for regular and large tablespaces. | 607.4 | 3.0
-| AVG_I_PRD | The average number of index pages read in from the tablespace containers (physical) for regular and large tablespaces. | 0.1 | 0.0
-| AVG_TD_PRD | The average number of data pages read in from the tablespace containers (physical) for temporary tablespaces | 0.0 | 0.0
+| Metric | Meaning | Sample value | Env1 | Env2 
+| ----- | ------- | ---------- | ------  | ----  
+| NUM_EXEC | Number of executions (the same as above)| 61729 | 19339 | 2
+| AVG_D_LRD |The average number of data pages that have been requested from the buffer pool (logical) for regular and large tablespaces | 0.0 | 5.1 | 4
+| AVG_D_PRD | The average number of data pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0 | 0
+| AVG_I_LRD | The average number of index pages that have been requested from the buffer pool (logical) for regular and large tablespaces. | 607.4 | 3.0 | 3
+| AVG_I_PRD | The average number of index pages read in from the tablespace containers (physical) for regular and large tablespaces. | 0.1 | 0.0 | 0
+| AVG_TD_PRD | The average number of data pages read in from the tablespace containers (physical) for temporary tablespaces | 0.0 | 0.0 | 0
 | AVG_TI_PRD | The average number of index pages read in from the tablespace containers (physical) for temporary tablespaces | 0.0 | 0.0
-| AVG_COL_LRD | The average number of column-organized pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
-| AVG_COL_PRD | The average number of column-organized pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
-| AVG_DIR_R_RQS | The average number of requests to perform a direct read of one or more sectors of data | 0.0 | 0.0
-| AVG_DIR_W_RQS | The average  number of requests to perform a direct-write of one or more sectors of data | 0.0 | 0.0
+| AVG_COL_LRD | The average number of column-organized pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0 | 0
+| AVG_COL_PRD | The average number of column-organized pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0 | 0
+| AVG_DIR_R_RQS | The average number of requests to perform a direct read of one or more sectors of data | 0.0 | 0.0 | 2
+| AVG_DIR_W_RQS | The average  number of requests to perform a direct-write of one or more sectors of data | 0.0 | 0.0 | 0
 
 ## Examining Log Disk Performance
 
