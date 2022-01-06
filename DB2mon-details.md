@@ -15,6 +15,18 @@ This page contains details about DB2 monitoring tool, sample and an explanation
 | Storage | SSD disk
 | Workload | (homegrown DB2 XML performance tool, intensive JMeter workload updating XML column)
 
+## Env2
+| Property | Value |
+| ----- | ----- |
+| Hardware | IBM Integrated Analytics System (IIAS)
+| DB2 version | DB2 11.5.5
+| CPU | 192 cores
+| RAM | 500 GB
+| Storage | Appropriate
+| Workload | OLAP workload, loading
+
+(sample metrics for coordinator node: member 0)
+
 # DB2Mon
 
 https://www.ibm.com/support/pages/performance-monitor-data-collection-and-reports-using-db2mon
@@ -36,23 +48,23 @@ Common concepts
 
 ## Find the database throughput section near the beginning to identify work done by the system
 
-Throughput metrics at the database level
+Throughput metrics at database level
 
-| Metric | Meaning | Sample value | Env1 
+| Metric | Meaning | Sample value | Env1 | Env2
 | ----- | ------- | ---------- | ------ 
-| TS_DELTA | db2mon time parameter | 35 | 121
-| ACT_PER_S | Number of completed activities per second | 22629.7 | 641.7
-| CMT_PER_S | Number of commits per second | 2361.1 | 641.4 | 
-| RB_PER_S | Rollback per second | 0.0 | 0.0
-| DDLCK_PER_S | Deadlock per second | 0.0 | 0.0
-| SEL_P_S | Selects per second | 13089.6 | 0.0
-| UID_P_S | Update/Insert/Delete statements per second | 641.6 | 641.6
-| ROWS_INS_P_S | Rows inserted per second | 4364.0 | 6.6
-| ROWS_UPD_P_S | Rows updated per second | |  641.4 
-| ROWS_RET_P_S | Rows returned per second | | 0.0
-| ROWS_MOD_P_S | Rows modified per second | | 648.0
-| PKG_CACHE_INS_P_S | The total number of times that a requested section was not available for use and had to be loaded into the package cache / per second | | 0.2
-| P_RD_PER_S | Number of physical reads from containers to buffer pools per second |  | 26.5
+| TS_DELTA | db2mon time parameter | 35 | 121 | 190
+| ACT_PER_S | Number of completed activities per second | 22629.7 | 641.7 | 11.5
+| CMT_PER_S | Number of commits per second | 2361.1 | 641.4 | 6.8
+| RB_PER_S | Rollback per second | 0.0 | 0.0 | 1.1
+| DDLCK_PER_S | Deadlock per second | 0.0 | 0.0 | 0.0
+| SEL_P_S | Selects per second | 13089.6 | 0.0 | 5.0
+| UID_P_S | Update/Insert/Delete statements per second | 641.6 | 641.6 | 1.9
+| ROWS_INS_P_S | Rows inserted per second | 4364.0 | 0.6 |
+| ROWS_UPD_P_S | Rows updated per second | |  641.4 | 0.1 (403.1 members)
+| ROWS_RET_P_S | Rows returned per second | | 0.0 | 13436.9
+| ROWS_MOD_P_S | Rows modified per second | | 648.0 |  2500.0
+| PKG_CACHE_INS_P_S | The total number of times that a requested section was not available for use and had to be loaded into the package cache / per second | | 0.2 | 0.6
+| P_RD_PER_S | Number of physical reads from containers to buffer pools per second |  | 26.5 | 0.0 (1467 members)
 
 ## Analysis of processing time for the database
 
