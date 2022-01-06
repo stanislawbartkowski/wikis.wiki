@@ -154,22 +154,22 @@ Comparing the database-level wait time table with the information on the busiest
 Wait time breakdown for top SQL statements by execution time
 <br>
 
-| Metric | Meaning | Sample value | Env1 
-| ----- | ------- | ---------- | ------ 
-| PCT_WAIT | The percentage of total CPU time spent on waiting (as above)  | 53.67  | 36.31
-| PCT_LG_DSK | The percentage of time spent on  waiting for log records to be flushed to disk | 0.00 | 0.00
-| PCT_LG_BUF | The percentage of time spent on waiting for space into the log buffer | 0.00 | 0.00
-| PCT_LOCK | The percentage of total time spent on waiting on locks | 2.37 | 0.00 
-| PCT_GL_LK | The percentage of time spent on global lock waits, the lock is on a remote member | 0.36 | 6.84
-| PCT_LTCH | The percentage of time spent on latches | 2.34  | 0.00
-| PCT_RCLM | (PureScale) The percentage of time spent on waiting on page locks, where the lock request caused a page to be reclaimed | 0.00 | 0.00
-| PCT_CF | (PureScale) The percentage of time spent on communicating with the cluster caching facility. | 47.55 | 0.00
-| PCT_PFTCH | The percentage of time spent on waiting for an I/O server(prefetcher) to finish loading pages into the buffer pool. | 0.00 | 0.00
-| PCT_DIAG | The percentage of time spent on waiting on a write to the db2diag logfile. | 0.00 | 0.00
-| PCT_POOL_R | The percentage of time spent on reading data and index pages from the tablespace containers (physical) for all types of tablespaces | 1.40 | 29.47
-| PCT_DIR_R |The percentage of time spent required to perform the direct reads, outside buffer pool | 0.00 | 0.00
-| PCT_DIR_W | The percentage of time required to perform the direct writes, outside buffer pool | | 0.00
-| PCT_FCM | The percentage of time spent on waiting to receive data through FCM or blocking on an FCM send operation | | 0.00
+| Metric | Meaning | Sample value | Env1 | Env2
+| ----- | ------- | ---------- | ------  | ---
+| PCT_WAIT | The percentage of total CPU time spent on waiting (as above)  | 53.67  | 36.31 | 95.73
+| PCT_LG_DSK | The percentage of time spent on  waiting for log records to be flushed to disk | 0.00 | 0.00 | 0.55
+| PCT_LG_BUF | The percentage of time spent on waiting for space into the log buffer | 0.00 | 0.00 | 0.00
+| PCT_LOCK | The percentage of total time spent on waiting on locks | 2.37 | 0.00 | 0.00 | 0.00
+| PCT_GL_LK | The percentage of time spent on global lock waits, the lock is on a remote member | 0.36 | 6.84 | 0.00
+| PCT_LTCH | The percentage of time spent on latches | 2.34  | 0.00 | 0.00
+| PCT_RCLM | (PureScale) The percentage of time spent on waiting on page locks, where the lock request caused a page to be reclaimed | 0.00 | 0.00 | 0.00
+| PCT_CF | (PureScale) The percentage of time spent on communicating with the cluster caching facility. | 47.55 | 0.00 | 0.00
+| PCT_PFTCH | The percentage of time spent on waiting for an I/O server(prefetcher) to finish loading pages into the buffer pool. | 0.00 | 0.00 | 0.00
+| PCT_DIAG | The percentage of time spent on waiting on a write to the db2diag logfile. | 0.00 | 0.00 | 0.00
+| PCT_POOL_R | The percentage of time spent on reading data and index pages from the tablespace containers (physical) for all types of tablespaces | 1.40 | 29.47 | 0.00
+| PCT_DIR_R |The percentage of time spent required to perform the direct reads, outside buffer pool | 0.00 | 0.00 | 0.55
+| PCT_DIR_W | The percentage of time required to perform the direct writes, outside buffer pool | | 0.00 | 0.00
+| PCT_FCM | The percentage of time spent on waiting to receive data through FCM or blocking on an FCM send operation | | 0.00 | 25.97
 
 <br>
 IO statistics per stmt - top statements by execution time<br>
