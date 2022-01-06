@@ -59,7 +59,7 @@ Throughput metrics at database level
 | DDLCK_PER_S | Deadlock per second | 0.0 | 0.0 | 0.0
 | SEL_P_S | Selects per second | 13089.6 | 0.0 | 5.0
 | UID_P_S | Update/Insert/Delete statements per second | 9540.0 | 641.6 | 1.9
-| ROWS_INS_P_S | Rows inserted per second | 4364.0 | | 0.6 
+| ROWS_INS_P_S | Rows inserted per second | 4364.0 | 0.0 | 0.6 
 | ROWS_UPD_P_S | Rows updated per second | |  641.4 | 0.1 (403.1 members)
 | ROWS_RET_P_S | Rows returned per second | | 0.0 | 13436.9
 | ROWS_MOD_P_S | Rows modified per second | | 648.0 |  2500.0
@@ -75,7 +75,7 @@ Most time is spent executing sections (PCT_SECTION includes processing and wait 
 <br>
 
 PCT_COMPILE: Spotting high compile times (over 15%) on a transactional system can be a sign of an application that is not following the best practice of using parameter markers and is instead using literals.<br>
->br?
+<br>
 Comment:
 * Env1 : transactional, most of the time is committing
 * Env2 : OLAP, no committing, also column organized tables
