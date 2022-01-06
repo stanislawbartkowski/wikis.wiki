@@ -79,6 +79,7 @@ PCT_COMPILE: Spotting high compile times (over 15%) on a transactional system ca
 <br>
 Comment:
 * Env1 : transactional, most of the time is committing
+
 * Env2 : OLAP, no committing, also column organized tables
 
 | Metric | Meaning | Sample value | Env1 | Env2
