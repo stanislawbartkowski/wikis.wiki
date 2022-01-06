@@ -110,7 +110,7 @@ Env1: PCT_LG_DSK, transactional workload, most of the time transaction log writi
 Env2: PCT_FCM, PCT_LTCH, Distributed,  MMP, most of the time communication between nodes, PC
 
 | Metric | Meaning | Sample value | Env1 | Env2 (coord) | Env2 (member)
-| ----- | ------- | ---------- | ------ 
+| ----- | ------- | ---------- | ------ | --- | ----
 | TOTAL_RQST_TM | The total amount of time spent working on requests (The same as above) | 1035374 | 2209856 | 6701006 | 5608004
 | TOTAL_WAIT_TM | The total amount of time spent on waiting | 732450 | 2176203 | 6367786 | 3107040
 | PCT_RQST_WAIT | The percentage of total time spent on waiting | 70.74 | 98.47 | 95.02 | 55.40
