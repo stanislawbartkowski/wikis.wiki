@@ -246,4 +246,19 @@ Page reclaim metrics for index and data pages
 | TABNAME |
 | OBJTYPE |
 | PAGE_RECLAIMS | The number of times a page related to the object was reclaimed by another member in the Db2pureScale
-|  RECLAIM_WAIT_TIME | The amount of time spent waiting on page locks,where the lock request caused a page to be reclaimed.
+| RECLAIM_WAIT_TIME | The amount of time spent waiting on page locks,where the lock request caused a page to be reclaimed.
+
+# Reclaims of SMP pages (PureScale)
+
+The following example shows reclaims of SMP pages, which are often due to heavy inserts into a table with a too-small tablespace extent size.
+
+<br>
+Page reclaim metrics for SMP pages 
+<br>
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
+| TABSCHEMA
+| TABNAME
+| OBJTYPE
+| SMP_PAGE_RECLAIMS |  The number of times a page related to a space map pagewas reclaimed by another member in the Db2pureScale® instancebefore its planned release
+| SMP_PAGE_RECLAIM_WAIT_TIME | The amount of time spent waiting on page locks,where the lock request caused a page to be reclaimed. 
