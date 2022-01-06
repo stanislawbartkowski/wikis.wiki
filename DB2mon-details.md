@@ -304,12 +304,12 @@ A high percentage (more than 15-20%) of latch wait time (PCT_LTCH) can result fr
 <br>
 Latch wait metrics
 
-| Metric | Meaning | Sample value | Env1 
+| Metric | Meaning | Sample value | Env1 | Env2 
 | ----- | ------- | ---------- | ------ 
-| LATCH_NAME | SQLO_LT_SQLB_BPD__bpdLatch_SX
-| TOT_EXT_LATCH_WAIT_TIME_MS | The amount of time, in milliseconds, spent in extended latch waits | 7182 | 2588
-| TOT_EXT_LATCH_WAITS | The number of extended latch waits | 4454 | 453
-| TIME_PER_LATCH_WAIT_MS | The average amount of time spent on single wait | 1.61 | 5.71
+| LATCH_NAME | SQLO_LT_SQLB_BPD__bpdLatch_SX | SQLO_LT_ibm_cde__query__TableQueue__mTQMutex
+| TOT_EXT_LATCH_WAIT_TIME_MS | The amount of time, in milliseconds, spent in extended latch waits | 7182 | 2588 | 601828
+| TOT_EXT_LATCH_WAITS | The number of extended latch waits | 4454 | 453 | 101
+| TIME_PER_LATCH_WAIT_MS | The average amount of time spent on single wait | 1.61 | 5.71 |5958.69
 
 Example for ENV1
 ```
@@ -347,4 +347,15 @@ MEMBER LATCH_NAME                                                   TOT_EXT_LATC
  0 SQLO_LT_SQLI_INX_PAGE_CACHE_ipcLatch                                                175                   25                   7.00
 ```
 
+Example for Env2 
+```
+MEMBER LATCH_NAME                                                   TOT_EXT_LATCH_WAIT_TIME_MS TOT_EXT_LATCH_WAITS  TIME_PER_LATCH_WAIT_MS
+------ ------------------------------------------------------------ -------------------------- -------------------- ----------------------
+    15 SQLO_LT_SQLKT_CB__multiReaderLatch                                              2760789                   28               98599.60
+     7 SQLO_LT_ibm_cde__query__TableQueue__mTQMutex                                     601828                  101                5958.69
+    12 SQLO_LT_ibm_cde__query__TableQueue__mTQMutex                                     596051                   96                6208.86
+    16 SQLO_LT_ibm_cde__query__TableQueue__mTQMutex                                     559837                   98                5712.62
+     2 SQLO_LT_SQLB_BPD__bpdLatch_SX                                                      4592                  310                  14.81
+     1 SQLO_LT_SQLB_BPD__bpdLatch_SX                                                      4574                  263                  17.39
 
+```
