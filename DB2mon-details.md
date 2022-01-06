@@ -46,8 +46,9 @@ Common concepts
 | Prefetch | Prefetch is a mechanism for reading a set of pages into the buffer pool with only one asynchronous I/O operation.| https://www.ibm.com/docs/en/db2-for-zos/12?topic=explain-prefetch-access-paths-prefetchd-s-l-u
 | FCM | Fast Communication Manager | https://www.ibm.com/docs/en/db2/11.5?topic=allocation-fcm-buffer-pool-memory-requirements
 | Request | (internal) DB2 UDB processing actually works in terms of SQL requests rather than SQL statements | https://www.progress.com/tutorials/odbc/db2-udb
+| Asynchronous/synchronous | Synchronous read - CPU wait for the result. Asynchronous - opposite. Sequential Prefetch,Dynamic prefetch | https://www.toolbox.com/tech/oracle/question/synchronous-i-o-vs-asynchronous-i-o-030714/
 
-## Find the database throughput section near the beginning to identify work done by the system
+## Find the database throughput section near the beginning to identify work done by the system:  
 
 Throughput metrics at database level
 
