@@ -305,7 +305,7 @@ A high percentage (more than 15-20%) of latch wait time (PCT_LTCH) can result fr
 Latch wait metrics
 
 | Metric | Meaning | Sample value | Env1 | Env2 
-| ----- | ------- | ---------- | ------ 
+| ----- | ------- | ---------- | ------ | ---- 
 | LATCH_NAME | SQLO_LT_SQLB_BPD__bpdLatch_SX | SQLO_LT_ibm_cde__query__TableQueue__mTQMutex
 | TOT_EXT_LATCH_WAIT_TIME_MS | The amount of time, in milliseconds, spent in extended latch waits | 7182 | 2588 | 601828
 | TOT_EXT_LATCH_WAITS | The number of extended latch waits | 4454 | 453 | 101
