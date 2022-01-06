@@ -223,17 +223,17 @@ BPL#READS: Bufferpool read statistics (overall)
 
 High percentage bufferpool read time (PCT_POOL_R) is a common bottleneck, especially when the database is warming up (e.g. shortly after database activation or when a new application starts making connections). Average pool read times (AVG_READ_TIME) are reported at bufferpool and tablespace levels. Similarly, a high percentage for direct I/O time (for Large Objects) can be tracked in AVG_DRCT_READ_TIME and AVG_DRCT_WRITE_TIME.<br>
 
-| Metric | Meaning | Sample value | Env1 
-| ----- | ------- | ---------- | ------ 
+| Metric | Meaning | Sample value | Env1 | Env2 coord | Env2 member
+| ----- | ------- | ---------- | ------ | ---- | -----
 | BP_NAME | BP16
-| POOL_DATA_L_READS | The number of data pages that have been requested from the buffer pool (logical) for regular and large table spaces | 3037899 | 359590 
-| POOL_DATA_P_READS | Indicates the number of data pages read in from the tablespace containers (physical) for regular and large table spaces | 44159 | 3218
-| POOL_INDEX_L_READS | Indicates the number of index pages that have been requested from the buffer pool (logical) for regular and large tablespaces. | 45043859 | 232830
-| POOL_INDEX_P_READS | Indicates the number of index pages read in from the tablespace containers (physical) for regular and large table spaces | 27427 |  0
-| POOL_COL_L_READS | Indicates the number of column-organized pages requested from the buffer pool (logical) for regular and large tablespaces | 0 | 0
-| POOL_COL_P_READS |  Indicates the number of column-organized pages read in from the table space containers (physical) for regular and large table spaces | 0 | 0
-| POOL_READ_TIME | Indicates the total amount of time spent reading in data and index pages from the table space containers (physical) for all types of table spaces | 19619 | 18273
-| AVG_READ_TIME | Average pool read time per a single pool read request | 5.67 | 0.27
+| POOL_DATA_L_READS | The number of data pages that have been requested from the buffer pool (logical) for regular and large table spaces | 3037899 | 359590 | 58506 | 167737
+| POOL_DATA_P_READS | Indicates the number of data pages read in from the tablespace containers (physical) for regular and large table spaces | 44159 | 3218 | 0 | 2723
+| POOL_INDEX_L_READS | Indicates the number of index pages that have been requested from the buffer pool (logical) for regular and large tablespaces. | 45043859 | 232830 | 56719 | 102246
+| POOL_INDEX_P_READS | Indicates the number of index pages read in from the tablespace containers (physical) for regular and large table spaces | 27427 |  0 | 0 | 75
+| POOL_COL_L_READS | Indicates the number of column-organized pages requested from the buffer pool (logical) for regular and large tablespaces | 0 | 0 | 0 | 909672
+| POOL_COL_P_READS |  Indicates the number of column-organized pages read in from the table space containers (physical) for regular and large table spaces | 0 | 0 | 0 | 257798
+| POOL_READ_TIME | Indicates the total amount of time spent reading in data and index pages from the table space containers (physical) for all types of table spaces | 19619 | 18273 | 0 | 221163
+| AVG_READ_TIME | Average pool read time per a single pool read request | 5.67 | 0.27 | 0 | 0.84
 
 <br>
 Disk read and write I/O times <br>
