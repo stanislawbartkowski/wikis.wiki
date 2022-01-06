@@ -19,6 +19,7 @@ This page contains details about DB2 monitoring tool, sample and an explanation
 
 https://www.ibm.com/support/pages/performance-monitor-data-collection-and-reports-using-db2mon
 
+
 Common concepts 
 | Concept | Description | Link
 | ---- | ---- | -----
@@ -323,7 +324,4 @@ MEMBER LATCH_NAME                                                   TOT_EXT_LATC
  0 SQLO_LT_SQLI_INX_PAGE_CACHE_ipcLatch                                                175                   25                   7.00
 ```
 
-# db2mon, another doc
-
-https://www.ibm.com/docs/en/db2/11.5?topic=tuning-collecting-reporting-performance-monitor-data
 
