@@ -208,7 +208,7 @@ In this example, log write time per I/O is 0.4 milliseconds and the percentage o
 ENV1/LOG_WRITE_TIME_PER_IO_MS : log write is very slow, a bottleneck
 
 | Metric | Meaning | Sample value | Env1 | Env2 coord | Env2 member
-| ----- | ------- | ---------- | ------ 
+| ----- | ------- | ---------- | ------ | ---- | ----- |
 | NUM_LOG_WRITE_IO | The number of I/O requests issued by the logger for writing logdata to the disk | 57237 | 8756 | 867 | 4334
 | LOG_WRITE_IO_PER_S | The number of I/O log requests per second | 1788.6562 | 1788.6562 | 4.5631 | 22.8105
 | LOG_WRITE_MB_PER_S | The size of writing log data to disk in MB | 7.0000 | 5.2809 | 0.0421 | 0.3421
