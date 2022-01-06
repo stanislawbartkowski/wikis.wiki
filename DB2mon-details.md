@@ -61,8 +61,8 @@ Most time is spent executing sections (PCT_SECTION includes processing and wait 
 
 PCT_COMPILE: Spotting high compile times (over 15%) on a transactional system can be a sign of an application that is not following the best practice of using parameter markers and is instead using literals.<br>
 
-| Metric | Meaning | Sample value | Env1 | Comment
-| ----- | ------- | ---------- | ------ | -------
+| Metric | Meaning | Sample value | Env1
+| ----- | ------- | ---------- | ------ 
 | TOTAL_RQST_TM | The total amount of time spent working on requests. | 1035374 | 2209856
 | PCT_COMPILE | Percentage of request time spent on explicit compile | 0.04 | 0.05 | 
 | PCT_SECTION | Percentage of request time spent on executing section | 78.59 | 2.21 
@@ -87,8 +87,8 @@ Wait times at database level
 In this example, each member spends 70% of each request waiting (PCT_RQST_WAIT). The majority of this wait time is spent performing CF communication (PCT_CF), followed by log writes (PCT_LG_DST) and lock wait (PCT_LOCK).<br>
 
 
-| Metric | Meaning | Sample value | Env1 | Comment
-| ----- | ------- | ---------- | ------ | -------
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
 | TOTAL_RQST_TM | The total amount of time spent working on requests (The same as above) | 1035374 | 2209856
 | TOTAL_WAIT_TM | The total amount of time spent on waiting | 732450 | 2176203
 | PCT_RQST_WAIT | The percentage of total time spent on waiting | 70.74 | 98.47
@@ -115,8 +115,8 @@ Top SQL statements by execution time
 <br>
 Comparing the database-level wait time table with the information on the busiest statements can identify whether high wait times are caused by just a few statements or a system-wide issue affecting most/all statements. System-wide issues may be improved by configuration changes or changes in hardware. Statement performance may be improved by altering SQL, adding or removing indexes, refreshing statistics (e.g. RUNSTATS), etc.<br>
 
-| Metric | Meaning | Sample value | Env1 | Comment
-| ----- | ------- | ---------- | ------ | -------
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
 | NUM_EXEC | Number of executions | 61729 | 19399
 | COORD_STMT_EXEC_TIME | Execution time for statement by coordinator agent monitor element | 301979 | 15940
 | AVG_COORD_EXEC_TIME | Average coordinator execution time per single statement execution | 4.89 | 33.03
@@ -131,8 +131,8 @@ Comparing the database-level wait time table with the information on the busiest
 Wait time breakdown for top SQL statements by execution time
 <br>
 
-| Metric | Meaning | Sample value | Env1 | Comment
-| ----- | ------- | ---------- | ------ | -------
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
 | PCT_WAIT | The percentage of total CPU time spent on waiting (as above)  | 53.67  | 36.31
 | PCT_LG_DSK | The percentage of time spent on  waiting for log records to be flushed to disk | 0.00 | 0.00
 | PCT_LG_BUF | The percentage of time spent on waiting for space into the log buffer | 0.00 | 0.00
@@ -149,11 +149,14 @@ Wait time breakdown for top SQL statements by execution time
 | PCT_FCM | The percentage of time spent on waiting to receive data through FCM or blocking on an FCM send operation | | 0.00
 
 <br>
-IO statistics per stmt - top statements by execution time
+IO statistics per stmt - top statements by execution time<br>
+<br>
+I/O information can indicate whether a statement is using an index. AVG_I_LRD stands for average index logical reads per execution. AVG_D_LRD stands for average data logical reads. In the previous output, the first four entries have high AVG_I_LRD values and AVG_D_LRD values of zero. This combination of values is indicative of an index-based plan. If a statement has high data logical reads and low index logical reads, changes to the indexes might improve performance.
+
 <br>
 
-| Metric | Meaning | Sample value | Env1 | Comment
-| ----- | ------- | ---------- | ------ | -------
+| Metric | Meaning | Sample value | Env1 
+| ----- | ------- | ---------- | ------ 
 | NUM_EXEC | Number of executions (the same as above)| 61729 | 19339
 | AVG_D_LRD |The average number of data pages that have been requested from the buffer pool (logical) for regular and large tablespaces | 0.0 | 5.1
 | AVG_D_PRD | The average number of data pages read in from the tablespace containers (physical) for regular and large table spaces | 0.0 | 0.0
@@ -171,6 +174,9 @@ IO statistics per stmt - top statements by execution time
 Database log write times 
 
 A high percentage of log disk wait time (PCT_LG_DSK in db2mon output) is common for transactional applications.
+
+<br>
+Statements whose execution times are relatively higher than the other statements might suggest a poorly optimized access plan. If you add an index and it does not provide a solution, compare the highest wait times from the database and statement levels. This information identifies the largest contributors to wait time, then consults the appropriate report sections to provide more detailed information.
 
 <br>
 In this example, log write time per I/O is 0.4 milliseconds and the percentage of log disk wait time is low. "Good" values will vary from system to system, but higher Log Wait percentage and write times above 4 milliseconds may suggest changes in storage configuration (cache, RAID, number of LUNs per filesystem, etc).<br>
@@ -208,6 +214,11 @@ High percentage bufferpool read time (PCT_POOL_R) is a common bottleneck, especi
 
 <br>
 Disk read and write I/O times <br>
+<br>
+High pool read times is a common issue. High pool read times are reported in the PCT_POOL_RD column in the "Wait time breakdown for top SQL statements by execution time" section (from Example 4). This issue is especially common when the system is reading many pages from disk into buffer pool. This type of heavy page read activity typically occurs shortly after database activation, or when a new application starts to make connections. Average pool read times (AVG_READ_TIME) are reported at the buffer pool level and the table space level. Similarly, a high percent direct I/O time for large objects can be tracked in AVG_DRCT_READ_TIME and AVG_DRCT_WRITE_TIME.
+
+<br>
+
 
 | Metric | Meaning | Sample value | Env1 
 | ----- | ------- | ---------- | ------ 
