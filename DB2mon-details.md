@@ -292,3 +292,20 @@ MEMBER LATCH_NAME                                                   TOT_EXT_LATC
      0 SQLO_LT_sqmObjMetricsTable__m_objMetricsLatch                                         0                    4                   0.00
      0 SQLO_LT_sqlra_workspace_sibling__workspace_sibling_latch                              0                    2                   0.00
 ```
+
+Example for doc sample
+```
+MEMBER LATCH_NAME                                                   TOT_EXT_LATCH_WAIT_TIME_MS TOT_EXT_LATCH_WAITS  TIME_PER_LATCH_WAIT_MS
+------ ------------------------------------------------------------ -------------------------- -------------------- ----------------------
+     0 SQLO_LT_SQLB_BPD__bpdLatch_SX                                                      2588                  453                   5.71
+     0 SQLO_LT_SQLP_DBCB__sqlp_dbcb_sem                                                    343                   28                  12.25
+     0 SQLO_LT_SQLD_PAGE_CACHE__pageCacheLatch                                              20                  537                   0.03
+     0 SQLO_LT_sqlo_waitpost__cs                                                             6                    5                   1.20
+     0 SQLO_LT_SQLP_LHSH__xhshlatch                                                          1                    1                   1.00
+     0 SQLO_LT_sqlo_WaitPostThreshold__cs                                                    1                    1                   1.00
+     0 SQLO_LT_sqmPartitionedRequestMetrics__metricsSyncPoint                                1                    1                   1.00
+     0 SQLO_LT_NO_IDENTITY                                                                   0                    8                   0.00
+     0 SQLO_LT_SMemPool__MemLatchType__latch                                                 0                    1                   0.00
+     0 SQLO_LT_sqmObjMetricsTable__m_objMetricsLatch                                         0                    4                   0.00
+     0 SQLO_LT_sqlra_workspace_sibling__workspace_sibling_latch                              0                    2                   0.00
+```
