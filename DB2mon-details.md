@@ -19,6 +19,8 @@ This page contains details about DB2 monitoring tool, sample and an explanation
 
 https://www.ibm.com/support/pages/performance-monitor-data-collection-and-reports-using-db2mon
 
+https://www.ibm.com/docs/en/db2/11.5?topic=tuning-collecting-reporting-performance-monitor-data
+
 
 Common concepts 
 | Concept | Description | Link
