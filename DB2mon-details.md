@@ -75,24 +75,28 @@ Most time is spent executing sections (PCT_SECTION includes processing and wait 
 <br>
 
 PCT_COMPILE: Spotting high compile times (over 15%) on a transactional system can be a sign of an application that is not following the best practice of using parameter markers and is instead using literals.<br>
+>br?
+Comment:
+* Env1 : transactional, most of the time is committing
+* Env2 : OLAP, no committing, also column organized tables
 
-| Metric | Meaning | Sample value | Env1
-| ----- | ------- | ---------- | ------ 
-| TOTAL_RQST_TM | The total amount of time spent working on requests. | 1035374 | 2209856
-| PCT_COMPILE | Percentage of request time spent on explicit compile | 0.04 | 0.05 | 
-| PCT_SECTION | Percentage of request time spent on executing section | 78.59 | 2.21 
-| PCT_SORT | Percentage of request time spent on executing sorting inside section | 0.74 | 0.0
-| PCT_COL | Percentage of request time spent on accessing column data in columnar tables | 0.0 | 0.0
-| PCT_COL_SYNOP | Percentage of request time spent accessing column synopsis tables | 0.0 | 0.0
-| PCT_COMMIT | Percentage of request time spent on commits | 9.38 | 91.59
-| PCT_RBACK | Percentage of request time spent on rollbacks | 0.0 | 0.0
-| PCT_CONN | Percentage of request time spent on connects or reconnects | 0.0 | 0.0
-| PCT_RTN_USR_CODE | Percentage of request time spent on total amount of time spent executing in routines outside DB2, usually user code routines | 0.0 | 0.0
-| PCT_BACKUP | The percentage of request time spent on online backups | 0.0 | 0.0
-| PCT_IDX_BLD | The percentage of request time spent on index creation or recreation | 0.0 | 0.0
-| PCT_RUNSTATS | The percentage of request time spent on creating stat, running runstats | 0.0 | 0.0
-| PCT_REORG | The percentage of request time spent on performing reorg | 0.0 | 0.0
-| PCT_LOAD | The percentage of request time spent on loading | 0.0 | 0.0
+| Metric | Meaning | Sample value | Env1 | Env2
+| ----- | ------- | ---------- | ------  | ---
+| TOTAL_RQST_TM | The total amount of time spent working on requests. | 1035374 | 2209856 | 6701006
+| PCT_COMPILE | Percentage of request time spent on explicit compile | 0.04 | 0.05 | 0.13
+| PCT_SECTION | Percentage of request time spent on executing section | 78.59 | 2.21 | 98.78
+| PCT_SORT | Percentage of request time spent on executing sorting inside section | 0.74 | 0.0 | 0.02
+| PCT_COL | Percentage of request time spent on accessing column data in columnar tables | 0.0 | 0.0 | 25.47 (members 68.54)
+| PCT_COL_SYNOP | Percentage of request time spent accessing column synopsis tables | 0.0 | 0.0 | 0.00
+| PCT_COMMIT | Percentage of request time spent on commits | 9.38 | 91.59 | 0.01
+| PCT_RBACK | Percentage of request time spent on rollbacks | 0.0 | 0.0 | 0.00
+| PCT_CONN | Percentage of request time spent on connects or reconnects | 0.0 | 0.0 | 0.33
+| PCT_RTN_USR_CODE | Percentage of request time spent on total amount of time spent executing in routines outside DB2, usually user code | routines | 0.0 | 0.0 | 0.1
+| PCT_BACKUP | The percentage of request time spent on online backups | 0.0 | 0.0 | 0.00
+| PCT_IDX_BLD | The percentage of request time spent on index creation or recreation | 0.0 | 0.0 | 0.00
+| PCT_RUNSTATS | The percentage of request time spent on creating stat, running runstats | 0.0 | 0.0 | 0.02
+| PCT_REORG | The percentage of request time spent on performing reorg | 0.0 | 0.0 | 0.00
+| PCT_LOAD | The percentage of request time spent on loading | 0.0 | 0.0 | 0.00
 
 ## Analysis of time spent waiting by the database. This report is often the most important top-level information on performance health
 
