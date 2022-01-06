@@ -51,7 +51,7 @@ Common concepts
 Throughput metrics at database level
 
 | Metric | Meaning | Sample value | Env1 | Env2
-| ----- | ------- | ---------- | ------ 
+| ----- | ------- | ---------- | ------ | -----
 | TS_DELTA | db2mon time parameter | 35 | 121 | 190
 | ACT_PER_S | Number of completed activities per second | 22629.7 | 641.7 | 11.5
 | CMT_PER_S | Number of commits per second | 2361.1 | 641.4 | 6.8
