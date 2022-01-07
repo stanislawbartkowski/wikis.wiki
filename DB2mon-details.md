@@ -108,8 +108,9 @@ Wait times at database level
 
 In this example, each member spends 70% of each request waiting (PCT_RQST_WAIT). The majority of this wait time is spent performing CF communication (PCT_CF), followed by log writes (PCT_LG_DST) and lock wait (PCT_LOCK).<br>
 
-Env1: PCT_LG_DSK, transactional workload, most of the time transaction log writing
-Env2: PCT_FCM, PCT_LTCH, Distributed,  MMP, most of the time communication between nodes, PC
+* Env1: PCT_LG_DSK, transactional workload, most of the time transaction log writing
+
+* Env2: PCT_FCM, PCT_LTCH, Distributed,  MMP, most of the time communication between nodes, PC
 
 | Metric | Meaning | Sample value | Env1 | Env2 (coord) | Env2 (member)
 | ----- | ------- | ---------- | ------ | --- | ----
