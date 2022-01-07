@@ -41,7 +41,7 @@ Common concepts
 | The package cache | An area of memory that DB2 uses to store access plans | https://datageek.blog/en/2016/09/20/db2-memory-area-in-depth-the-package-cache/
 | "Compile" | Explicit compiles are compilations directly initiated by a user request such as a bind, rebind, prepare or execute immediate | https://www.ibm.com/docs/en/db2/9.7?topic=elements-total-compile-time-total-compile-time
 | "Section" | A section is the DB2 UDB executable version of a SQL statement | https://www.progress.com/tutorials/odbc/db2-udb
-| Latches | The internal DB2 locks used to serialize access to shared data structures | https://www.ibm.com/support/pages/identifying-bufferpool-latch-contention
+| Latches | The internal DB2 locks used to serialize access to shared data structures | https://www.ibm.com/support/pages/identifying-bufferpool-latch-contention <br>https://www.ibm.com/support/pages/measuring-latching-overhead-monitoring-functions-db2
 | CF | Cluster caching facility PureScale concept | https://www.ibm.com/docs/en/db2/11.5?topic=ct-db2-purescale-feature-cluster-caching-facility-cf-configuration
 | Prefetch | Prefetch is a mechanism for reading a set of pages into the buffer pool with only one asynchronous I/O operation.| https://www.ibm.com/docs/en/db2-for-zos/12?topic=explain-prefetch-access-paths-prefetchd-s-l-u
 | FCM | Fast Communication Manager | https://www.ibm.com/docs/en/db2/11.5?topic=allocation-fcm-buffer-pool-memory-requirements
