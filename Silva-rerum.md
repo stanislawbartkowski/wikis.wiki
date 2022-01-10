@@ -473,6 +473,10 @@ Mount and enjoy<br>
 
 https://towardsdatascience.com/heres-how-to-run-sql-in-jupyter-notebooks-f26eb90f3259
 
+In terminal, install psycopg2 if not installed already.<br>
+<br>
+> pip install psycopg2-binary
+<br>
 > !pip install ipython-sql<br>
 > %load_ext sql<br>
 > %sql  postgresql://queryuser:secret@api.kist.cp.fyre.ibm.com/querydb<br>
