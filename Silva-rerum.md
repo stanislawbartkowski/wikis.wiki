@@ -554,7 +554,7 @@ repo:165536:65536
 kafka:231072:65536
 ```
 
-Important: after that, kill all *podman* process launched by this user. Also, after an unsuccessful run.<br>
+Important: after that, kill all *podman* processes launched by this user. Also, after an unsuccessful run.<br>
 
 > ps -aef | grep podman<br>
 > kill -9 pid<br>
