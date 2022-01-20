@@ -558,3 +558,10 @@ Important: after that, kill all *podman* processes launched by this user. Also, 
 
 > ps -aef | grep podman<br>
 > kill -9 pid<br>
+
+# Oracle, add volumes
+
+> SELECT FILE_NAME,BYTES,AUTOEXTENSIBLE,MAXBYTES FROM DBA_DATA_FILES WHERE TABLESPACE_NAME = 'USERS'<br>
+> ALTER TABLESPACE users ADD DATAFILE  '/opt/oracle/oradata/ORCLCDB/ORCLPDB1/users02.dbf' SIZE 31G  AUTOEXTEND ON<br>
+> ALTER TABLESPACE users ADD DATAFILE  '/opt/oracle/oradata/ORCLCDB/ORCLPDB1/users03.dbf' SIZE 31G  AUTOEXTEND ON<br>
+> ALTER TABLESPACE users ADD DATAFILE  '/opt/oracle/oradata/ORCLCDB/ORCLPDB1/users04.dbf' SIZE 20G  AUTOEXTEND ON<br>
