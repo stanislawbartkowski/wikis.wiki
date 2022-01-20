@@ -537,3 +537,24 @@ java.util.logging.SimpleFormatter.format=%1$s %4$s: %5$s %6$s
 
 # "%1$tc %2$s%n%4$s: %5$s%6$s%n"
 ```
+# /etc/subuid /etc/subguid
+
+Problem:<br>
+```
+Error: writing blob: adding layer with blob "sha256:5d20c808ce198565ff70b3ed23a991dd49afac45dece63474b27ce6ed036adc6": Error processing tar file(exit status 1): potentially insufficient UIDs or GIDs available in user namespace (requested 0:42 for /etc/shadow): Check /etc/subuid and /etc/subgid: lchown /etc/shadow: invalid argument
+
+```
+
+Add manually:<br>
+> vi /etc/subuid<br>
+> vi /etc/subguid<br>
+```
+podcast:100000:65536
+repo:165536:65536
+kafka:231072:65536
+```
+
+Important: after that, kill all *podman* process launched by this user. Also, after an unsuccessful run.<br>
+
+> ps -aef | grep podman<br>
+> kill -9 pid<br>
