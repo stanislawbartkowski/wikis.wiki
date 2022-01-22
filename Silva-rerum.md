@@ -570,3 +570,23 @@ Important: after that, kill all *podman* processes launched by this user. Also, 
 # Password generator
 
 > tr -dc A-Za-z0-9_ < /dev/urandom | head -c 16 | xargs
+
+# AWS SAM, pipenv
+
+> pip3 install --user pipenv<br>
+
+Create working directory<br>
+> mkdir work/sam <br>
+> cd work/sam <br>
+> pipenv  install aws-sam-cli<br>
+
+Switch to environment<br>
+
+> pipenv shell<br>
+```
+(sam) sbartkowski:sam$ 
+
+sam --version
+SAM CLI, version 1.37.0
+
+```
