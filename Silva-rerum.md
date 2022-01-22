@@ -575,7 +575,7 @@ Important: after that, kill all *podman* processes launched by this user. Also, 
 
 > pip3 install --user pipenv<br>
 
-Create working directory<br>
+Create work directory<br>
 > mkdir work/sam <br>
 > cd work/sam <br>
 > pipenv  install aws-sam-cli<br>
