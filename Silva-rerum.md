@@ -566,3 +566,7 @@ Important: after that, kill all *podman* processes launched by this user. Also, 
 > ALTER TABLESPACE users ADD DATAFILE  '/opt/oracle/oradata/ORCLCDB/ORCLPDB1/users02.dbf' SIZE 31G  AUTOEXTEND ON<br>
 > ALTER TABLESPACE users ADD DATAFILE  '/opt/oracle/oradata/ORCLCDB/ORCLPDB1/users03.dbf' SIZE 31G  AUTOEXTEND ON<br>
 > ALTER TABLESPACE users ADD DATAFILE  '/opt/oracle/oradata/ORCLCDB/ORCLPDB1/users04.dbf' SIZE 20G  AUTOEXTEND ON<br>
+
+# Password generator
+
+> tr -dc A-Za-z0-9_ < /dev/urandom | head -c 16 | xargs
