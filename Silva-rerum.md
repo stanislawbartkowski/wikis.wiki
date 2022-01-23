@@ -571,6 +571,28 @@ Important: after that, kill all *podman* processes launched by this user. Also, 
 
 > tr -dc A-Za-z0-9_ < /dev/urandom | head -c 16 | xargs
 
+# Podman to Docker
+
+https://www.reddit.com/r/podman/comments/r6ybkw/aws_sam_and_podman/
+
+> systemctl --user enable --now podman.socket<br>
+> systemctl --user start podman.socket<br>
+> systemctl --user status podman.socket<br>
+
+<br>
+
+> podman create --name="docker-cli" docker:dind<br>
+> podman cp docker-cli:/usr/local/bin/docker ./docker<br>
+> podman rm docker-cli<br>
+> mv docker /usr/local/bin<br>
+
+<br>
+
+> export DOCKER_HOST=unix:///run/user/$UID/podman/podman.sock<br>
+
+> docker images<br>
+
+
 # AWS SAM, pipenv
 
 > pip3 install --user pipenv<br>
