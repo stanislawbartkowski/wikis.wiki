@@ -221,6 +221,8 @@ http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 
 > podman stop jupyter<br>
 
+Test PySpark: https://www.sicara.ai/blog/2017-05-02-get-started-pyspark-jupyter-notebook-3-minutes
+
 # Jupyter github
 
 https://github.com/jupyterlab/jupyterlab-git
