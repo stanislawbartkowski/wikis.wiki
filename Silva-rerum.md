@@ -197,7 +197,10 @@ defaults
 https://hub.docker.com/r/jupyter/pyspark-notebook/tags/?page=1&ordering=last_updated
 
 > podman pull jupyter/pyspark-notebook<br>
+
 > podman run -d -p 8888:8888 --name jupyter pyspark-notebook<br>
+
+> podman run -d  -p 8888:8888 --name jupyter  -e  JUPYTER_ENABLE_LAB=yes -v /home/sbartkowski/work/jupyter:/home/jovyan/:Z  all-spark-notebook<br>
 
 ```  
     To access the notebook, open this file in a browser:
