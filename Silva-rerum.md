@@ -226,7 +226,8 @@ Test PySpark: https://www.sicara.ai/blog/2017-05-02-get-started-pyspark-jupyter-
 <br>
 Access to SparkUI<br>
 <br>
->  podman run -d  -p 4040:4040 -p 4041:4041 -p 4042:4042  -p 8888:8888 --name jupyter  -e  JUPYTER_ENABLE_LAB=yes -v /home/sbartkowski/work/jupyter:/home/jovyan/:Z  all-spark-notebook<br>
+
+> podman run -d  -p 4040:4040 -p 4041:4041 -p 4042:4042  -p 8888:8888 --name jupyter  -e  JUPYTER_ENABLE_LAB=yes -v /home/sbartkowski/work/jupyter:/home/jovyan/:Z  all-spark-notebook<br>
 <br>
 http://localhost:4040
 
