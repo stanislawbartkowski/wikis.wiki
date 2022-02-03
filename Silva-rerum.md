@@ -223,6 +223,14 @@ http://127.0.0.1:8888/?token=d4ceaa3ae4c7e0fe4f3ed44da85f5218e58e56ed659455fb
 
 Test PySpark: https://www.sicara.ai/blog/2017-05-02-get-started-pyspark-jupyter-notebook-3-minutes
 
+<br>
+Access to SparkUI<br>
+<br>
+>  podman run -d  -p 4040:4040 -p 4041:4041 -p 4042:4042  -p 8888:8888 --name jupyter  -e  JUPYTER_ENABLE_LAB=yes -v /home/sbartkowski/work/jupyter:/home/jovyan/:Z  all-spark-notebook<br>
+<br>
+http://localhost:4040
+
+
 # Jupyter github
 
 https://github.com/jupyterlab/jupyterlab-git
