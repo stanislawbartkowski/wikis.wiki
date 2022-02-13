@@ -634,4 +634,9 @@ Assuming CentOS 8<br>
 
 Seems not working with *podman*<br>
 
+https://docs.docker.com/engine/install/centos/
 
+> dnf  install -y yum-utils<br>
+> yum-config-manager --add-repo   https://download.docker.com/linux/centos/docker-ce.repo<br>
+> systemctl start docker<br>
+> systemctl enable docker<br>
