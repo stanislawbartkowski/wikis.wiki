@@ -640,3 +640,17 @@ https://docs.docker.com/engine/install/centos/
 > yum-config-manager --add-repo   https://download.docker.com/linux/centos/docker-ce.repo<br>
 > systemctl start docker<br>
 > systemctl enable docker<br>
+
+Test<br>
+> docker run hello-world<br>
+
+## Install python3
+
+> dnf install python3<br>
+<br>
+> python3 --version
+```
+Python 3.6.8
+
+```
+
