@@ -688,7 +688,7 @@ v16.14.0
 As root, but recommended local user.
 
 > pip3 install awscli<br>
-> pip3 install awscli<br>
+> pip3 install aws-sam-cli<br>
 
 > aws --version
 ```
