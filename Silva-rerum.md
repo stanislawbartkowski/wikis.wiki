@@ -648,6 +648,7 @@ Test<br>
 
 > dnf install python3<br>
 <br>
+
 > python3 --version
 ```
 Python 3.6.8
