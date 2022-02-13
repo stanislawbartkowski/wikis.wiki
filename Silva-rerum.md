@@ -630,7 +630,7 @@ SAM CLI, version 1.37.0
 
 ## Install docker
 
-Assuming CentOS 8<br>
+Assuming CentOS/8<br>
 
 Seems not working with *podman*<br>
 
