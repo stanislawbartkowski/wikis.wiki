@@ -614,7 +614,7 @@ https://www.reddit.com/r/podman/comments/r6ybkw/aws_sam_and_podman/
 Create work directory<br>
 > mkdir work/sam <br>
 > cd work/sam <br>
-> pipenv  install aws-sam-cli<br>
+> pipenv  pip3 install awscli<br>
 
 Switch to environment<br>
 
@@ -682,4 +682,19 @@ Architecture : x86_64
 > node --version
 ```
 v16.14.0
+```
+## Install AWS command-line tools
+
+As root, but recommended local user.
+
+> pip3 install awscli<br>
+> pip3 install awscli<br>
+
+> aws --version
+```
+aws-cli/1.22.54 Python/3.6.8 Linux/4.18.0-348.2.1.el8_5.x86_64 botocore/1.23.54
+```
+> sam --version
+```
+SAM CLI, version 1.37.0
 ```
