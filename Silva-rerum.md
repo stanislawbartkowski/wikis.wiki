@@ -654,4 +654,9 @@ Test<br>
 Python 3.6.8
 
 ```
+>  pip3 --version<br>
+```
+pip 9.0.3 from /usr/lib/python3.6/site-packages (python 3.6)
+
+```
 
