@@ -626,3 +626,12 @@ sam --version
 SAM CLI, version 1.37.0
 
 ```
+# AWS, local environment for developing
+
+## Install docker
+
+Assuming CentOS 8<br>
+
+Seems not working with *podman*<br>
+
+
