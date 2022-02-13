@@ -678,6 +678,7 @@ Architecture : x86_64
 
 ```
 > dnf install nodejs<br>
+
 > node --version
 ```
 v16.14.0
