@@ -663,4 +663,22 @@ pip 9.0.3 from /usr/lib/python3.6/site-packages (python 3.6)
 
 *Node.js* 16, not default *Node.js* 10.
 
+https://techviewleo.com/install-node-js-on-centos-linux/
 
+> curl -fsSL https://rpm.nodesource.com/setup_16.x | sudo bash -<br>
+
+> dnf info nodejs
+```
+Available Packages
+Name         : nodejs
+Epoch        : 2
+Version      : 16.14.0
+Release      : 1nodesource
+Architecture : x86_64
+
+```
+> dnf install nodejs<br>
+> node --version
+```
+v16.14.0
+```
