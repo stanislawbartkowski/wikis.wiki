@@ -659,4 +659,8 @@ Python 3.6.8
 pip 9.0.3 from /usr/lib/python3.6/site-packages (python 3.6)
 
 ```
+## Install Node.js 16
+
+*Node.js* 16, not default *Node.js* 10.
+
 
