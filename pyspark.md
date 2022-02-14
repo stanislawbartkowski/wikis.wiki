@@ -34,3 +34,13 @@ sellers.write.parquet("sellers_parquet", mode="overwrite")
 
 products = spark.read.parquet("products_parquet")
 ```
+# Transformation
+
+```python
+df_divorced = data.select(col('occupation'), when(col('marital-status') == 'Divorced',1).otherwise(0).alias('is_divorced'))
+data.select('education').distinct().show()
+data.select('marital-status').distinct().show()
+data.select('education-num','education').distinct().show()
+df_bachelor.filter(col('is_bachelor') == 1).groupBy('education').count().show()
+df_bachelor.groupBy('education').count().show()
+```
