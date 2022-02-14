@@ -56,3 +56,7 @@ sales.groupBy('product_id').agg(count('date').alias('numof')).show()
 ```
 sales.groupBy('product_id').agg(count('date').alias('numof')).filter(col('numof') > 1).count()
 ```
+## sort desc
+```python
+sales.groupBy('product_id').agg(count('date').alias('numof')).orderBy(col('numof').desc()).show()
+```
