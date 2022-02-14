@@ -63,3 +63,9 @@ sales.groupBy('product_id').agg(count('*').alias('numof')).orderBy(col('numof').
 # Different commands
 
 > sc._conf.getAll()<br>
+#  Modify spark configuration
+```python
+import os
+pyspark_submit_args ='--master local[8] --executor-memory 5G pyspark-shell' 
+os.environ["PYSPARK_SUBMIT_ARGS"] = pyspark_submit_args
+```
