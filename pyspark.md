@@ -48,7 +48,11 @@ data.select('education-num','education').distinct().show()
 df_bachelor.filter(col('is_bachelor') == 1).groupBy('education').count().show()
 df_bachelor.groupBy('education').count().show()
 ```
-# groupBy and column name 
+## groupBy and column name 
 ```
 sales.groupBy('product_id').agg(count('date').alias('numof')).show()
+```
+## groupBy and filter
+```
+sales.groupBy('product_id').agg(count('date').alias('numof')).filter(col('numof') > 1).count()
 ```
