@@ -37,6 +37,9 @@ products = spark.read.parquet("products_parquet")
 # Transformation
 
 ```python
+# import what we will need
+from pyspark.sql.functions import when, col, mean, desc, round,avg,round
+
 df_divorced = data.select(col('occupation'), when(col('marital-status') == 'Divorced',1).otherwise(0).alias('is_divorced'))
 data.select('education').distinct().show()
 data.select('marital-status').distinct().show()
