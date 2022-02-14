@@ -50,13 +50,13 @@ df_bachelor.groupBy('education').count().show()
 ```
 ## groupBy and column name 
 ```
-sales.groupBy('product_id').agg(count('date').alias('numof')).show()
+sales.groupBy('product_id').agg(count('*').alias('numof')).show()
 ```
 ## groupBy and filter
 ```
-sales.groupBy('product_id').agg(count('date').alias('numof')).filter(col('numof') > 1).count()
+sales.groupBy('product_id').agg(count('*').alias('numof')).filter(col('numof') > 1).count()
 ```
 ## sort desc
 ```python
-sales.groupBy('product_id').agg(count('date').alias('numof')).orderBy(col('numof').desc()).show()
+sales.groupBy('product_id').agg(count('*').alias('numof')).orderBy(col('numof').desc()).show()
 ```
