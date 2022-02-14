@@ -23,3 +23,14 @@ val f = "BollywoodMovieDetail.csv"
 spark.sparkContext.addFile(n+f)
 val movies = spark.read.option("header", "true").option("inferSchema", "true").csv(SparkFiles.get(f))
 ```
+# Read/write
+
+```python
+products = spark.read.csv(
+    "products.csv", header=True, mode="DROPMALFORMED"
+)
+
+sellers.write.parquet("sellers_parquet", mode="overwrite")
+
+products = spark.read.parquet("products_parquet")
+```
