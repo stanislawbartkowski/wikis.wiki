@@ -36,6 +36,7 @@ products = spark.read.parquet("products_parquet")
 ```
 # Transformation
 
+## Sample tranformation
 ```python
 # import what we will need
 from pyspark.sql.functions import when, col, mean, desc, round,avg,round
@@ -46,4 +47,8 @@ data.select('marital-status').distinct().show()
 data.select('education-num','education').distinct().show()
 df_bachelor.filter(col('is_bachelor') == 1).groupBy('education').count().show()
 df_bachelor.groupBy('education').count().show()
+```
+# groupBy and column name 
+```
+sales.groupBy('product_id').agg(count('date').alias('numof')).show()
 ```
