@@ -60,3 +60,6 @@ sales.groupBy('product_id').agg(count('*').alias('numof')).filter(col('numof') >
 ```python
 sales.groupBy('product_id').agg(count('*').alias('numof')).orderBy(col('numof').desc()).show()
 ```
+# Different commands
+
+> sc._conf.getAll()<br>
