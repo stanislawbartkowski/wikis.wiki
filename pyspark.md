@@ -36,7 +36,7 @@ products = spark.read.parquet("products_parquet")
 ```
 # Transformation
 
-## Sample tranformation
+## Sample transformation
 ```python
 # import what we will need
 from pyspark.sql.functions import when, col, mean, desc, round,avg,round
@@ -61,7 +61,6 @@ sales.groupBy('product_id').agg(count('*').alias('numof')).filter(col('numof') >
 sales.groupBy('product_id').agg(count('*').alias('numof')).orderBy(col('numof').desc()).show()
 ```
 # Different commands
-
 > sc._conf.getAll()<br>
 #  Modify spark configuration
 ```python
@@ -69,6 +68,11 @@ import os
 pyspark_submit_args ='--master local[8] --executor-memory 5G --driver-memory 10G --num-executors 8 pyspark-shell' 
 os.environ["PYSPARK_SUBMIT_ARGS"] = pyspark_submit_args
 ```
+# Useful commands
+```
+df.rdd.getNumPartitions()
+```
+
 # pyspark and Spark Streaming
 ## Application
 ```
