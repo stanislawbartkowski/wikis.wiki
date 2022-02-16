@@ -80,7 +80,8 @@ sc = pyspark.SparkContext()
 spark = pyspark.sql.SparkSession(sc)
 
 servers = '192.168.122.117:9092,192.168.122.246:9092,192.168.122.176:9092'
-df = spark.read.format("kafka").option("kafka.bootstrap.servers", servers).option("subscribe", "test").option("startingOffsets", "earliest").option("endingOffsets", "latest").load().selectExpr("CAST(key AS STRING)", "CAST(value AS STRING)")
+schema = ["CAST(key AS STRING)", "CAST(value AS STRING)","CAST(timestamp as timestamp)","CAST(partition as int)"]
+df = spark.read.format("kafka").option("kafka.bootstrap.servers", servers).option("subscribe", "test").option("startingOffsets", "earliest").option("endingOffsets", "latest").load().selectExpr(schema)
 df.show()
 ```
 ## Command line
