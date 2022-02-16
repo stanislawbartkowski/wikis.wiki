@@ -172,6 +172,10 @@ second message
 third message
 ```
 
+Read messages including key<br>
+
+> kafka-console-consumer  --bootstrap-server  kafka1:9092,kafka2:9092,kafka3:9092  --topic test  --from-beginning --property print.key=true
+
 ## Useful commands
 
 Detailed information about the topic.
