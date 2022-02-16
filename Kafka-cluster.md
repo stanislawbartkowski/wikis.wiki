@@ -154,7 +154,7 @@ Publish messages to topic<br>
 >third message
 ```
 
-Publish messages as key/value<br<
+Publish messages as key/value<br>
 
 > kafka-console-producer --bootstrap-server  kafka1:9092,kafka2:9092,kafka3:9092  --topic test -property parse.key=true --property key.separator=,
 ```
