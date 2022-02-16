@@ -69,3 +69,16 @@ import os
 pyspark_submit_args ='--master local[8] --executor-memory 5G --driver-memory 10G --num-executors 8 pyspark-shell' 
 os.environ["PYSPARK_SUBMIT_ARGS"] = pyspark_submit_args
 ```
+# pyspark and Spark Streaming
+```
+import os
+os.environ['PYSPARK_SUBMIT_ARGS'] = '--packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.0 pyspark-shell'
+
+import pyspark
+sc = pyspark.SparkContext()
+spark = pyspark.sql.SparkSession(sc)
+
+servers = '192.168.122.117:9092,192.168.122.246:9092,192.168.122.176:9092'
+df = spark.read.format("kafka").option("kafka.bootstrap.servers", servers).option("subscribe", "test").option("startingOffsets", "earliest").option("endingOffsets", "latest").load().selectExpr("CAST(key AS STRING)", "CAST(value AS STRING)")
+df.show()
+```
