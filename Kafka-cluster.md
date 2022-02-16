@@ -190,3 +190,8 @@ Topic: quickstart-events	TopicId: _UMqCSphShWF0NZiQEwndA	PartitionCount: 1	Repli
 	Topic: quickstart-events	Partition: 0	Leader: 0	Replicas: 0,2,1	Isr: 0,2,1
 ```
 (three replicas across three Kafka brokers)
+
+Consumer groups <br>
+
+> kafka-consumer-groups.sh --bootstrap-server  kafka1:9092,kafka2:9092,kafka3:9092 --describe --all-groups
+
