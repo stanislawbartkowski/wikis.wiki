@@ -195,3 +195,5 @@ Consumer groups <br>
 
 > kafka-consumer-groups.sh --bootstrap-server  kafka1:9092,kafka2:9092,kafka3:9092 --describe --all-groups
 
+Offsets<br>
+> kafka-get-offsets.sh --bootstrap-server  kafka1:9092,kafka2:9092,kafka3:9092 --topic test
