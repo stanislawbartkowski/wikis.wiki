@@ -745,6 +745,6 @@ Test<br>
 ```
 2022-01-24 01:17:14 stanbbucket
 ```
-! npm username
+# npm username
 
 > ~/.npmrc
