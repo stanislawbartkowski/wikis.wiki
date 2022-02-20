@@ -92,3 +92,10 @@ df.show()
 ```
 pyspark --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.1
 ```
+# Partitions
+
+> print(products.rdd.getNumPartitions())
+
+(OOM can occur)
+
+> df.rdd.glom().map(len).collect()
