@@ -99,8 +99,8 @@ pyspark --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.1
 (OOM can occur)
 
 > df.rdd.glom().map(len).collect()
-<br>
-```
+
+```python
 from pyspark.sql.functions import spark_partition_id, asc, desc
 df.withColumn("partitionId", spark_partition_id()).groupBy("partitionId").count().orderBy(asc("count")).show()
 ```
