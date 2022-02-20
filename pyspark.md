@@ -60,6 +60,11 @@ sales.groupBy('product_id').agg(count('*').alias('numof')).filter(col('numof') >
 ```python
 sales.groupBy('product_id').agg(count('*').alias('numof')).orderBy(col('numof').desc()).show()
 ```
+## Join
+```python
+sales.join(products,products.product_id == sales.product_id).withColumn('value',sales.num_pieces_sold * products.price).groupBy('order_id').agg(sum('value').alias('value')).orderBy(col('value').desc()).show()
+```
+
 # Different commands
 > sc._conf.getAll()<br>
 #  Modify spark configuration
