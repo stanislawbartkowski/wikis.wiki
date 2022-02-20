@@ -69,8 +69,16 @@ pyspark_submit_args ='--master local[8] --executor-memory 5G --driver-memory 10G
 os.environ["PYSPARK_SUBMIT_ARGS"] = pyspark_submit_args
 ```
 # Useful commands
+
+## Number of partitions
 ```
 df.rdd.getNumPartitions()
+```
+
+## Size of partitions
+```python
+from pyspark.sql.functions import spark_partition_id, asc, desc
+df.withColumn("partitionId", spark_partition_id()).groupBy("partitionId").count().orderBy(asc("count")).show()
 ```
 
 # pyspark and Spark Streaming
@@ -91,16 +99,4 @@ df.show()
 ## Command line
 ```
 pyspark --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.1
-```
-# Partitions
-
-> print(products.rdd.getNumPartitions())
-
-(OOM can occur)
-
-> df.rdd.glom().map(len).collect()
-
-```python
-from pyspark.sql.functions import spark_partition_id, asc, desc
-df.withColumn("partitionId", spark_partition_id()).groupBy("partitionId").count().orderBy(asc("count")).show()
 ```
