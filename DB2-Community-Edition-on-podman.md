@@ -26,7 +26,7 @@ ETCD_PASSWORD=
 Prepare database storage.<br>
 
 > mkdir /var/db2ce<br>
-> podman  run  --name db2server --restart=always --detach --privileged=true -p 50000:50000 --env-file .env_list -v /var/db2ce:/database ibmcom/db2<br>
+> podman  run  --name db2server --restart=always --detach --privileged=true -p 50000:50000 --env-file .env_list -v /var/db2ce:/database:Z ibmcom/db2<br>
 
 Wait until *testdb* is created.<br>
 
