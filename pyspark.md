@@ -131,3 +131,7 @@ sc = pyspark.SparkContext()
 spark = pyspark.sql.SparkSession(sc)
 sc._conf.getAll()
 ```
+## Month name
+```python
+spark.sql("select date_format(date '1970-01-01', 'MMM d , y') as DD").show()
+```
