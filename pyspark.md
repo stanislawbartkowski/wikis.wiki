@@ -105,3 +105,17 @@ df.show()
 ```
 pyspark --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.1
 ```
+## import
+```python
+import pandas as pd
+from tqdm import tqdm
+import csv
+import random
+import string
+import pyspark
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import *
+import os
+
+from typing import List
+```
