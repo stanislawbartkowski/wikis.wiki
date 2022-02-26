@@ -120,6 +120,7 @@ import string
 import pyspark
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import *
+from pyspark.sql.types import StringType, IntegerType,StructType, StructField
 import os
 
 from typing import List
