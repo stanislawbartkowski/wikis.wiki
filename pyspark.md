@@ -35,8 +35,9 @@ sellers.write.parquet("sellers_parquet", mode="overwrite")
 products = spark.read.parquet("products_parquet")
 ```
 
-> df = spark.read.csv(path, sep=r'\t', header=True).select('col1','col2')
-
+```python
+df = spark.read.csv(path, sep=r'\t', header=True).select('col1','col2')
+```
 # Transformation
 
 ## Sample transformation
