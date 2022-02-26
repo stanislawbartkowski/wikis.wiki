@@ -106,7 +106,7 @@ df.show()
 pyspark --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.1
 ```
 
-## import
+## Import
 ```python
 import pandas as pd
 from tqdm import tqdm
@@ -119,4 +119,10 @@ from pyspark.sql.functions import *
 import os
 
 from typing import List
+```
+## Start
+```python
+sc = pyspark.SparkContext()
+spark = pyspark.sql.SparkSession(sc)
+sc._conf.getAll()
 ```
