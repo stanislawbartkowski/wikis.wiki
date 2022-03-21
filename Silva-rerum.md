@@ -97,12 +97,6 @@ Important: user lower case in artifact name <br>
     <profile>
       <id>github</id>
       <repositories>
-         <repository>
-          <id>central</id>
-          <url>https://repo1.maven.org/maven2</url>
-          <releases><enabled>true</enabled></releases>
-          <snapshots><enabled>true</enabled></snapshots>
-        </repository>
         <repository>
           <id>github</id>
           <name>GitHub stanislawnartkowski Apache Maven Packages</name>
