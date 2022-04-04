@@ -543,7 +543,7 @@ java.util.logging.ConsoleHandler.level = INFO
 java.util.logging.ConsoleHandler.formatter = java.util.logging.SimpleFormatter
 com.logging.level = WARNING
 #java.util.logging.SimpleFormatter.format=%1$s %4$s: %5$s %6$s
-java.util.logging.SimpleFormatter.format=[%1$tF %1$tT] [%4$-7s] %5$s %6 %n
+java.util.logging.SimpleFormatter.format=[%1$tF %1$tT] [%4$-7s] %5$s %6$s %n
 
 # "%1$tc %2$s%n%4$s: %5$s%6$s%n"
 ```
