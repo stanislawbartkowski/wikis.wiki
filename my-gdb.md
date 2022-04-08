@@ -12,3 +12,5 @@
 | list | Current source file
 | p \<variable\> | Print the content of the variable | print I
 | f | Current position in the code
+
+> echo 0 >/proc/sys/kernel/yama/ptrace_scope
