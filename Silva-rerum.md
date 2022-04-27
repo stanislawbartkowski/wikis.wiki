@@ -12,6 +12,8 @@ https://www.thegeekdiary.com/how-to-disable-the-default-apache-welcome-page-in-c
 
 # Set locale regardless of ssh client locale
 
+> locale-gen en_US.UTF-8
+
 > vi /etc/profile<br>
 ```
 export LANG=en_US.UTF-8
