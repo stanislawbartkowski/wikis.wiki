@@ -1,5 +1,5 @@
 # Remove the welcome page from httpd
-
+ń
 https://www.thegeekdiary.com/how-to-disable-the-default-apache-welcome-page-in-centos-rhel-7/
 
 > cd /etc/httpd/conf.d<br>
@@ -508,7 +508,7 @@ select * from test
 
 As root:<br>
 > firewall-cmd --permanent --add-port=18080/tcp<br>
-> systemctl reload firewalls<br>
+> systemctl reload firewalld<br>
 
 Create a service<br>
 > vi /etc/systemd/system/jspwiki-container.service
